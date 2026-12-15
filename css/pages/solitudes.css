@@ -1,0 +1,124 @@
+/* Estilos para la página de solicitudes */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+  }
+  
+  .header-top {
+    background-color: #d32f2f; /* Rojo */
+    padding: 10px;
+    color: white;
+  }
+  
+  .header-left {
+    display: flex;
+    align-items: center;
+  }
+  
+  .header-logo {
+    width: 50px;
+    margin-right: 10px;
+  }
+  
+  .title-main {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 2em;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .action-title {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #444;
+  }
+  
+  .button-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+  }
+  
+  /* Estilos para los botones */
+  .btn {
+    font-size: 1.3em;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 20%; /* Redondeamos los botones */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Sombra para dar efecto de flotación */
+    color: white;
+    min-width: 70px; /* Para asegurar que el botón tenga un tamaño mínimo */
+    height: 70px; /* Para asegurarnos de que sean perfectamente redondos */
+  }
+  
+  .btn-primary {
+    background-color: #68aef8;
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+  }
+  
+  .btn-primary:hover {
+    background-color: #0056b3;
+    box-shadow: 0 0 20px rgba(0, 123, 255, 0.8);
+  }
+  
+  .btn-warning {
+    background-color: #e6b113;
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.5);
+  }
+  
+  .btn-warning:hover {
+    background-color: #e0a800;
+    box-shadow: 0 0 20px rgba(255, 193, 7, 0.8);
+  }
+  
+  .btn-danger {
+    background-color: #dc3545;
+    box-shadow: 0 0 10px rgba(107, 24, 32, 0.5);
+  }
+  
+  .btn-danger:hover {
+    background-color: #c82333;
+    box-shadow: 0 0 20px rgba(220, 53, 69, 0.8);
+  }
+  
+  .btn-info {
+    background-color: #4bd1e6;
+    box-shadow: 0 0 10px rgba(23, 162, 184, 0.5);
+  }
+  
+  .btn-info:hover {
+    background-color: #138496;
+    box-shadow: 0 0 20px rgba(23, 162, 184, 0.8);
+  }
+  
+  .btn-success {
+    background-color: #97b5ee;
+    box-shadow: 0 0 10px rgba(40, 167, 69, 0.5);
+  }
+  
+  .btn-success:hover {
+    background-color: #278f8f;
+    box-shadow: 0 0 20px rgba(40, 167, 69, 0.8);
+  }
+  
+  /* Descripción debajo de los botones */
+  .button-description {
+    text-align: center;
+    margin-top: 5px;
+    font-size: 0.9em;
+    color: #666;
+  }
+  
+   /* Eliminar estilos predeterminados de los enlaces */
+a {
+    text-decoration: none; /* Eliminar subrayado */
+  }

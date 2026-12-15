@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soporte · Univalle Espacios</title>
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <style>
+    .soporte-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .soporte-card {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px 18px; border-radius: 16px;
+      background: var(--uv-surface); border: 1px solid var(--uv-border);
+      box-shadow: var(--uv-shadow-sm); text-decoration: none !important;
+      color: var(--uv-ink) !important; transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+    .soporte-card:hover { transform: translateY(-2px); box-shadow: var(--uv-shadow); border-color: rgba(183,28,28,.35); }
+    .soporte-card .material-icons {
+      width: 44px; height: 44px; flex: 0 0 auto; border-radius: 12px;
+      background: var(--uv-red-soft); color: var(--uv-red);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .soporte-card strong { display: block; font-size: .92rem; }
+    .soporte-card span.mail { display: block; font-size: .78rem; color: var(--uv-muted); word-break: break-all; }
+    .soporte-steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .soporte-steps li { display: flex; gap: 12px; align-items: flex-start; }
+    .soporte-steps .num {
+      flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--uv-red); color: #fff; font-weight: 700; font-size: .8rem;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+<main class="uv-container" id="contenido-principal">
+  <div class="uv-pagehead">
+    <div>
+      <span class="uv-eyebrow"><span class="material-icons">support_agent</span> Centro de ayuda</span>
+      <h1 class="uv-display">Estamos para ayudarte</h1>
+      <p class="uv-lead">Cuéntanos qué necesitas y te orientamos con lo que pase en la plataforma: accesos, solicitudes, espacios, eventos o archivos.</p>
+    </div>
+    <div class="uv-actions">
+      <a class="uv-btn" href="/pages/informacion/documentacion.html"><span class="material-icons">menu_book</span> Ver la guía</a>
+      <a class="uv-btn uv-btn-ghost" href="/pages/ayuda/ayuda-api.html"><span class="material-icons">code</span> Guía técnica</a>
+    </div>
+  </div>
+
+  <div class="uv-card" style="margin-bottom:18px">
+    <h2 class="uv-card-title"><span class="material-icons" style="color:var(--uv-red);vertical-align:middle">route</span> Antes de escribirnos</h2>
+    <p class="uv-card-text" style="margin-bottom:14px">Muchos casos se resuelven en segundos con estos pasos:</p>
+    <ol class="soporte-steps">
+      <li><span class="num">1</span><span>Revisa la <a href="/pages/informacion/documentacion.html">guía de uso</a> para entender cómo funciona cada módulo.</span></li>
+      <li><span class="num">2</span><span>Verifica que tu sesión esté activa; si no, vuelve a <a href="/pages/auth/login.html">iniciar sesión</a>.</span></li>
+      <li><span class="num">3</span><span>Si el problema continúa, escríbenos con el detalle y una captura de pantalla.</span></li>
+    </ol>
+  </div>
+
+  <div class="uv-card">
+    <h2 class="uv-card-title"><span class="material-icons" style="color:var(--uv-red);vertical-align:middle">mail</span> Escríbenos</h2>
+    <p class="uv-card-text" style="margin-bottom:16px">Elige a quién contactar según el tema. Respondemos lo antes posible.</p>
+    <div class="soporte-grid">
+      <a class="soporte-card" href="mailto:daniel.esteban.castillo@correounivalle.edu.co">
+        <span class="material-icons">person</span>
+        <span><strong>Daniel Esteban Castillo</strong><span class="mail">daniel.esteban.castillo@correounivalle.edu.co</span></span>
+      </a>
+      <a class="soporte-card" href="mailto:romero.angela@correounivalle.edu.co">
+        <span class="material-icons">person</span>
+        <span><strong>Ángela Romero</strong><span class="mail">romero.angela@correounivalle.edu.co</span></span>
+      </a>
+      <a class="soporte-card" href="mailto:nicolas.gutierrez.arenas@correounivalle.edu.co">
+        <span class="material-icons">person</span>
+        <span><strong>Nicolás Gutiérrez Arenas</strong><span class="mail">nicolas.gutierrez.arenas@correounivalle.edu.co</span></span>
+      </a>
+      <a class="soporte-card" href="mailto:danna.florez@correounivalle.edu.co">
+        <span class="material-icons">person</span>
+        <span><strong>Danna Flórez</strong><span class="mail">danna.florez@correounivalle.edu.co</span></span>
+      </a>
+      <a class="soporte-card" href="mailto:jhonnatan.ceron@correounivalle.edu.co">
+        <span class="material-icons">person</span>
+        <span><strong>Jhonnatan Cerón</strong><span class="mail">jhonnatan.ceron@correounivalle.edu.co</span></span>
+      </a>
+    </div>
+    <div class="uv-actions" style="margin-top:20px">
+      <a class="uv-btn uv-btn-ghost" href="javascript:history.back()"><span class="material-icons">arrow_back</span> Volver</a>
+      <a class="uv-btn" href="/pages/inicio/principal2.html"><span class="material-icons">dashboard</span> Ir a mi panel</a>
+    </div>
+  </div>
+</main>
+
+<script src="/js/core/layout.js" defer></script>
+</body>
+</html>

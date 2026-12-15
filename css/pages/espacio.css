@@ -1,0 +1,273 @@
+/* General */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 100vh;
+    color: #333;
+}
+
+/* Subir el contenido principal */
+.container {
+    margin-top: -130px !important; /* Súbelos más arriba */
+    padding-bottom: 300px; /* Evita que queden pegados abajo */
+}
+
+/* Ajustar los botones */
+.row {
+    margin-top: -90px !important; /* Mueve toda la fila hacia arriba */
+}
+
+/* Botones */
+.btn-large {
+    background-color: white !important;  /* Fondo blanco */
+    color: rgb(255, 0, 0) !important;               /* Letras rojas */
+    border: 2px solid red !important;    /* Borde rojo */
+    border-radius: 50px;                 /* Bordes redondeados */
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.2);
+    
+}
+
+/* Hover */
+.btn-large:hover {
+    background-color: red !important;  /* Fondo rojo */
+    color: rgb(255, 255, 255) !important;           /* Letras blancas */
+    transform: scale(1.1);
+    box-shadow: 0px 12px 20px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgb(0, 0, 0) !important;    /* Borde rojo */
+    border-radius: 50px;                 /* Bordes redondeados */
+}
+
+/* Íconos */
+.btn-large .material-icons {
+    color: rgb(255, 0, 0) !important;
+}
+
+.btn-large:hover .material-icons {
+    color: white !important;
+}
+
+
+/* Estilo para "Opciones de Espacio" con label */
+.titulo-opciones {
+    display: block; /* Asegura que se muestre correctamente */
+    font-weight: bold; /* Negrita */
+    color: #000000; /* Rojo oscuro */
+    text-shadow: 2px 2px 5px rgba(255, 0, 0, 0.3); /* Glow suave */
+    font-size: 26px; /* Un poco más grande */
+    letter-spacing: 1px; /* Espaciado elegante */
+    margin-bottom: 15px; /* Espaciado para que no quede pegado */
+}
+
+/* Animación de rebote */
+.bounce {
+    animation: bounce 0.6s ease-out;
+}
+
+@keyframes bounce {
+    0% {
+        transform: scale(1);
+    }
+    30% {
+        transform: scale(1.2);
+    }
+    50% {
+        transform: scale(1);
+    }
+    70% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+}
+
+}
+
+/* Ocultar las barras de desplazamiento pero mantener el scroll */
+::-webkit-scrollbar {
+    display: none; /* Oculta las barras de desplazamiento */
+}
+
+
+
+
+  
+  
+  
+  .contenedor-principal {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 40px 20px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-top: 70px;
+  }
+  
+  .card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    width: 300px;
+    height: 500px; /* mismo alto para todos */
+    text-align: center;
+    padding: 20px;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* para que el botón siempre esté abajo */
+    margin-top: 50px;
+  }
+  
+  
+  .card:hover {
+    transform: scale(1.03);
+  }
+
+  .card-img {
+    width: 200px;            /* Tamaño más grande */
+    height: 200px;
+    object-fit: contain;
+    margin: 0 auto 20px auto; /* Centrada horizontalmente + espacio abajo */
+    display: block;
+  }
+  
+  
+  .card h3 {
+    margin: 10px 0;
+    color: #c62828;
+  }
+  
+  .card p {
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+  
+  .btn {
+    text-decoration: none;
+    background-color: #c62828;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    display: flex; /* ← Añadido */
+    justify-content: center; /* ← Añadido */
+    align-items: center; /* ← Añadido */
+    transition: background-color 0.3s;
+  }
+  
+  
+  .btn:hover {
+    background-color: #b71c1c;
+  }
+  
+
+  footer {
+    background-color: #b71c1c;
+    color: #ffffff;
+    padding: 40px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 80px;
+    width: 100%;
+  }
+  
+  .footer-section {
+    flex: 1 1 300px;
+    margin: 10px;
+  }
+  
+  .footer-section h4 {
+    margin-bottom: 15px;
+    color: #ffffff;
+  }
+  
+  .footer-section p, .footer-section a {
+    color: #ffffff;
+    text-decoration: none;
+    line-height: 1.8;
+    font-size: 14px;
+  }
+  
+  .footer-section i.material-icons,
+  .footer-section i.fab {
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+  
+  .social-icons a {
+    margin-right: 15px;
+    color: #ffffff;
+    font-size: 42px;
+    transition: color 0.3s ease;
+  }
+  
+  .social-icons a:hover {
+    color: #ffffff;
+  }
+  
+  @media screen and (max-width: 768px) {
+    footer {
+      flex-direction: column;
+      text-align: center;
+    }
+    .footer-section {
+      margin-bottom: 20px;
+    }
+  }
+
+
+  /* Navegación */
+.nav-custom {
+  background-color: white;
+  padding: 10px;
+  text-align: left;
+  position: absolute;
+  top: 50px;
+  left: 0px;
+  font-size: 18px;
+  font-weight: bold;
+  z-index: 1;
+}
+
+.nav-custom ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-custom li {
+  display: inline-block;
+}
+
+.nav-custom a {
+  text-decoration: none;
+  color: black;
+  padding: 5px 10px;
+  border-radius: 5px;
+  transition: color 0.3s ease-in-out;
+  background-color: transparent !important;
+}
+
+.nav-custom a:hover {
+  color: blue !important;
+  background-color: transparent !important;
+}
+
+.nav-divider {
+  color: black;
+  font-weight: bold;
+  padding: 0 5px;
+  top: 10px;
+}
+

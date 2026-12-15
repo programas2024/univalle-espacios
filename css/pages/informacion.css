@@ -1,0 +1,123 @@
+/* General */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+ 
+    background-color: #ffffff; /* Blanco puro */
+   
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 100vh;
+    color: #write;
+}
+
+/* Header */
+.header-top {
+    background-color: #b71c1c;
+    color: rgb(255, 255, 255);
+    padding: 10px 20px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    height: 70px;
+}
+
+.header-logo {
+    height: 55px; /* Reduce el tamaño del logo */
+    margin-right: 8px;
+  }
+  .header-buttons {
+    display: flex;
+    gap: 15px;
+  }
+  
+  .header-title {
+    font-size: 24px;
+    position: absolute;
+    top: 50%; /* Lo coloca a la mitad del contenedor */
+    left: 80px; /* Ajusta la distancia del logo */
+    transform: translateY(-50%); /* Centra perfectamente */
+  }
+/* Main Content */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 30px 0;
+    margin-top: 70px;
+}
+
+.info-container {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: 80%;
+    max-width: 800px;
+    text-align: center;
+}
+
+.info-title {
+    font-size: 26px;
+    font-weight: bold;
+    color: #dc3545;
+    margin-bottom: 20px;
+}
+
+.info-text {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* Contenedor de los botones */
+.button-container {
+    display: flex;
+    justify-content: center; /* Centrado horizontal */
+    align-items: center; /* Centrado vertical */
+    margin-top: 20px;
+}
+
+/* Estilo del botón Salir */
+.exit-button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 5px; /* Bordes redondeados */
+    padding: 10px 30px;
+    font-size: 16px;
+    width: auto; /* Ajuste al tamaño del texto */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 0 10px; /* Espacio entre botones */
+}
+
+.exit-button:hover {
+    background-color: #b71c1c;
+    box-shadow: 0 0 10px rgba(220, 53, 69, 0.7);
+}
+
+/* Footer */
+footer {
+    background-color: #ffffff;
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+   
+}
+
+/* Eliminar estilos predeterminados de los enlaces */
+a {
+    text-decoration: none; /* Eliminar subrayado */
+}

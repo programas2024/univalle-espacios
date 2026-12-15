@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todos los espacios · Univalle Espacios</title>
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<main class="uv-main" id="contenido-principal">
+  <div class="uv-container">
+    <section class="uv-event-hero" aria-labelledby="tituloEspacios">
+      <div class="uv-event-hero-content">
+        <span class="uv-eyebrow"><span class="material-icons">fact_check</span> Catálogo completo</span>
+        <h1 class="uv-display" id="tituloEspacios">Todos los espacios</h1>
+        <p class="uv-lead">Consulta aulas, salas, auditorios y laboratorios de las tres sedes. Filtra por estado y sede para ver qué está disponible, ocupado o en mantenimiento.</p>
+      </div>
+      <div class="uv-event-hero-actions">
+        <a class="uv-btn uv-btn-ghost" href="/pages/espacios/espacio.html"><span class="material-icons">arrow_back</span> Volver a espacios</a>
+        <button type="button" class="uv-btn uv-btn-ghost" id="btnAyudaEspacios" data-ayuda="ver"><span class="material-icons">help_outline</span> ¿Cómo funciona?</button>
+        <a class="uv-btn" href="/pages/espacios/crear-espacio.html"><span class="material-icons">add_circle</span> Crear espacio</a>
+      </div>
+    </section>
+
+    <section class="uv-esp-stats" aria-label="Resumen del catálogo">
+      <div class="uv-stat">
+        <span class="uv-stat-label">Total</span>
+        <span class="uv-stat-value" id="statTotal">—</span>
+        <span class="uv-stat-hint" id="statTotalHint">Espacios registrados</span>
+      </div>
+      <div class="uv-stat is-green">
+        <span class="uv-stat-label">Disponibles</span>
+        <span class="uv-stat-value" id="statDisponibles">—</span>
+        <span class="uv-stat-hint">Se pueden reservar</span>
+      </div>
+      <div class="uv-stat is-red">
+        <span class="uv-stat-label">Ocupados</span>
+        <span class="uv-stat-value" id="statOcupados">—</span>
+        <span class="uv-stat-hint">En uso o con reserva</span>
+      </div>
+      <div class="uv-stat is-amber">
+        <span class="uv-stat-label">Mantenimiento</span>
+        <span class="uv-stat-value" id="statMantenimiento">—</span>
+        <span class="uv-stat-hint">Fuera de servicio</span>
+      </div>
+    </section>
+
+    <section class="uv-esp-filtros" aria-label="Filtros del catálogo">
+      <div class="uv-esp-buscador">
+        <span class="material-icons" aria-hidden="true">search</span>
+        <label class="uv-visually-hidden" for="espBuscar">Buscar espacio</label>
+        <input type="search" id="espBuscar" class="uv-input" placeholder="Buscar por nombre, código o ubicación…" autocomplete="off">
+      </div>
+      <div class="uv-esp-pills" role="group" aria-label="Filtrar por estado">
+        <button type="button" class="uv-esp-pill is-active" data-estado="todos" aria-pressed="true">
+          Todos <span class="uv-esp-pill-count" data-count="todos">0</span>
+        </button>
+        <button type="button" class="uv-esp-pill" data-estado="Disponible" aria-pressed="false">
+          Disponibles <span class="uv-esp-pill-count" data-count="Disponible">0</span>
+        </button>
+        <button type="button" class="uv-esp-pill" data-estado="Ocupado" aria-pressed="false">
+          Ocupados <span class="uv-esp-pill-count" data-count="Ocupado">0</span>
+        </button>
+        <button type="button" class="uv-esp-pill" data-estado="Mantenimiento" aria-pressed="false">
+          Mantenimiento <span class="uv-esp-pill-count" data-count="Mantenimiento">0</span>
+        </button>
+      </div>
+      <div class="uv-esp-sede">
+        <label class="uv-visually-hidden" for="espSede">Filtrar por sede</label>
+        <select id="espSede" class="uv-input">
+          <option value="todas">Todas las sedes</option>
+          <option value="Cali">Cali</option>
+          <option value="Sevilla">Sevilla</option>
+          <option value="Caicedonia">Caicedonia</option>
+        </select>
+      </div>
+    </section>
+
+    <p class="uv-esp-resumen" id="espResumen" role="status" aria-live="polite">Cargando espacios…</p>
+
+    <div class="uv-esp-loading" id="espLoading">
+      <span class="uv-spinner" aria-hidden="true"></span>
+      <p>Consultando la base de datos…</p>
+    </div>
+
+    <section class="uv-card-grid uv-card-grid--3 uv-esp-grid" id="espGrid" aria-label="Listado de espacios" hidden></section>
+
+    <div class="uv-empty" id="espVacio" hidden>
+      <span class="material-icons">search_off</span>
+      <h3>No hay espacios con esos filtros</h3>
+      <p id="espVacioTexto">Prueba con otra sede, otro estado o borra la búsqueda.</p>
+      <button type="button" class="uv-btn uv-btn-ghost" id="espLimpiarFiltros" style="margin-top:14px">
+        <span class="material-icons">filter_alt_off</span> Limpiar filtros
+      </button>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="/js/core/api.js"></script>
+<script src="/js/modules/espacios-ayuda.js"></script>
+<script src="/js/pages/consulta-espacios.js"></script>
+<script src="/js/core/layout.js" defer></script>
+</body>
+</html>

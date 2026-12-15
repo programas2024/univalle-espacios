@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentación · Univalle Espacios</title>
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+
+<main class="uv-main" id="contenido-principal">
+  <div class="uv-container">
+    <section class="uv-event-hero" aria-labelledby="tituloDoc">
+      <div class="uv-event-hero-content">
+        <span class="uv-eyebrow uv-eyebrow--light"><span class="material-icons">menu_book</span>Guía de uso</span>
+        <h1 class="uv-display uv-display--light" id="tituloDoc">Documentación de la plataforma</h1>
+        <p class="uv-lead uv-lead--light">Qué es Univalle Espacios, para qué sirve cada módulo y cómo aprovecharlo según tu rol. Esta guía explica el producto, no la API.</p>
+      </div>
+      <div class="uv-actions uv-event-hero-actions">
+        <a class="uv-btn uv-btn-ghost" href="/pages/ayuda/ayuda-api.html">
+          <span class="material-icons">code</span>Guía técnica / API
+        </a>
+        <a class="uv-btn" href="/pages/ayuda/soporte.html">
+          <span class="material-icons">support_agent</span>Ir a soporte
+        </a>
+      </div>
+    </section>
+
+    <div class="uv-help-layout">
+      <nav class="uv-help-nav" aria-label="Contenido de la documentación">
+        <a href="#que-es" data-target="que-es"><span class="material-icons">info</span>Qué es</a>
+        <a href="#empezar" data-target="empezar"><span class="material-icons">login</span>Cómo empezar</a>
+        <a href="#roles" data-target="roles"><span class="material-icons">groups</span>Roles</a>
+        <a href="#inicio" data-target="inicio"><span class="material-icons">home</span>Inicio</a>
+        <a href="#espacios" data-target="espacios"><span class="material-icons">apartment</span>Espacios</a>
+        <a href="#solicitudes" data-target="solicitudes"><span class="material-icons">inbox</span>Solicitudes</a>
+        <a href="#eventos" data-target="eventos"><span class="material-icons">campaign</span>Eventos</a>
+        <a href="#calendario" data-target="calendario"><span class="material-icons">calendar_month</span>Calendario</a>
+        <a href="#archivos" data-target="archivos"><span class="material-icons">folder</span>Mis archivos</a>
+        <a href="#perfil" data-target="perfil"><span class="material-icons">badge</span>Perfil y ajustes</a>
+        <a href="#preguntas" data-target="preguntas"><span class="material-icons">quiz</span>Preguntas frecuentes</a>
+        <a href="#soporte" data-target="soporte"><span class="material-icons">support_agent</span>Soporte</a>
+      </nav>
+
+      <div class="uv-help-content">
+        <section class="uv-help-card" id="que-es">
+          <h3><span class="material-icons">info</span>¿Qué es Univalle Espacios?</h3>
+          <p>Es la plataforma de la Universidad del Valle para <strong>administrar los espacios públicos del campus</strong> y la actividad que ocurre en ellos. Reúne en un mismo lugar la reserva de zonas, la revisión de solicitudes, la agenda de eventos y la comunicación con la comunidad universitaria.</p>
+          <p>El objetivo es que cualquier persona encuentre un espacio adecuado, lo solicite con claridad y reciba respuesta sin trámites dispersos. Los administradores, por su parte, obtienen una vista ordenada de lo que se pide y de lo que ya está ocupado.</p>
+          <ul>
+            <li><strong>Estudiantes:</strong> consultan espacios, envían solicitudes y siguen sus eventos.</li>
+            <li><strong>Administradores:</strong> aprueban o rechazan solicitudes y mantienen actualizada la información.</li>
+            <li><strong>Comunidad:</strong> se informa de noticias, eventos y fechas del semestre.</li>
+          </ul>
+        </section>
+
+        <section class="uv-help-card" id="empezar">
+          <h3><span class="material-icons">login</span>Cómo empezar</h3>
+          <p>Entra con el código de tu cuenta y tu contraseña desde <a href="/pages/auth/login.html">Iniciar sesión</a>. El sistema reconoce tu rol automáticamente y te lleva al panel que te corresponde: administradores a la portada de gestión y estudiantes a su panel de herramientas.</p>
+          <ul>
+            <li>Si olvidaste tu contraseña, usa <a href="/pages/auth/forgot-password.html">¿Olvidaste tu contraseña?</a></li>
+            <li>Puedes cambiarla cuando quieras desde <a href="/pages/auth/change-password.html">Cambiar contraseña</a>.</li>
+            <li>Arriba siempre verás la misma navegación: Inicio, Espacios, Solicitudes, Eventos, Calendario, Ayuda y Documentación.</li>
+          </ul>
+        </section>
+
+        <section class="uv-help-card" id="roles">
+          <h3><span class="material-icons">groups</span>Qué puede hacer cada rol</h3>
+          <div class="uv-grid uv-grid-3" style="margin-top:14px">
+            <div class="uv-card">
+              <h4 class="uv-card-title"><span class="material-icons" style="color:var(--uv-red);vertical-align:middle">school</span> Estudiante</h4>
+              <p class="uv-card-text">Explora espacios, crea solicitudes para actividades académicas o culturales y consulta el estado de cada una. También ve los eventos publicados y las fechas del calendario.</p>
+            </div>
+            <div class="uv-card">
+              <h4 class="uv-card-title"><span class="material-icons" style="color:var(--uv-red);vertical-align:middle">admin_panel_settings</span> Administrador</h4>
+              <p class="uv-card-text">Gestiona espacios y su disponibilidad, atiende la bandeja de solicitudes, publica novedades y organiza la agenda. Puede revisar el detalle de otros administradores.</p>
+            </div>
+            <div class="uv-card">
+              <h4 class="uv-card-title"><span class="material-icons" style="color:var(--uv-red);vertical-align:middle">verified_user</span> Administrador especial</h4>
+              <p class="uv-card-text">Tiene las funciones de administración y además puede moderar el equipo, validar accesos sensibles y supervisar la clasificación de administradores.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="uv-help-card" id="inicio">
+          <h3><span class="material-icons">home</span>Inicio y portada</h3>
+          <p>La portada reúne los accesos principales a cada módulo en tarjetas. Cada tarjeta explica en una frase para qué sirve el módulo y te lleva directo a él. Desde la barra superior puedes buscar un módulo por nombre, cambiar el tamaño de letra, alternar el tema claro/oscuro y abrir tu perfil.</p>
+          <ul>
+            <li><strong>Panel de administración:</strong> resumen de gestión con accesos a solicitudes y espacios.</li>
+            <li><strong>Panel del estudiante:</strong> herramientas para solicitar espacios, revisar la bandeja y consultar información.</li>
+          </ul>
+        </section>
+
+        <section class="uv-help-card" id="espacios">
+          <h3><span class="material-icons">apartment</span>Espacios universitarios</h3>
+          <p>Aquí se consulta qué zonas existen en cada sede, cuánta capacidad tienen y en qué estado se encuentran. La información se puede filtrar por sede, tipo y disponibilidad para elegir el espacio correcto antes de solicitar.</p>
+          <ul>
+            <li>Consulta el detalle de cada espacio: ubicación, capacidad y condiciones.</li>
+            <li>Inicia una solicitud desde el espacio que te interesa.</li>
+            <li>Los administradores pueden crear, actualizar o retirar espacios del catálogo.</li>
+          </ul>
+        </section>
+
+        <section class="uv-help-card" id="solicitudes">
+          <h3><span class="material-icons">inbox</span>Solicitudes</h3>
+          <p>Es el corazón del flujo de reservas. Una solicitud indica el espacio, la fecha, la hora y el motivo de la actividad. El administrador la revisa y la aprueba o rechaza; el solicitante puede seguir su estado en todo momento.</p>
+          <ul>
+            <li><strong>Crear:</strong> elige espacio, fecha y horario, y describe la actividad.</li>
+            <li><strong>Revisar:</strong> la bandeja muestra las solicitudes pendientes y su detalle.</li>
+            <li><strong>Responder:</strong> aprueba o rechaza con un comentario para dejar trazabilidad.</li>
+            <li><strong>Corregir o eliminar:</strong> mientras la solicitud lo permita, puedes ajustarla o retirarla.</li>
+          </ul>
+        </section>
+
+        <section class="uv-help-card" id="eventos">
+          <h3><span class="material-icons">campaign</span>Eventos y noticias</h3>
+          <p>Difunde la agenda institucional. Cada evento tiene título, descripción, fecha, hora, sede y lugar. Los eventos ayudan a que la comunidad se anticipe y a que los espacios no se crucen con actividades ya programadas.</p>
+          <ul>
+            <li>Filtra por sede, tipo o mes para encontrar lo que te interesa.</li>
+            <li>Marca un evento como visto para llevar tu propio control.</li>
+            <li>Los administradores publican y actualizan eventos; las métricas muestran cuántas personas los han visto.</li>
+          </ul>
+        </section>
+
+        <section class="uv-help-card" id="calendario">
+          <h3><span class="material-icons">calendar_month</span>Calendario</h3>
+          <p>Organiza el semestre en una vista mensual. El calendario reúne fechas académicas y eventos para que puedas planear con anticipación y detectar choques de horario antes de solicitar un espacio.</p>
+          <ul>
+            <li>Navega entre meses y revisa los eventos de cada día.</li>
+            <li>Usa el calendario junto con la bandeja para elegir fechas libres.</li>
+          </ul>
+        </section>
+
+        <section class="uv-help-card" id="archivos">
+          <h3><span class="material-icons">folder</span>Mis archivos (repositorio)</h3>
+          <p>Espacio privado para guardar y consultar documentos de tus procesos. El acceso está protegido con un PIN, de modo que solo tú puedas abrir tus archivos.</p>
+          <ul>
+            <li>Ingresa tu PIN para desbloquear el repositorio.</li>
+            <li>Consulta los documentos asociados a tus solicitudes y actividades.</li>
+            <li>Si no recuerdas tu PIN, solicita apoyo desde <a href="/pages/ayuda/soporte.html">Soporte</a>.</li>
+          </ul>
+        </section>
+
+        <section class="uv-help-card" id="perfil">
+          <h3><span class="material-icons">badge</span>Perfil y ajustes</h3>
+          <p>El ícono de persona abre un resumen de tu cuenta: nombre, usuario, rol, correo y sede. Desde ahí puedes ver tu perfil completo, elegir qué datos compartir y cambiar tu foto o avatar.</p>
+          <ul>
+            <li><strong>Preferencias de perfil:</strong> decide si se muestran nombre, apellidos, edad, género, correo, país y sede.</li>
+            <li><strong>Ajustes de lectura:</strong> aumenta o reduce el tamaño de letra y cambia entre tema claro y oscuro. La preferencia se recuerda en tu navegador.</li>
+            <li><strong>Ver perfil completo:</strong> abre <a href="/pages/perfil/perfil.html">Mi perfil</a> con todos los datos de tu cuenta.</li>
+          </ul>
+        </section>
+
+        <section class="uv-help-card" id="preguntas">
+          <h3><span class="material-icons">quiz</span>Preguntas frecuentes</h3>
+          <ul>
+            <li><strong>¿Necesito una cuenta para ver espacios?</strong> Puedes explorar el catálogo, pero para solicitar un espacio debes iniciar sesión.</li>
+            <li><strong>¿Cuánto tarda una solicitud?</strong> Depende del administrador del espacio; el estado se actualiza en tu bandeja.</li>
+            <li><strong>¿Puedo cambiar una solicitud ya enviada?</strong> Sí, mientras no haya sido cerrada, desde el detalle de la solicitud.</li>
+            <li><strong>¿Por qué no veo mi nombre completo?</strong> Revisa tus preferencias de perfil; algunos datos pueden estar ocultos por decisión tuya.</li>
+            <li><strong>¿La letra se ve muy pequeña?</strong> Usa el botón de tamaño de letra en la barra superior o en el menú de ajustes.</li>
+          </ul>
+        </section>
+
+        <section class="uv-help-card" id="soporte">
+          <h3><span class="material-icons">support_agent</span>¿Necesitas más ayuda?</h3>
+          <p>Si el problema es de uso de la plataforma, revisa esta guía o escribe a <a href="/pages/ayuda/soporte.html">Soporte</a>. Si eres desarrollador y necesitas integrarte con el sistema, consulta la <a href="/pages/ayuda/ayuda-api.html">documentación técnica y la API</a>.</p>
+          <div class="uv-actions" style="margin-top:6px">
+            <a class="uv-btn" href="/pages/ayuda/soporte.html"><span class="material-icons">support_agent</span>Ir a soporte</a>
+            <a class="uv-btn uv-btn-ghost" href="/pages/ayuda/ayuda-api.html"><span class="material-icons">code</span>Guía técnica</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  /* -------------------- Sincronización nav ↔ contenido -------------------- */
+  var nav = document.querySelector(".uv-help-nav");
+  var links = nav ? nav.querySelectorAll("a[data-target]") : [];
+  var sections = document.querySelectorAll(".uv-help-card[id]");
+  var navOffset = 0;
+
+  function getNavOffset() {
+    var style = getComputedStyle(document.documentElement);
+    var navH = style.getPropertyValue("--uv-nav-h").trim();
+    return navH ? parseInt(navH, 10) + 18 : 90;
+  }
+  navOffset = getNavOffset();
+
+  function scrollToSection(targetId) {
+    var section = document.getElementById(targetId);
+    if (!section) return;
+    var top = section.getBoundingClientRect().top + window.scrollY - navOffset;
+    window.scrollTo({ top: top, behavior: "smooth" });
+  }
+
+  function setActiveLink(targetId) {
+    links.forEach(function (link) {
+      var isActive = link.getAttribute("data-target") === targetId;
+      link.classList.toggle("is-active", isActive);
+    });
+  }
+
+  function onLinkClick(event) {
+    var link = event.currentTarget;
+    var target = link.getAttribute("data-target");
+    if (!target) return;
+    event.preventDefault();
+    scrollToSection(target);
+    setActiveLink(target);
+    history.pushState(null, "", "#" + target);
+  }
+
+  function onScroll() {
+    var scrollY = window.scrollY + navOffset + 20;
+    var activeTarget = null;
+    sections.forEach(function (section) {
+      var rect = section.getBoundingClientRect();
+      var top = rect.top + window.scrollY;
+      var bottom = top + rect.height;
+      if (scrollY >= top && scrollY < bottom) {
+        activeTarget = section.id;
+      }
+    });
+    if (activeTarget) setActiveLink(activeTarget);
+  }
+
+  if (nav && links.length && sections.length) {
+    navOffset = getNavOffset();
+    links.forEach(function (link) {
+      link.addEventListener("click", onLinkClick);
+    });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    var hash = window.location.hash.slice(1);
+    if (hash) {
+      setActiveLink(hash);
+      setTimeout(function () { scrollToSection(hash); }, 100);
+    } else if (sections[0]) {
+      setActiveLink(sections[0].id);
+    }
+  }
+});
+</script>
+
+<script src="/js/core/layout.js" defer></script>
+</body>
+</html>

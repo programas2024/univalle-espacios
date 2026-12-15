@@ -1,0 +1,162 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin-top: 170;
+  }
+
+  .btn-opcion {
+    background-color: #e53935;
+    color: white;
+    font-size: 20px;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(229, 57, 53, 0.6);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #b71c1c;
+    margin-left:0px;
+    margin-top: 80px;
+    
+  }
+
+  .btn-opcion:hover {
+    background-color: #b71c1c;
+    box-shadow: 0 0 20px rgba(229, 57, 53, 0.8);
+  }
+
+  aside h3 {
+    font-size: 18px;
+    color: #333;
+    margin-top: 100px;
+  }
+
+  hr {
+    border: 0;
+    height: 1px;
+    background: #ccc;
+    margin-top: 100px 0;
+  }
+
+  .card-boton {
+    width: 280px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    overflow: hidden;
+    background: #fff;
+    transition: transform 0.3s ease;
+    margin-top: 80px;
+  }
+
+  .card-boton:hover {
+    transform: translateY(-5px);
+  }
+
+  .card-boton img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .card-boton .card-content {
+    padding: 15px;
+  }
+
+  .card-boton .card-title {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #D32F2F;
+  }
+
+  .menu-botones {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    gap: 40px;
+    padding: 40px;
+    flex-wrap: wrap;
+    margin-top: 70px;
+  }
+
+
+  .modal-seguridad {
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .modal-contenido {
+    position: relative;
+    background: white;
+    border: 3px solid red;
+    padding: 30px 40px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    color: black;
+  }
+  
+  .modal-contenido h5 {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+  
+  .pin-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+  }
+  
+  .pin-inputs input {
+    width: 40px;
+    height: 50px;
+    font-size: 24px;
+    text-align: center;
+    border: 2px solid black;
+    background: white;
+    color: black;
+    border-radius: 5px;
+  }
+  
+  .cerrar-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: black;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  
+  .cerrar-modal:hover {
+    color: red;
+  }
+  
+  .modal-soporte {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 14px;
+    text-decoration: underline;
+    color: #007bff;
+  }
+

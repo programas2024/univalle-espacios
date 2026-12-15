@@ -1,0 +1,129 @@
+/* Estilos generales */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+}
+
+/* Estilos para el encabezado */
+.header-top {
+    background-color: #d32f2f; /* Rojo */
+    padding: 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+}
+
+.header-logo {
+    width: 50px;
+    margin-right: 10px;
+}
+
+.header-title {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+/* Estilos para el formulario */
+.form-container {
+    width: 60%;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+form {
+    margin: 0;
+}
+
+fieldset {
+    border: 2px solid #d32f2f;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+legend {
+    font-size: 1.8em;
+    color: #d32f2f;
+    font-weight: bold;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+    display: block;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    font-size: 1em;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+input[readonly] {
+    background-color: #f1f1f1;
+}
+
+/* Estilos para los botones */
+.form-buttons {
+    display: flex;
+    justify-content: space-between;
+}
+
+button, a {
+    padding: 10px 20px;
+    font-size: 1.1em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    text-decoration: none;
+}
+
+button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+}
+
+button:hover {
+    background-color: #218838;
+}
+
+a {
+    background-color: #dc3545;
+    color: white;
+}
+
+a:hover {
+    background-color: #c82333;
+}
+
+/* Estilos de footer */
+footer {
+    text-align: center;
+    padding: 10px;
+    background-color: #d32f2f;
+    color: white;
+    margin-top: 30px;
+}
+
+/* Estilos de los campos */
+select {
+    font-size: 1em;
+}
+
+/* Agregar un poco de espacio alrededor del formulario */
+.form-container {
+    margin-top: 30px;
+}

@@ -1,0 +1,221 @@
+/* --- ESTILOS GENERALES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+    color: #333;
+    padding: 20px;
+}
+
+/* --- ENCABEZADO SUPERIOR --- */
+.header-top {
+    background-color: #b71c1c;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-radius: 8px;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+}
+
+.header-logo {
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+}
+
+.header-title {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.btn-header {
+    background-color: white;
+    color: #b71c1c;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-header:hover {
+    background-color: #f2f2f2;
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.container {
+    width: 90%;
+    margin: auto;
+    text-align: center;
+}
+
+/* --- TITULO PRINCIPAL --- */
+h4 {
+    margin: 20px 0;
+    color: #b71c1c;
+}
+
+/* --- TARJETAS DE ADMINISTRADORES --- */
+.card {
+    border-radius: 10px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #b71c1c;
+}
+
+/* --- DISEÑO DE TABLA PARA CLASIFICACIÓN --- */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.admin-table thead {
+    background-color: #b71c1c;
+    color: white;
+}
+
+.admin-table th, .admin-table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+.admin-table tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* --- ESTADOS DE ADMINISTRADORES --- */
+.estado-admin {
+    font-weight: bold;
+}
+
+.green-text {
+    color: green;
+}
+
+.red-text {
+    color: red;
+}
+
+/* --- MODAL GENERAL (SE ADAPTA AL CONTENIDO) --- */
+.modal {
+    background: linear-gradient(to bottom, #ffffff, #f7f7f7);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    padding: 20px;
+    transform: translateY(-20px) scale(0.9);
+    opacity: 0;
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+    max-width: 90%; /* 🔹 Se ajusta al contenido sin ser demasiado grande */
+    max-height: 90vh; /* 🔹 Permite que crezca sin desbordar la pantalla */
+    overflow: hidden; /* 🔹 Evita el desbordamiento inicial */
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Animación al abrir el modal --- */
+.modal.open {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+/* --- ENCABEZADO (ELEGANTE Y MODERNO) --- */
+.modal-content h4 {
+    background: linear-gradient(to right, #444, #222);
+    color: white;
+    padding: 12px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(50, 50, 50, 0.7);
+}
+
+/* --- CUERPO DEL MODAL (SE ADAPTA AL CONTENIDO) --- */
+.modal-content {
+    font-size: 18px;
+    color: #333;
+    padding: 10px;
+    overflow-y: auto; /* 🔹 Permite el scroll solo si es necesario */
+    flex-grow: 1;
+    scrollbar-width: none; /* 🔹 Oculta el scroll en Firefox */
+}
+
+/* --- HACER EL SCROLL INVISIBLE --- */
+.modal-content::-webkit-scrollbar {
+    width: 0px; /* 🔹 Oculta la barra en Chrome y Edge */
+}
+
+/* --- PIE DEL MODAL (MENOS ANCHO Y MÁS BONITO) --- */
+.modal-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    background: #333;
+    border-radius: 0 0 12px 12px;
+    width: 100%; /* 🔹 Se adapta al modal */
+}
+
+/* --- BOTÓN DE CIERRE (TEXTO CENTRADO Y MEJORADO) --- */
+.modal-footer a {
+    background: white;
+    color: #333;
+    font-weight: bold;
+    border-radius: 6px;
+    padding: 12px 30px; /* 🔹 Más ancho para centrar el texto */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s, color 0.3s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.modal-footer a:hover {
+    background: #f2f2f2;
+    color: #000;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* --- IMAGEN DE PERFIL DEL ADMIN (MEJORADA) --- */
+.admin-avatar {
+    width: 60px; /* 🔹 Tamaño mejorado */
+    height: 60px;
+    border-radius: 50%; /* 🔹 Hace que la imagen sea redonda */
+    object-fit: cover; /* 🔹 Ajusta la imagen sin deformarla */
+    border: 3px solid #bbb; /* 🔹 Borde más sutil */
+    margin-bottom: 15px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+#modalImagen {
+    width: 120px; /* Ajusta el tamaño según sea necesario */
+    height: 120px; /* Asegura que la imagen tenga dimensiones fijas */
+    border-radius: 50%; /* Si quieres que sea redonda */
+    object-fit: cover; /* Evita deformaciones */
+    display: block;
+    margin: 10px auto; /* Centra la imagen en el modal */
+    border: 3px solid #bbb; /* Agrega un borde sutil */
+}

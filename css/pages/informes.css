@@ -1,0 +1,51 @@
+/* Estilo para el encabezado */
+.header-top {
+    background-color: rgb(168, 65, 65);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  
+  .header-left {
+    display: flex;
+    align-items: center;
+  }
+  
+  .header-logo {
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+  }
+  
+  .header-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+  }
+  
+  /* Estilo para la imagen del contenedor */
+  .image-container {
+    text-align: center;
+  }
+  
+  .image-container img {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  /* Estilo para el texto informativo */
+  .info-text {
+    font-size: 18px;
+    line-height: 1.6;
+    text-align: justify;
+  }
+  
+  /* Estilo para el botón */
+  .button-container .btn {
+    font-size: 16px;
+    padding: 10px 20px;
+    width: 150px;
+  }
+  

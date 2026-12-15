@@ -1,0 +1,1215 @@
+/* Header */
+.header-top {
+  background-color: #b71c1c;
+  color: rgb(255, 255, 255);
+  padding:10px 20px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  height: 70px;
+}
+
+
+.header-logo {
+  height: 55px; /* Reduce el tamaño del logo */
+  margin-right: 8px;
+}
+.header-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.header-title {
+  font-size: 26px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: white;
+  position: absolute;
+  top: 50%;
+  left: 100px; /* Aumenta este valor para más separación */
+  transform: translateY(-50%);
+}
+
+
+.btn-header {
+  color: white;
+  font-size: 28px;
+  text-decoration: none;
+}
+
+/* Contenedor Principal */
+.container {
+  margin-top: 80px !important;
+  padding: 50px;
+}
+
+/* Ajuste de Botones */
+.row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 80px !important;
+  left: 20px;
+}
+
+/* Botones tamaño intermedio personalizado */
+.btn-floating.custom-size {
+  width: 95px;
+  height: 95px;
+  line-height: 95px;
+}
+
+.btn-floating.custom-size i {
+  font-size: 32px;
+}
+
+
+
+.option-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  position: relative;
+  top: 0; /* Se eliminan valores negativos */
+}
+
+.btn-floating {
+  width: 70px;
+  height: 90px;
+  font-size: 36px;
+}
+
+.button-text {
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 5px;
+}
+
+.large-icon i.material-icons {
+  font-size: 70px !important; /* Puedes ajustar este valor */
+  line-height: 86px;          /* Para alinear verticalmente */
+}
+
+
+/* Ajuste de la posición de los tooltips */
+.tooltip-custom .material-tooltip {
+  margin-top: 10px !important; /* Baja un poco el tooltip */
+  transform: translateY(10px) !important;
+}
+
+
+.perfil-panel {
+  position: fixed;
+  top: 70px;
+  right: -280px;
+  width: 280px;
+  height: auto;
+  background-color: white;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.2); /* Sombra más sutil */
+  padding: 20px;
+  transition: right 0.4s ease-in-out; /* Transición más fluida */
+  border-left: 4px solid #d32f2f;
+  border-radius: 10px 0 0 10px;
+  z-index: 100;
+}
+
+/* Clase para mostrar el panel */
+.perfil-panel.mostrar {
+  right: 0;
+}
+
+/* Botón de cierre con mejor visibilidad */
+.cerrar-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  float: right;
+  color: #333; /* Color oscuro para mayor visibilidad */
+  transition: color 0.3s ease-in-out;
+}
+
+.cerrar-btn:hover {
+  color: #d32f2f; /* Rojo Univalle cuando pasa el mouse */
+}
+
+/* Mejor separación de los datos */
+.perfil-panel p {
+  color: black;
+  font-weight: bold;
+  margin-bottom: 8px; /* Espacio entre los textos */
+}
+
+/* Estilo para el icono del usuario */
+.perfil-icono {
+  display: block;
+  width: 60px;
+  height: 60px;
+  background-color: #d32f2f;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 60px;
+  border-radius: 50%;
+  margin: 0 auto 15px auto; /* Centrado con margen abajo */
+}
+
+.perfil-titulo {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.perfil-upload {
+  display: inline-block;
+  cursor: pointer;
+  border-radius: 50%;
+  overflow: hidden;
+  width: 90px;
+  height: 90px;
+  border: 4px solid #d32f2f; /* Borde rojo Univalle */
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease-in-out;
+}
+
+.perfil-upload:hover {
+  transform: scale(1.1);
+}
+
+.perfil-upload img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Hace que la imagen se ajuste bien */
+}
+
+.ver-perfiles-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 24px;
+  color: #d32f2f; /* Rojo Univalle */
+}
+
+.ver-perfiles-btn i {
+  font-size: 28px;
+}
+
+.ver-perfiles-btn:hover {
+  color: black;
+}
+.chat-panel {
+  position: fixed;
+  bottom: 0;
+  right: -400px; /* Oculto inicialmente */
+  width: 380px;
+  height: 450px;
+  background: white;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.3);
+  border-radius: 15px 15px 0 0;
+  transition: right 0.4s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+}
+
+.chat-panel.mostrar {
+  right: 20px;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: rgb(214, 22, 22);
+  color: white;
+  border-radius: 15px 15px 0 0;
+}
+
+#chatMensajes {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 10px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  height: 200px;
+  border-radius: 5px;
+}
+
+.chat-buttons {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+}
+
+.cerrar-btn {
+  color: white;
+  cursor: pointer;
+}
+
+.fixed-action-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+}
+
+
+.cerrar-sesion-btn {
+  background-color: #dc3545; /* Rojo */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin-top: 15px;
+  transition: background 0.3s;
+}
+
+.cerrar-sesion-btn:hover {
+  background-color: #b71c1c;
+}
+/* Fondo oscuro del modal */
+#custom-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6); /* Más oscuro para mejor visibilidad */
+  display: none; /* 🔴 Asegura que el modal esté oculto al inicio */
+  align-items: center;
+  justify-content: center;
+  z-index: 9999; /* Asegura que esté encima de todo */
+}
+
+
+
+/* Enlace de ayuda */
+.modal-help-link {
+  display: block;
+  margin-top: 10px;
+  color: red;
+  background: white;
+  padding: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  border: none;
+  cursor: pointer; /* Cambia el cursor a "mano" */
+  transition: all 0.3s ease; /* Transición suave */
+}
+
+/* Efecto hover: subrayado */
+.modal-help-link:hover {
+  text-decoration: underline;
+}
+
+
+
+.modal {
+  display: none; /* Oculto por defecto */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 1000vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  align-items: center;
+  justify-content: center;
+  margin-top: 80px;
+}
+
+
+.modal-content {
+  background: #fff;
+  padding: 60px;
+  border-radius: 15px;
+  text-align: center;
+  width: 60%;
+  height: 200%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.3s ease-in-out;
+  margin-top: 470px;
+  z-index: 1100;
+}
+
+
+
+/* Títulos */
+.modal-content h2 {
+  font-size: 22px;
+  margin-bottom: 15px;
+  color: #333;
+  font-weight: bold;
+}
+
+.modal-content h3 {
+  font-size: 18px;
+  margin-top: 20px;
+  color: #444;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* Contenedor de imágenes */
+.imagenes {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.imagenes img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  border: 3px solid transparent;
+}
+
+.imagenes img:hover {
+  transform: scale(1.1);
+  border-color: #007bff;
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.4);
+}
+
+/* Botón de cierre */
+.btn-cerrar {
+  margin-top: 15px;
+  padding: 10px 15px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.btn-cerrar:hover {
+  background-color: #c82333;
+}
+
+
+
+/* 🔹 Ocultar el modal al cargar la página */
+#configuracionModal {
+  display: none; /* Ahora sí se oculta correctamente */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  justify-content: center;
+  align-items: center;
+}
+
+/* 🔹 Contenido del Modal */
+.configuracion-contenido {
+  background: white;
+  padding: 20px;
+  width: 350px;
+  border-radius: 10px;
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  position: relative;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* 🔹 Animación para que el modal aparezca suavemente */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 🔹 Labels con efecto visual mejorado */
+.configuracion-contenido label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* 🔹 Cambiar el fondo cuando está activado */
+.configuracion-contenido label.checked {
+  background: #d9ebfd;
+  color: rgb(0, 0, 0);
+}
+
+/* 🔹 Iconos de estado (✅ / ❌) */
+.configuracion-contenido label::after {
+  content: " ❌";
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+/* 🔹 Cuando está activado, cambiar el icono a ✅ */
+.configuracion-contenido label.checked::after {
+  content: " ✅";
+}
+
+/* 🔹 Checkboxes con efecto de activación */
+.configuracion-contenido input[type="checkbox"] {
+  appearance: none;
+  width: 40px;
+  height: 20px;
+  background: #ccc;
+  border-radius: 10px;
+  position: relative;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* 🔹 Botón dentro del switch */
+.configuracion-contenido input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+  top: 1px;
+  left: 2px;
+  transition: 0.3s;
+}
+
+/* 🔹 Activado (color azul con botón a la derecha) */
+.configuracion-contenido input[type="checkbox"]:checked {
+  background: #ffffff;
+}
+
+.configuracion-contenido input[type="checkbox"]:checked::before {
+  left: 20px;
+}
+
+/* 🔹 Botón de Guardar */
+.guardar-btn {
+  background: #007bff;
+  color: white;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+.guardar-btn:hover {
+  background: #0056b3;
+}
+
+/* 🔹 Botón de Cerrar */
+.cerrar-btn {
+  background: #dc3545;
+  color: white;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 5px;
+}
+
+.cerrar-btn:hover {
+  background: #b02a37;
+}
+
+/* 🔹 Estilizar el botón de configuración */
+#configuracionBtn {
+  background: white;
+  border: none;
+  cursor: pointer;
+  font-size: 24px;
+  padding: 10px;
+  border-radius: 50%;
+  transition: 0.3s;
+  margin-top: -20px;
+}
+
+#configuracionBtn:hover {
+  background: #f0f0f0;
+}
+
+
+/* 🔹 Ocultar modal al cargar la página */
+.hidden {
+  display: none !important;
+}
+
+/* 🔹 Bloquear interacción con la página */
+body.modal-abierto {
+  overflow: hidden;
+}
+
+/* 🔹 Fondo oscuro fijo */
+.modal-sesion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+/* 🔹 Contenedor del mensaje */
+.modal-sesion-content {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  width: 350px;
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* 🔹 Botón Aceptar */
+.modal-sesion-btn {
+  background: #aa0e0e;
+  color: white;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+.modal-sesion-btn:hover {
+  background: #ec3434;
+}
+
+/* 🔹 Enlace de ayuda */
+.modal-sesion-help-link {
+  display: block;
+  margin-top: 10px;
+  color: #b90606;
+  text-decoration: none;
+}
+
+.modal-sesion-help-link:hover {
+  text-decoration: underline;
+}
+
+/* 🔹 Animación de entrada */
+@keyframes fadeIn {
+  from {
+      opacity: 0;
+      transform: scale(0.9);
+  }
+  to {
+      opacity: 1;
+      transform: scale(1);
+  }
+}
+
+
+
+
+
+.main-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 90px;
+}
+
+.option-box {
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  padding: 25px 20px 35px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.option-box:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease-in-out;
+}
+
+.option-box img {
+  width: 250px;
+  height: 250px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+.option-box h3 {
+  margin: 10px 0 5px;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.option-box p {
+  color: #555;
+  font-size: 0.95rem;
+  padding: 10px;
+  margin-bottom: 25px;
+}
+
+.option-box a {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #e53935; /* Rojo fuerte */
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  box-shadow: 0 0 10px rgba(229, 57, 53, 0.6);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.option-box a:hover {
+  background-color: #b71c1c;
+  box-shadow: 0 0 20px rgba(229, 57, 53, 0.8);
+}
+
+@media (max-width: 600px) {
+  .option-box img {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+
+footer {
+  background-color: #b71c1c;
+  color: #ffffff;
+  padding: 40px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 80px;
+}
+
+.footer-section {
+  flex: 1 1 300px;
+  margin: 10px;
+}
+
+.footer-section h4 {
+  margin-bottom: 15px;
+  color: #ffffff;
+}
+
+.footer-section p, .footer-section a {
+  color: #ffffff;
+  text-decoration: none;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.footer-section i.material-icons,
+.footer-section i.fab {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+.social-icons a {
+  margin-right: 15px;
+  color: #fff;
+  font-size: 42px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #ffffff;
+}
+
+@media screen and (max-width: 768px) {
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-section {
+    margin-bottom: 20px;
+  }
+}
+
+* {
+  font-family: Arial, sans-serif;
+}
+
+
+
+#unibot-chat-overlay {
+  position: fixed;
+  top: 50%;
+  left: 80%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  height: 600px;
+  z-index: 9998;
+  display: none;
+ 
+}
+
+#unibot-chat {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 2px solid #000000;
+}
+
+
+/* Para que el chat ocupe mejor el espacio vertical */
+.unibot-body {
+  overflow-y: auto;
+  flex-grow: 1;
+  padding: 10px;
+  background-color: #f9f9f9;
+}
+
+/* Entrada de mensaje, audio y enviar más grandes y cómodos */
+.unibot-input-group {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  border-top: 1px solid #ccc;
+  background: #fff;
+}
+
+#user-input {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: transparent;
+  color: black;
+}
+
+#enviar-btn,
+#audio-btn {
+  background: #b71c1c;
+  color: white;
+  border: none;
+  padding: 10px 12px;
+  margin-left: 6px;
+  font-size: 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#enviar-btn:hover,
+#audio-btn:hover {
+  background: #d42f2f;
+}
+
+/* Estilo del botón de silenciar más bonito */
+#silencio-btn {
+  background: rgba(255, 59, 59, 0.1);
+  border: 2px solid #ff3b3b;
+  color: #ff3b3b;
+  font-size: 20px;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#silencio-btn:hover {
+  background: #ff3b3b;
+  color: white;
+  box-shadow: 0 0 10px #ff3b3b;
+}
+
+/* Mejor organización y separación */
+.sugerencias {
+  padding: 10px;
+  background: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  border-top: 1px solid #eee;
+}
+
+#mostrar-sugerencias-btn {
+  background-color: #f84848 !important;
+  color: #000 !important;
+  border: 2px solid #000000; /* Borde visible */
+  font-weight: bold;
+  border-radius: 12px;
+  margin: 6px;
+  padding: 8px 16px;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+  transition: 0.3s ease-in-out;
+}
+
+#mostrar-sugerencias-btn:hover {
+  background-color: #c02727 !important;
+  color: white !important;
+  cursor: pointer;
+}
+
+/* Título del chat */
+.unibot-header {
+  background: #b71c1c;
+  color: white;
+  padding: 12px 40px 12px 12px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  position: relative;
+  
+}
+
+/* Botón cerrar */
+#cerrar-chat {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  transition: 0.2s;
+}
+
+#cerrar-chat:hover {
+  color: #ffeaea;
+  transform: scale(1.2);
+}
+
+.bot-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+
+
+
+.busqueda-elegante {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border: 2px solid #ccc;
+  border-radius: 30px;
+  padding: 10px 20px;
+  width: 450px;
+  margin: 30px auto;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: border 0.3s ease;
+  height: 50px;
+  margin-right: 60px;
+}
+
+.busqueda-elegante:hover {
+  border: 2px solid #000; /* Borde blanco o más oscuro al pasar el mouse */
+}
+
+.busqueda-elegante .material-icons {
+  color: #555;
+  margin-right: 10px;
+  font-size: 24px;
+}
+
+.busqueda-elegante input {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent;
+  color: #333;
+  font-size: 16px;
+  width: 100%;
+  caret-color: #666;
+  text-decoration: none !important; /* 👈 Previene subrayados */
+  border-bottom: none !important;   /* 👈 Previene línea inferior */
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+
+.busqueda-elegante input:focus,
+.busqueda-elegante input:active {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+
+input::after,
+input::before {
+  display: none !important;
+  border: none !important;
+}
+
+
+.accesibilidad-header {
+  margin-left: 1025px;
+  display: inline-block;
+}
+
+.accesibilidad-btn {
+  background-color: #fff;
+  border: none;
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  transition: background 0.3s;
+  margin-left: 5px; /* Espacio mínimo entre A+ y A- */
+}
+
+.accesibilidad-btn:hover {
+  background-color: #eee;
+}
+
+
+.accesibilidad-label {
+  font-weight: bold;
+  margin-right: 8px;
+  font-size: 13px;
+  color: white; 
+}
+
+
+
+
+
+
+.header-top {
+  background-color: #b40000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 30px;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+
+
+/* Elimina fondo, bordes y efectos de Materialize */
+.perfil-header .btn-header {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  height: auto !important;
+}
+
+/* Estilo directo al ícono */
+.perfil-header .material-icons {
+  font-size: 42px !important;
+  color: white !important;
+  line-height: normal;
+}
+
+.perfil-header {
+  margin-top: 5px; /* o el valor que quede más centrado */
+}
+
+
+
+
+.btn-header i.material-icons {
+  font-size: 28px; /* aumenta el tamaño del ícono */
+  margin-top: 15px; /* o el valor que quede más centrado */
+}
+
+
+
+.btn-header:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+
+
+
+
+.btn-ajustes {
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  padding: 0;
+  margin: 0 20px 0 0;
+  font-size: 0;
+  line-height: 0;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.btn-ajustes:focus,
+.btn-ajustes:active,
+.btn-ajustes:hover {
+  background: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  
+}
+
+.btn-ajustes i {
+  font-size: 36px; /* puedes ajustar este valor */
+  color: white; /* o el que necesites para el fondo */
+}
+
+
+.btn-ajustes i {
+  font-size: 32px;
+  color: white; /* o el color del texto del header */
+}
+
+/* Menú desplegable */
+.ajustes-container {
+  position: relative;
+}
+
+.ajustes-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 35px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  padding: 8px 0;
+  min-width: 200px;
+}
+
+.menu-opcion {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: #333;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.menu-opcion i {
+  margin-right: 10px;
+  font-size: 18px;
+}
+
+.menu-opcion:hover {
+  background-color: #f0f0f0;
+}
+
+/* Para los enlaces que están dentro del menú */
+.ajustes-menu a.menu-opcion {
+  text-decoration: none;
+}
+
+
+
+
+
+#silencio-btn,
+#audio-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  margin-left: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#silencio-btn:hover,
+#audio-btn:hover {
+  background: rgba(0, 123, 255, 0.3);
+  box-shadow: 0 0 12px #007BFF, 0 0 20px #007BFF;
+  transform: scale(1.05);
+}
+
+#silencio-btn:focus,
+#audio-btn:focus {
+  outline: none;
+}
+
+.unibot-input-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+
+
+.btn-casa {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  margin-right: 10px;
+  text-decoration: none;
+  margin-left: 50px;
+  margin-top: 10px;
+}
+
+.btn-casa i {
+  vertical-align: middle;
+}

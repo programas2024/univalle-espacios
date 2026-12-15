@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión · Univalle Espacios</title>
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+
+<main class="uv-auth-wrap" id="contenido-principal">
+  <section class="uv-auth" aria-labelledby="loginTitulo">
+    <aside class="uv-auth-side">
+      <img class="uv-brand-logo" src="/img/universidad2.png" alt="Universidad del Valle">
+      <h1>Gestión de espacios y eventos universitarios</h1>
+      <p>Un solo lugar para reservar espacios, revisar solicitudes y mantener informada a la comunidad Univalle.</p>
+      <ul class="uv-auth-list">
+        <li><span class="material-icons">apartment</span><span>Consulta disponibilidad de aulas, auditorios y zonas deportivas.</span></li>
+        <li><span class="material-icons">inbox</span><span>Radica y sigue tus solicitudes en tiempo real.</span></li>
+        <li><span class="material-icons">campaign</span><span>Descubre eventos académicos y culturales de cada sede.</span></li>
+      </ul>
+    </aside>
+
+    <div class="uv-auth-main">
+      <h2 id="loginTitulo">Iniciar sesión</h2>
+      <p class="uv-auth-sub">Ingresa con tu código institucional y contraseña.</p>
+
+      <form class="uv-form" id="loginForm" autocomplete="on" novalidate>
+        <div class="uv-field">
+          <label for="codigo">Código de usuario</label>
+          <input id="codigo" name="codigo" type="text" inputmode="numeric" placeholder="Ej. 202100001" autocomplete="username" required>
+          <span class="uv-hint">Código de estudiante o de administrador.</span>
+        </div>
+
+        <div class="uv-field">
+          <label for="contrasena">Contraseña</label>
+          <div class="uv-password-wrap">
+            <input id="contrasena" name="contrasena" type="password" placeholder="Tu contraseña" autocomplete="current-password" required>
+            <button class="uv-password-toggle" type="button" id="togglePassword" aria-label="Mostrar contraseña" title="Mostrar contraseña">
+              <span class="material-icons">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="loginMessage" class="uv-alert uv-alert-danger uv-hidden" role="alert">
+          <span class="material-icons">error</span>
+          <span id="loginMessageText"></span>
+        </div>
+
+        <button class="uv-btn" type="submit" id="loginBtn">
+          <span class="material-icons">login</span>
+          <span id="loginBtnText">Entrar a la plataforma</span>
+        </button>
+      </form>
+
+      <div class="uv-demo-box">
+        <span>Cuentas de demostración</span>
+        <div class="uv-demo-list" id="demoAccounts">
+          <button type="button" data-codigo="202156016" data-rol="Admin especial"><span class="material-icons">verified_user</span>Admin especial</button>
+          <button type="button" data-codigo="1001" data-rol="Administrador"><span class="material-icons">admin_panel_settings</span>Administrador</button>
+          <button type="button" data-codigo="202100001" data-rol="Estudiante"><span class="material-icons">school</span>Estudiante</button>
+        </div>
+        <p class="uv-hint" style="margin:10px 0 0">Contraseña para todas: <strong>Univalle2024!</strong></p>
+      </div>
+
+      <div class="uv-auth-links">
+        <a href="/pages/auth/forgot-password.html">¿Olvidaste tu contraseña?</a>
+        <a href="/pages/ayuda/ayuda-api.html">Ayuda y API</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var form = document.getElementById("loginForm");
+  var codigo = document.getElementById("codigo");
+  var contrasena = document.getElementById("contrasena");
+  var message = document.getElementById("loginMessage");
+  var messageText = document.getElementById("loginMessageText");
+  var button = document.getElementById("loginBtn");
+  var buttonText = document.getElementById("loginBtnText");
+  var toggle = document.getElementById("togglePassword");
+
+  function showError(text) {
+    messageText.textContent = text;
+    message.classList.remove("uv-hidden");
+  }
+
+  function clearError() {
+    message.classList.add("uv-hidden");
+    messageText.textContent = "";
+  }
+
+  // Si ya hay una sesión activa, llevamos al panel correspondiente.
+  if (window.UV) {
+    UV.session().then(function (session) {
+      if (session && session.authenticated && session.user) {
+        window.location.replace(session.user.tipo === "admin" ? "/pages/inicio/principal.html" : "/pages/inicio/principal2.html");
+      }
+    });
+  }
+
+  toggle.addEventListener("click", function () {
+    var showing = contrasena.type === "text";
+    contrasena.type = showing ? "password" : "text";
+    toggle.querySelector(".material-icons").textContent = showing ? "visibility" : "visibility_off";
+    toggle.setAttribute("aria-label", showing ? "Mostrar contraseña" : "Ocultar contraseña");
+  });
+
+  document.getElementById("demoAccounts").addEventListener("click", function (event) {
+    var target = event.target.closest("button[data-codigo]");
+    if (!target) return;
+    codigo.value = target.dataset.codigo;
+    contrasena.value = "Univalle2024!";
+    clearError();
+    contrasena.focus();
+    if (window.uvToast) uvToast("Cuenta de " + target.dataset.rol + " lista. Pulsa Entrar.", "info");
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    clearError();
+
+    var userCode = codigo.value.trim();
+    var password = contrasena.value;
+    if (!userCode || !password) {
+      showError("Completa el código y la contraseña para continuar.");
+      return;
+    }
+
+    button.disabled = true;
+    buttonText.textContent = "Verificando...";
+
+    fetch("/api/auth/login", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ codigo: userCode, contrasena: password })
+    })
+      .then(function (response) {
+        return response.json().catch(function () { return {}; }).then(function (data) {
+          if (!response.ok || !data.success) {
+            throw new Error(data.message || "Código o contraseña incorrectos.");
+          }
+          return data;
+        });
+      })
+      .then(function (data) {
+        buttonText.textContent = "Bienvenido...";
+        window.location.href = data.redirect || (data.data && data.data.tipo === "admin" ? "/pages/inicio/principal.html" : "/pages/inicio/principal2.html");
+      })
+      .catch(function (error) {
+        showError(error.message || "No se pudo iniciar sesión. Intenta de nuevo.");
+        button.disabled = false;
+        buttonText.textContent = "Entrar a la plataforma";
+      });
+  });
+});
+</script>
+
+<script src="/js/core/layout.js" defer></script>
+</body>
+</html>

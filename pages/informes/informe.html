@@ -1,0 +1,220 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <title>Repositorio Univalle</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link rel="stylesheet" href="/css/pages/principal.css">
+  <link rel="stylesheet" href="/css/pages/repositorio.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f4f4f4;
+    }
+    .button-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 80px;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .info-button {
+      width: 280px;
+      height: 350px;
+      text-align: center;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+      margin-top: 40px;
+    }
+
+    .info-button:hover {
+      transform: scale(1.05);
+    }
+
+    .info-button img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+
+    .info-button .description {
+      padding: 15px;
+    }
+
+    .info-button .btn {
+      margin-top: 10px;
+      margin-bottom: 15px;
+      background-color: #d50000;
+      width: 80%;
+      border-radius: 30px;
+    }
+
+    footer {
+      margin-top: 100px;
+      background-color: #d50000;
+      color: white;
+      padding: 40px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+    }
+
+    .footer-section h4 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-section a {
+      color: white;
+      text-decoration: underline;
+    }
+
+    .social-icons a {
+      color: white;
+      font-size: 24px;
+      margin-right: 10px;
+    }
+  </style>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Repositorio Univalle</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link rel="stylesheet" href="/css/pages/principal.css">
+  <link rel="stylesheet" href="/css/pages/repositorio.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+   
+  </style>
+</head>
+<body>
+
+<header class="header-top">
+  <div class="header-content">
+    <img src="/img/universidad2.png" alt="Logo Univalle" class="header-logo">
+    <span class="header-title">Universidad del Valle</span>
+  </div>
+
+  <div class="busqueda-elegante">
+    <span class="material-icons">search</span>
+    <input type="text" id="searchInput" placeholder="Buscar funciones...">
+  </div>
+
+  <a href="/index.html" class="btn-casa" title="Inicio">
+    <i class="material-icons" style="font-size: 32px;">home</i>
+  </a>
+
+  <div class="ajustes-container">
+    <button class="btn-ajustes" onclick="toggleMenu()" title="Ajustes">
+      <i class="material-icons" style="font-size: 32px;">settings</i>
+    </button>
+    <div class="ajustes-menu" id="ajustesMenu">
+      <button class="menu-opcion" id="aumentarLetra">
+        <i class="material-icons">zoom_in</i> Aumentar letra
+      </button>
+      <button class="menu-opcion" id="reducirLetra">
+        <i class="material-icons">zoom_out</i> Disminuir letra
+      </button>
+      <a href="/pages/ayuda/soporte.html" class="menu-opcion">
+        <i class="material-icons">support_agent</i> Soporte
+      </a>
+      <a href="/pages/informacion/informacion.html" class="menu-opcion">
+        <i class="material-icons">info</i> Información
+      </a>
+      <button class="menu-opcion" onclick="toggleChat()">
+        <i class="material-icons">chat</i> Chat
+      </button>
+    </div>
+  </div>
+
+  <div class="perfil-header">
+    <a href="#" class="btn-header tooltipped" data-tooltip="Perfil" onclick="togglePerfil()">
+      <i class="material-icons">account_circle</i>
+    </a>
+  </div>
+</header>
+<!-- Botones Centrales -->
+<div class="button-section">
+  <!-- Informe Anual -->
+  <div class="info-button">
+    <img src="https://st5.depositphotos.com/66268688/65159/v/950/depositphotos_651593586-stock-illustration-vector-illustration-audit-cartoon-scene.jpg" alt="Informe Anual">
+    <div class="description">
+      <h6><strong>Informe Anual</strong></h6>
+      <p>Consulta el resumen completo del año en un solo clic.</p>
+      <a href="#" class="btn waves-effect">Ver Informe</a>
+    </div>
+  </div>
+
+  <!-- Informe Mensual -->
+  <div class="info-button">
+    <img src="https://img.freepik.com/vector-gratis/auditoria-empresarial-personaje-dibujos-animados-especialista-financiero-lupa-examen-informacion-grafica-estadistica-estadisticas-diagrama-grafico-ilustracion-metafora-concepto-aislado-vector_335657-2794.jpg" alt="Informe Mensual">
+    <div class="description">
+      <h6><strong>Informe Mensual</strong></h6>
+      <p>Accede al detalle de los informes por cada mes.</p>
+      <a href="#" class="btn waves-effect">Ver Informe</a>
+    </div>
+  </div>
+
+  <!-- Descargar -->
+  <div class="info-button">
+    <img src="https://static.vecteezy.com/system/resources/previews/024/666/258/non_2x/download-concept-install-symbol-tiny-people-downloading-data-files-load-symbol-modern-flat-cartoon-style-illustration-on-white-background-vector.jpg" alt="Descargar Informes">
+    <div class="description">
+      <h6><strong>Descargar Informes</strong></h6>
+      <p>Guarda los informes en tu dispositivo para revisarlos offline.</p>
+      <a href="#" class="btn waves-effect">Descargar</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="main-footer">
+  <div class="footer-section">
+    <h4><i class="material-icons">gavel</i>Política de privacidad</h4>
+    <p>Vicerrectoría Académica</p>
+    <p>Dirección de Nuevas Tecnologías y Educación Virtual - DINTEV</p>
+  </div>
+
+  <div class="footer-section">
+    <h4><i class="material-icons">info</i>Contacto</h4>
+    <p><i class="material-icons">language</i><a href="https://dintev.univalle.edu.co" target="_blank">dintev.univalle.edu.co</a></p>
+    <p><i class="material-icons">call</i>602 318 26 49 / 602 318 26 53</p>
+    <p><i class="material-icons">email</i><a href="mailto:campusvirtual@correounivalle.edu.co">campusvirtual@correounivalle.edu.co</a></p>
+    <p><i class="material-icons">location_on</i>Edificio E18 Oficina 2004 / Campus Meléndez</p>
+  </div>
+
+  <div class="footer-section">
+    <h4>Síguenos</h4>
+    <div class="social-icons">
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-square"></i></a>
+      <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="https://twitter.com" target="_blank"><i class="fab fa-x-twitter"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="/js/core/layout.js" defer></script>
+</body>
+</html>
+

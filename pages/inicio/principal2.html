@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi panel · Univalle Espacios</title>
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link rel="stylesheet" href="/css/pages/principal.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <style>
+    .p2-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding: 22px 24px;
+      border-radius: 14px;
+      background: var(--uv-surface);
+      border: 1px solid var(--uv-border);
+      box-shadow: var(--uv-shadow-sm);
+    }
+    .p2-hero-content { flex: 1 1 360px; min-width: 0; }
+    .p2-hero .uv-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--uv-red);
+      margin-bottom: 8px;
+    }
+    .p2-hero .uv-eyebrow .material-icons { font-size: 16px; }
+    .p2-hero .uv-display {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -.015em;
+      color: var(--uv-ink);
+      line-height: 1.15;
+    }
+    .p2-hero .uv-lead {
+      margin: 0;
+      max-width: 640px;
+      color: var(--uv-muted);
+      font-size: .95rem;
+      line-height: 1.65;
+    }
+    .p2-hero-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .p2-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      margin-top: 20px;
+    }
+    .p2-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px;
+      border-radius: 18px;
+      background: var(--uv-surface);
+      border: 1px solid var(--uv-border);
+      box-shadow: var(--uv-shadow-sm);
+      text-decoration: none !important;
+      color: var(--uv-ink) !important;
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+      position: relative;
+    }
+    .p2-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--uv-shadow);
+      border-color: rgba(183, 28, 28, .3);
+    }
+    .p2-card .material-icons.p2-ico {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--uv-red-soft);
+      color: var(--uv-red);
+      font-size: 24px;
+    }
+    .p2-card h3 { margin: 2px 0 0; font-size: 1rem; color: var(--uv-ink); }
+    .p2-card p { margin: 0; font-size: .84rem; color: var(--uv-muted); line-height: 1.5; }
+    .p2-card .go { margin-top: auto; display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: .82rem; color: var(--uv-red); }
+    .p2-card .go .material-icons { font-size: 18px; }
+
+    .p2-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 22px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--uv-red-soft);
+      border: 1px solid rgba(183, 28, 28, .16);
+    }
+    .p2-strip p { margin: 0; font-size: .88rem; color: var(--uv-ink); }
+    .p2-strip .uv-btn { padding: 8px 14px; font-size: .82rem; }
+
+    @media (max-width: 640px) {
+      .p2-hero { padding: 18px 16px; border-radius: 12px; }
+      .p2-hero-actions { width: 100%; }
+      .p2-hero-actions .uv-btn { flex: 1 1 auto; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<main class="uv-container" id="contenido-principal">
+  <section class="p2-hero" aria-labelledby="p2Titulo">
+    <div class="p2-hero-content">
+      <span class="uv-eyebrow"><span class="material-icons">person</span> Espacio del estudiante</span>
+      <h1 class="uv-display" id="p2Titulo">Hola<span id="uvHeroName">, estudiante</span> 👋</h1>
+      <p class="uv-lead">Desde aquí puedes consultar la información de la universidad, revisar tus mensajes, pedir un espacio y resolver tus dudas. Elige una opción para empezar.</p>
+    </div>
+    <div class="p2-hero-actions">
+      <a class="uv-btn" href="/pages/solicitudes/solicitudes.html"><span class="material-icons">add_circle</span> Nueva solicitud</a>
+      <a class="uv-btn uv-btn-ghost" href="/pages/informacion/documentacion.html"><span class="material-icons">menu_book</span> Guía de uso</a>
+    </div>
+  </section>
+
+  <div class="p2-grid">
+    <a class="p2-card" href="/pages/informacion/informacion2.html">
+      <span class="material-icons p2-ico">info</span>
+      <h3>Información de la universidad</h3>
+      <p>Conoce cómo funciona la plataforma, las sedes y los servicios disponibles para ti.</p>
+      <span class="go">Ver información <span class="material-icons">arrow_forward</span></span>
+    </a>
+
+    <a class="p2-card" href="/pages/solicitudes/bandeja2.html">
+      <span class="material-icons p2-ico">inbox</span>
+      <h3>Mi bandeja de entrada</h3>
+      <p>Revisa las respuestas, notificaciones y mensajes relacionados con tus solicitudes.</p>
+      <span class="go">Abrir bandeja <span class="material-icons">arrow_forward</span></span>
+    </a>
+
+    <a class="p2-card" href="/pages/solicitudes/solicitudes.html">
+      <span class="material-icons p2-ico">add_circle</span>
+      <h3>Solicitar un espacio</h3>
+      <p>Pide un aula, sala o auditorio para una actividad académica o cultural.</p>
+      <span class="go">Enviar solicitud <span class="material-icons">arrow_forward</span></span>
+    </a>
+
+    <a class="p2-card" href="/pages/eventos/eventos.html">
+      <span class="material-icons p2-ico">event</span>
+      <h3>Eventos y noticias</h3>
+      <p>Descubre conferencias, talleres y actividades programadas en tu sede.</p>
+      <span class="go">Ver eventos <span class="material-icons">arrow_forward</span></span>
+    </a>
+
+    <a class="p2-card" href="/pages/ayuda/soporte.html">
+      <span class="material-icons p2-ico">support_agent</span>
+      <h3>Ayuda y soporte</h3>
+      <p>Escríbenos si algo no funciona o si necesitas orientación con la plataforma.</p>
+      <span class="go">Contactar soporte <span class="material-icons">arrow_forward</span></span>
+    </a>
+
+    <a class="p2-card" href="/index.html">
+      <span class="material-icons p2-ico">logout</span>
+      <h3>Salir al inicio</h3>
+      <p>Cierra esta vista y vuelve a la página de presentación de la universidad.</p>
+      <span class="go">Volver al inicio <span class="material-icons">arrow_forward</span></span>
+    </a>
+  </div>
+
+  <div class="p2-strip">
+    <p><strong>¿Primera vez aquí?</strong> La guía explica cada módulo paso a paso y qué puede hacer tu rol.</p>
+    <a class="uv-btn uv-btn-ghost" href="/pages/informacion/documentacion.html">Leer la guía <span class="material-icons">arrow_forward</span></a>
+  </div>
+</main>
+
+<script src="/js/core/layout.js" defer></script>
+</body>
+</html>

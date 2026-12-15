@@ -1,0 +1,100 @@
+/* Estilos personalizados */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.header-top {
+    background-color: #b94646; /* Rojo */
+    padding: 7px; /* Manteniendo el tamaño original */
+    display: flex;
+    align-items: center;
+    justify-content: left;
+}
+
+.header-logo {
+    width: 50px; /* Tamaño original */
+    height: auto;
+    margin-right: 10px; /* Tamaño original */
+}
+
+.header-title {
+    color: white;
+    font-size: 24px; /* Tamaño original */
+    font-weight: bold;
+}
+
+.form-container {
+    margin: 80px auto; /* Más espacio hacia el centro */
+    text-align: center;
+    max-width: 600px; /* Contenedor más ancho */
+    padding: 70px; /* Más espacio interno */
+    background-color: white;
+    border-radius: 12px; /* Bordes más redondeados */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* Sombra más pronunciada */
+}
+
+.form-title {
+    font-size: 24px; /* Título más grande */
+    font-weight: bold;
+    margin-bottom: 30px; /* Espaciado inferior aumentado */
+}
+
+/* Botón Rectangular */
+.btn {
+    width: 100%;
+    padding: 20px; /* Botones más altos */
+    font-size: 22px; /* Texto más grande */
+    margin-top: 25px;
+    border-radius: 12px; /* Bordes más redondeados */
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn:hover {
+    transform: scale(1.1); /* Efecto de agrandamiento al pasar el mouse */
+}
+
+/* Estilo para el botón de estudiante */
+.btn-estudiante {
+    background-color: #69d0f8; /* Azul claro */
+}
+
+.btn-estudiante:hover {
+    background-color: #4ca6d3; /* Azul más oscuro al pasar el ratón */
+}
+
+/* Estilo para el botón de encargado */
+.btn-encargado {
+    background-color: #ff6f61; /* Rojo anaranjado */
+}
+
+.btn-encargado:hover {
+    background-color: #e5564b; /* Rojo más oscuro al pasar el ratón */
+}
+
+/* Botón Redondo */
+.btn-round {
+    border-radius: 50%;
+    font-size: 36px; /* Texto más grande en los botones redondos */
+    width: 100px; /* Botones redondos más grandes */
+    height: 100px;
+    margin: 20px; /* Espaciado aumentado */
+    display: inline-block;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-round:hover {
+    transform: scale(1.2); /* Efecto de agrandamiento más notorio */
+}
+
+/* Estilo del tooltip */
+.tooltip-inner {
+    background-color: #000000; /* Negro */
+}
+

@@ -1,0 +1,240 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universidad del Valle</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Flatpickr CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+  <!-- Flatpickr JS -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link rel="stylesheet" href="/css/pages/principal.css">
+  <link rel="stylesheet" href="/css/pages/consulta-espacios.css">
+  <link rel="icon" type="image/png" href="/img/universidad2.png"> <!--icono al la pagina pestaña-->
+
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <!-- Header -->
+  <!-- Encabezado principal -->
+<header class="header-top">
+  <div class="header-content">
+    <img src="/img/universidad2.png" alt="Logo Univalle" class="header-logo">
+    <span class="header-title">Universidad del Valle</span>
+  </div>
+
+<!-- ✅ Nuevo botón Casa -->
+<a href="/index.html" class="btn-casa" title="Inicio">
+  <i class="material-icons" style="font-size: 32px;">home</i>
+</a>
+</header>
+
+   <!-- Navegación -->
+  <nav class="nav-custom">
+    <ul>
+        <li><a href="/pages/inicio/principal.html">Principal</a></li>
+        <li class="nav-divider">/</li>
+        <li><a href="/pages/solicitudes/bandeja.html">bandeja</a></li>
+    </ul>
+  </nav>
+
+  <!-- Botones y búsqueda -->
+  <div class="container mt-4">
+    <div class="row align-items-center g-3">
+      <div class="col-xl-10">
+        <div class="botones-solicitudes">
+          <button class="btn-solicitud" id="btn-todas">Todas</button>
+          <button class="btn-solicitud" id="btn-nuevas">Solicitudes Nuevas</button>
+          <button class="btn-solicitud" id="btn-aprobadas">Solicitudes Aprobadas</button>
+          <button class="btn-solicitud" id="btn-rechazadas">Solicitudes Rechazadas</button>
+          <button id="btnResumen" class="btn-solicitud">Resumen Diario</button>
+          <button type="button" class="btn-solicitud btn-solicitud-filtros" id="btnFiltros">
+            <i class="material-icons">filter_list</i>
+            Filtros
+            <span class="filtros-badge d-none" id="filtrosBadge">0</span>
+          </button>
+        </div>
+      </div>
+      <div class="col-xl-2">
+        <div class="barra-busqueda">
+          <i class="material-icons">search</i>
+          <input type="text" id="busquedaCodigo" class="form-control" placeholder="Buscar fecha">
+        </div>
+      </div>
+    </div>
+
+    <!-- Mensaje donde se muestra la fecha buscada -->
+    <div id="mensajeBusqueda" class="text-center mt-3"></div>
+  </div>
+
+  <!-- Contenedor principal: tabla ancha a todo el ancho disponible -->
+  <div class="contenedor-principal contenedor-bandeja">
+
+    <div class="contenedor-solicitudes">
+      <h3 class="details-title" id="tituloSolicitudes">Solicitudes</h3>
+
+      <!-- RESUMEN: todos / diario / mensual / anual con tablas y gráficas -->
+      <div id="resumenContainer" class="card resumen-panel mb-3 d-none">
+        <div class="resumen-head">
+          <div>
+            <h4 class="resumen-titulo">
+              <i class="material-icons">insights</i>
+              Resumen de solicitudes
+            </h4>
+            <p class="resumen-periodo" id="resumenPeriodoLabel">Hoy</p>
+            <p class="resumen-fuente">
+              <i class="material-icons">cloud_done</i>
+              <span id="resumenFuente">Datos en vivo desde Supabase</span>
+            </p>
+          </div>
+          <div class="resumen-tabs" role="group" aria-label="Periodo del resumen">
+            <button type="button" class="resumen-tab activo" data-periodo="todas">Todas</button>
+            <button type="button" class="resumen-tab" data-periodo="diario">Diario</button>
+            <button type="button" class="resumen-tab" data-periodo="mensual">Mensual</button>
+            <button type="button" class="resumen-tab" data-periodo="anual">Anual</button>
+          </div>
+        </div>
+
+        <div class="resumen-kpis">
+          <div class="resumen-kpi resumen-kpi--total">
+            <span class="resumen-kpi-label">Total</span>
+            <span class="resumen-kpi-valor" id="resumenTotal">0</span>
+            <span class="resumen-kpi-pct">100%</span>
+          </div>
+          <div class="resumen-kpi resumen-kpi--ok">
+            <span class="resumen-kpi-label">Aprobadas</span>
+            <span class="resumen-kpi-valor" id="resumenAprobadas">0</span>
+            <span class="resumen-kpi-pct" id="resumenPctAprobadas">0%</span>
+          </div>
+          <div class="resumen-kpi resumen-kpi--no">
+            <span class="resumen-kpi-label">Rechazadas</span>
+            <span class="resumen-kpi-valor" id="resumenRechazadas">0</span>
+            <span class="resumen-kpi-pct" id="resumenPctRechazadas">0%</span>
+          </div>
+          <div class="resumen-kpi resumen-kpi--pend">
+            <span class="resumen-kpi-label">Pendientes</span>
+            <span class="resumen-kpi-valor" id="resumenPendientes">0</span>
+            <span class="resumen-kpi-pct" id="resumenPctPendientes">0%</span>
+          </div>
+        </div>
+
+        <div class="resumen-aviso d-none" id="resumenSinDatos">
+          <i class="material-icons">info</i>
+          No hay solicitudes registradas en el periodo seleccionado.
+        </div>
+
+        <div class="resumen-grid">
+          <div class="resumen-bloque">
+            <h5 class="resumen-bloque-titulo">
+              <i class="material-icons">pie_chart</i>
+              Distribución por estado
+            </h5>
+            <div class="resumen-chart resumen-chart--circular">
+              <canvas id="graficaResumenCircular"></canvas>
+            </div>
+            <table class="table resumen-tabla mb-0">
+              <thead>
+                <tr>
+                  <th>Estado</th>
+                  <th class="text-end">Cantidad</th>
+                  <th class="text-end">Porcentaje</th>
+                </tr>
+              </thead>
+              <tbody id="tablaResumenEstados"></tbody>
+            </table>
+          </div>
+
+          <div class="resumen-bloque">
+            <h5 class="resumen-bloque-titulo">
+              <i class="material-icons">bar_chart</i>
+              Solicitudes por lugar
+            </h5>
+            <div class="resumen-chart resumen-chart--barras">
+              <canvas id="graficaResumenBarras"></canvas>
+            </div>
+            <div class="table-responsive resumen-tabla-scroll">
+              <table class="table resumen-tabla mb-0">
+                <thead>
+                  <tr>
+                    <th>Lugar</th>
+                    <th class="text-end">Cantidad</th>
+                    <th class="text-end">Porcentaje</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaResumenLugares"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla de solicitudes -->
+      <div id="requests-container" class="tabla-solicitudes-wrapper">
+        <div class="table-responsive">
+          <table class="table tabla-solicitudes align-middle mb-0">
+            <thead>
+              <tr>
+                <th class="col-id">ID</th>
+                <th class="col-codigo">Código</th>
+                <th class="col-espacio">Espacio</th>
+                <th class="col-lugar">Lugar</th>
+                <th class="col-fecha">Fecha</th>
+                <th class="col-hora">Hora</th>
+                <th class="col-estado">Estado</th>
+                <th class="text-end col-acciones">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="requests-list">
+              <!-- Aquí se cargan dinámicamente las solicitudes -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<footer>
+  <div class="footer-section">
+    <h4><i class="material-icons">gavel</i>Política de privacidad</h4>
+    <p>Vicerrectoría Académica</p>
+    <p>Dirección de Nuevas Tecnologías y Educación Virtual - DINTEV</p>
+  </div>
+
+  <div class="footer-section">
+    <h4><i class="material-icons">info</i>Contacto</h4>
+    <p><i class="material-icons">language</i><a href="https://dintev.univalle.edu.co" target="_blank">dintev.univalle.edu.co</a></p>
+    <p><i class="material-icons">call</i>602 318 26 49 / 602 318 26 53</p>
+    <p><i class="material-icons">email</i><a href="mailto:campusvirtual@correounivalle.edu.co">campusvirtual@correounivalle.edu.co</a></p>
+    <p><i class="material-icons">location_on</i>Edificio E18 Oficina 2004 / Campus Meléndez</p>
+  </div>
+
+  <div class="footer-section">
+    <h4>Síguenos</h4>
+    <div class="social-icons">
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-square"></i></a>
+      <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="https://twitter.com" target="_blank"><i class="fab fa-x-twitter"></i></a>
+    </div>
+  </div>
+</footer>
+  <!-- Scripts -->
+  <script src="/js/vendor/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/js/core/api.js"></script>
+  <script src="/js/pages/bandeja.js"></script>
+  <script src="/js/core/layout.js" defer></script>
+</body>
+</html>

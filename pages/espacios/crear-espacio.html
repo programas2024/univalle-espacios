@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear un espacio · Univalle Espacios</title>
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<main class="uv-main" id="contenido-principal">
+  <div class="uv-container">
+    <section class="uv-event-hero" aria-labelledby="tituloCrear">
+      <div class="uv-event-hero-content">
+        <span class="uv-eyebrow"><span class="material-icons">add_circle</span> Gestión de espacios</span>
+        <h1 class="uv-display" id="tituloCrear">Crear un espacio</h1>
+        <p class="uv-lead">Escribe el código del espacio nuevo y verifícalo: si no existe, se habilitan los demás campos. A la izquierda tienes todos los códigos ya utilizados.</p>
+      </div>
+      <div class="uv-event-hero-actions">
+        <a class="uv-btn uv-btn-ghost" href="/pages/espacios/espacio.html"><span class="material-icons">arrow_back</span> Volver a espacios</a>
+        <button type="button" class="uv-btn uv-btn-ghost" id="btnAyudaEspacios" data-ayuda="crear"><span class="material-icons">help_outline</span> ¿Cómo funciona?</button>
+      </div>
+    </section>
+
+    <div class="uv-form-layout uv-esp-crear-layout">
+      <!-- Panel lateral: códigos ya utilizados -->
+      <aside class="uv-codigo-panel uv-esp-panel-codigos" aria-label="Códigos ya utilizados">
+        <header class="uv-codigo-header">
+          <h3><span class="material-icons">block</span> Códigos ya utilizados</h3>
+          <span class="uv-esp-panel-count" id="codigosTotal">—</span>
+        </header>
+        <p class="uv-esp-panel-hint">Estos códigos ya están registrados y no se pueden volver a crear. Haz clic en uno para comprobarlo.</p>
+        <div class="uv-codigo-filtros">
+          <div>
+            <label for="filtro-sede" class="uv-field-label">Filtrar por sede</label>
+            <select id="filtro-sede" class="uv-input">
+              <option value="todas">Todas las sedes</option>
+              <option value="Cali">Cali</option>
+              <option value="Sevilla">Sevilla</option>
+              <option value="Caicedonia">Caicedonia</option>
+            </select>
+          </div>
+          <div>
+            <label for="buscar-codigo" class="uv-field-label">Buscar código</label>
+            <input type="text" id="buscar-codigo" class="uv-input" placeholder="Código, nombre o sede…" autocomplete="off">
+          </div>
+        </div>
+        <ul id="lista-codigos" class="uv-codigo-lista" role="list">
+          <li class="uv-esp-panel-cargando"><span class="uv-spinner" aria-hidden="true"></span> Cargando códigos…</li>
+        </ul>
+      </aside>
+
+      <!-- Panel principal: formulario -->
+      <section class="uv-formulario-panel">
+        <form id="formulario-crear-espacio" class="uv-form" novalidate>
+          <div class="uv-field">
+            <label for="codigo-espacio">Código del espacio <span class="uv-required" aria-hidden="true">*</span></label>
+            <div class="uv-esp-codigo-row">
+              <input type="text" id="codigo-espacio" name="codigo_espacio" class="uv-input" maxlength="20"
+                     placeholder="Ejemplo: 105" autocomplete="off" aria-describedby="codigoEstado" required>
+              <button type="button" class="uv-btn uv-btn-ghost" id="btnVerificarCodigo" disabled>
+                <span class="material-icons">verified</span> Verificar
+              </button>
+            </div>
+            <p class="uv-esp-codigo-estado" id="codigoEstado" role="status" aria-live="polite">
+              <span class="material-icons">lock</span> Escribe un código y verifícalo para habilitar el formulario.
+            </p>
+          </div>
+
+          <fieldset class="uv-esp-fieldset" id="camposRestantes" disabled>
+            <legend class="uv-visually-hidden">Datos del espacio</legend>
+
+            <div class="uv-field">
+              <label for="nombre-espacio">Nombre del espacio <span class="uv-required" aria-hidden="true">*</span></label>
+              <input type="text" id="nombre-espacio" name="nombre" class="uv-input" maxlength="120" placeholder="Ejemplo: Sala de Estudio 2" required>
+            </div>
+
+            <div class="uv-field">
+              <label for="descripcion">Descripción <span class="uv-required" aria-hidden="true">*</span></label>
+              <textarea id="descripcion" name="descripcion" class="uv-input" rows="3" maxlength="500"
+                        placeholder="Ejemplo: Sala silenciosa con mesas individuales, tomacorrientes y acceso a internet." required></textarea>
+            </div>
+
+            <div class="uv-esp-form-row">
+              <div class="uv-field">
+                <label for="capacidad">Capacidad <span class="uv-required" aria-hidden="true">*</span></label>
+                <input type="number" id="capacidad" name="capacidad" class="uv-input" min="1" max="5000" step="1" placeholder="Ejemplo: 30" required>
+              </div>
+
+              <div class="uv-field">
+                <label for="estado">Estado <span class="uv-required" aria-hidden="true">*</span></label>
+                <select id="estado" name="estado" class="uv-input" required>
+                  <option value="Disponible">Disponible</option>
+                  <option value="Ocupado">Ocupado</option>
+                  <option value="Mantenimiento">Mantenimiento</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="uv-esp-form-row">
+              <div class="uv-field">
+                <label for="sede">Sede <span class="uv-required" aria-hidden="true">*</span></label>
+                <select id="sede" name="sede" class="uv-input" required>
+                  <option value="">Seleccione la sede…</option>
+                  <option value="Cali">Cali</option>
+                  <option value="Sevilla">Sevilla</option>
+                  <option value="Caicedonia">Caicedonia</option>
+                </select>
+              </div>
+
+              <div class="uv-field">
+                <label for="ubicacion">Ubicación <span class="uv-required" aria-hidden="true">*</span></label>
+                <input type="text" id="ubicacion" name="ubicacion" class="uv-input" maxlength="120" placeholder="Ejemplo: Bloque B, piso 2" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="uv-form-actions">
+            <button type="submit" class="uv-btn" id="btnCrearEspacio" disabled>
+              <span class="material-icons">save</span> Crear espacio
+            </button>
+            <a class="uv-btn uv-btn-ghost" href="/pages/espacios/espacio.html">
+              <span class="material-icons">close</span> Cancelar
+            </a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="/js/core/api.js"></script>
+<script src="/js/modules/espacios-ayuda.js"></script>
+<script src="/js/pages/crear-espacio.js"></script>
+<script src="/js/core/layout.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espacios · Univalle Espacios</title>
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<main class="uv-main" id="contenido-principal">
+  <div class="uv-container">
+    <section class="uv-event-hero" aria-labelledby="tituloEspacios">
+      <div class="uv-event-hero-content">
+        <span class="uv-eyebrow"><span class="material-icons">apartment</span> Catálogo de espacios</span>
+        <h1 class="uv-display" id="tituloEspacios">Espacios universitarios</h1>
+        <p class="uv-lead">Administra el catálogo de aulas, salas, auditorios y laboratorios de las sedes Cali, Sevilla y Caicedonia: crea espacios, actualiza su información o consulta cuáles están disponibles.</p>
+      </div>
+      <div class="uv-event-hero-actions">
+        <a class="uv-btn uv-btn-ghost" href="/pages/inicio/principal.html"><span class="material-icons">arrow_back</span> Volver al panel</a>
+        <button type="button" class="uv-btn uv-btn-ghost" id="btnAyudaEspacios" data-ayuda="general"><span class="material-icons">help_outline</span> ¿Cómo funciona?</button>
+        <a class="uv-btn" href="/pages/espacios/crear-espacio.html"><span class="material-icons">add_circle</span> Crear espacio</a>
+      </div>
+    </section>
+
+    <section class="uv-card-grid uv-card-grid--3" aria-label="Opciones de gestión de espacios">
+      <article class="uv-card is-hover">
+        <header class="uv-card-header">
+          <span class="uv-card-icon"><span class="material-icons">add_circle</span></span>
+          <div>
+            <h2 class="uv-card-title">Crear un espacio</h2>
+            <p class="uv-card-text">Registra un aula, sala o laboratorio nuevo: primero verificas que el código esté libre y luego completas los datos.</p>
+          </div>
+        </header>
+        <footer class="uv-card-footer">
+          <a class="uv-btn" href="/pages/espacios/crear-espacio.html"><span class="material-icons">add</span> Crear</a>
+        </footer>
+      </article>
+
+      <article class="uv-card is-hover">
+        <header class="uv-card-header">
+          <span class="uv-card-icon"><span class="material-icons">edit</span></span>
+          <div>
+            <h2 class="uv-card-title">Actualizar espacio</h2>
+            <p class="uv-card-text">Busca un código, cambia sus datos o su estado y guarda los cambios en la base de datos.</p>
+          </div>
+        </header>
+        <footer class="uv-card-footer">
+          <a class="uv-btn" href="/pages/espacios/formulario.html"><span class="material-icons">edit</span> Actualizar</a>
+        </footer>
+      </article>
+
+      <article class="uv-card is-hover">
+        <header class="uv-card-header">
+          <span class="uv-card-icon"><span class="material-icons">fact_check</span></span>
+          <div>
+            <h2 class="uv-card-title">Ver todos los espacios</h2>
+            <p class="uv-card-text">Consulta el catálogo completo y filtra por disponibles, ocupados, mantenimiento o sede.</p>
+          </div>
+        </header>
+        <footer class="uv-card-footer">
+          <a class="uv-btn" href="/pages/espacios/consulta-espacios.html"><span class="material-icons">visibility</span> Ver catálogo</a>
+        </footer>
+      </article>
+    </section>
+  </div>
+</main>
+
+<footer class="uv-footer">
+  <div class="uv-footer-inner">
+    <div class="uv-footer-brand">
+      <img src="/img/universidad2.png" alt="Universidad del Valle">
+      <div>
+        <h4>Univalle Espacios</h4>
+        <p>Administración de espacios públicos de la Universidad del Valle. Reservas, eventos y comunicación en un solo lugar.</p>
+        <p>Vicerrectoría Académica · DINTEV</p>
+      </div>
+    </div>
+    <div>
+      <h4>Plataforma</h4>
+      <ul>
+        <li><a href="/pages/espacios/espacio.html">Zonas universitarias</a></li>
+        <li><a href="/pages/solicitudes/bandeja.html">Centro de solicitudes</a></li>
+        <li><a href="/pages/eventos/eventos.html">Noticias y eventos</a></li>
+        <li><a href="/pages/eventos/calendario.html">Calendario académico</a></li>
+        <li><a href="/pages/informacion/documentacion.html">Documentación</a></li>
+        <li><a href="/pages/ayuda/ayuda-api.html">Ayuda y API</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <p><span class="material-icons">language</span><a href="https://dintev.univalle.edu.co" target="_blank" rel="noopener">dintev.univalle.edu.co</a></p>
+      <p><span class="material-icons">call</span>602 318 26 49 · 602 318 26 53</p>
+      <p><span class="material-icons">email</span><a href="mailto:campusvirtual@correounivalle.edu.co">campusvirtual@correounivalle.edu.co</a></p>
+      <p><span class="material-icons">location_on</span>Edificio E18, oficina 2004 · Campus Meléndez</p>
+    </div>
+  </div>
+  <div class="uv-footer-bottom">
+    <span>© 2026 Universidad del Valle · Plataforma académica</span>
+    <span class="uv-footer-social">
+      <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+      <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
+      <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="X">𝕏</a>
+    </span>
+    <span><a href="/pages/informacion/documentacion.html">Documentación</a> · <a href="/api-docs">API</a> · <a href="/pages/ayuda/soporte.html">Soporte</a></span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="/js/modules/espacios-ayuda.js"></script>
+<script src="/js/core/layout.js" defer></script>
+</body>
+</html>

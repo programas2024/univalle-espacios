@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universidad del Valle</title>
+  <!-- Materialize CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/img/universidad2.png"> <!--icono al la pagina pestaña-->
+
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link rel="stylesheet" href="/css/pages/sedes.css">
+  
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <link rel="stylesheet" href="/css/app.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header-top">
+    <div class="header-left">
+      <img src="/img/universidad2.png" alt="Logo Universidad" class="header-logo">
+      <span class="header-title">UNIVALLE<br>ESPACIOS</span>
+    </div>
+    <div class="nav-buttons">
+      <a href="#!">Inicio</a>
+      <a href="#!">¿Quiénes somos?</a>
+      <a class="dropdown-trigger" href="#!" data-target="dropdown-sedes">Sede <i class="material-icons right">arrow_drop_down</i></a>
+      <ul id="dropdown-sedes" class="dropdown-content">
+        <li><a href="#!">Cali</a></li>
+        <li><a href="#!">Caicedonia</a></li>
+        <li><a href="#!">Sevilla</a></li>
+      </ul>
+      <a href="#!">Contactos</a>
+      <a class="btn btn-login" href="/pages/auth/login.html">Iniciar Sesión</a>
+      <a class="btn btn-registro" href="#">Registarse</a>
+    </div>
+    <form class="search-bar">
+      <input type="text" placeholder="Buscar" name="search">
+      <button class="search" type="submit">
+        <img src="https://cdn-icons-png.flaticon.com/128/342/342359.png" alt="Buscar" style="height: 16px;">
+      </button>
+    </form>
+    
+  </header>
+
+  <!-- Carrusel con texto encima -->
+  <div class="carousel-container">
+    <div class="carousel carousel-slider center">
+      <div class="carousel-item" href="#one!">
+        <img src="/img/cali.jpg" alt="Univalle Cali">
+      </div>
+      <div class="carousel-item" href="#two!">
+        <img src="/img/caicedonia.jpg" alt="Univalle Caicedonia">
+      </div>
+      <div class="carousel-item" href="#three!">
+        <img src="/img/nodo.jpg" alt="Univalle Nodo">
+      </div>
+      <div class="carousel-item" href="#four!">
+        <img src="/img/willy.jpg" alt="Univalle">
+      </div>
+    </div>
+
+    <!-- Texto sobre las imágenes -->
+    <div class="overlay-text">
+      <h5>ADMINISTRACIÓN DE ESPACIOS PÚBLICOS DE LA UNIVERSIDAD DEL VALLE</h5>
+      <p>
+        Facilitamos la gestión y reserva de espacios dentro de la 
+        universidad para actividades académicas, culturales y 
+        recreativas. Nuestro objetivo es optimizar el uso de las áreas 
+        disponibles, asegurando un acceso equitativo y eficiente para 
+        toda la comunidad universitaria.
+      </p>
+    </div>
+  </div>
+
+  <!-- Contenedores de Sedes -->
+<div class="container" style="margin-top: 40px;">
+    <div class="row">
+  
+      
+  
+    <!-- Sede Cali -->
+<div class="col s12 m4">
+    <div class="card hoverable equal-height" id="card-cali">
+      <div class="card-image">
+        <img src="/img/cali.jpg" alt="Cali">
+        <span class="card-title white-text" style="background-color: rgba(2, 2, 2, 0.8); padding: 5px 10px; border-radius: 6px;">Sede Cali</span>
+      </div>
+  
+      <div class="card-content">
+        <p>Campus principal de la Universidad del Valle, ubicado en la ciudad de Cali. Espacios modernos y múltiples programas académicos.</p>
+  
+        <!-- Info extra, oculta al inicio -->
+        <div id="info-cali" class="card-extra" style="display: none; margin-top: 15px;">
+          
+          <p><strong>☎️ Teléfono:</strong> (2) 321 2100</p>
+          <p><strong>✉️ Correo:</strong> <a href="mailto:cali@univalle.edu.co">cali@univalle.edu.co</a></p>
+  
+          <div class="map-container" style="margin-top: 10px;">
+            <iframe src="https://maps.google.com/maps?q=universidad%20del%20valle%20cali&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    frameborder="0" allowfullscreen style="width: 100%; height: 200px;"></iframe>
+          </div>
+  
+          <!-- Link a info completa, debajo del mapa -->
+          <div style="margin-top: 15px; text-align: center;">
+            <a href="/pages/informacion/info-cali.html" class="red-text text-darken-2" style="font-weight: bold;">
+              Información completa <i class="material-icons tiny">arrow_forward</i>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Botón abajo -->
+      <div class="card-action center-align">
+        <a class="custom-link white-text" id="btn-cali" onclick="toggleInfo('info-cali', 'btn-cali', 'card-cali')">Ver más</a>
+      </div>
+    </div>
+  </div>
+  
+  
+     <!-- Sede Caicedonia -->
+<div class="col s12 m4">
+    <div class="card hoverable equal-height" id="card-caicedonia">
+      <div class="card-image">
+        <img src="/img/caicedonia.jpg" alt="Caicedonia">
+        <span class="card-title white-text" style="background-color: rgba(0, 0, 0, 0.8); padding: 5px 10px; border-radius: 6px;">Sede Caicedonia</span>
+      </div>
+  
+      <div class="card-content">
+        <p>Centro educativo que fortalece la educación superior en el norte del Valle. Enfoque en desarrollo rural y tecnología.</p>
+  
+        <!-- Info oculta -->
+        <div id="info-caicedonia" class="card-extra" style="display: none; margin-top: 15px;">
+          
+          <p><strong>☎️ Teléfono:</strong> (2) 345 6789</p>
+          <p><strong>✉️ Correo:</strong> <a href="mailto:caicedonia@univalle.edu.co">caicedonia@univalle.edu.co</a></p>
+          <div class="map-container" style="margin-top: 10px;">
+            <iframe src="https://maps.google.com/maps?q=universidad%20del%20valle%20caicedonia&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    frameborder="0" allowfullscreen style="width: 100%; height: 200px;"></iframe>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Botón -->
+      <div class="card-action center-align">
+        <a class="custom-link white-text"  id="btn-caicedonia" onclick="toggleInfo('info-caicedonia', 'btn-caicedonia', 'card-caicedonia')">Ver más</a>
+      </div>
+    </div>
+  </div>
+  
+  
+     <!-- Sede Sevilla -->
+<div class="col s12 m4">
+    <div class="card hoverable equal-height" id="card-sevilla">
+      <div class="card-image">
+        <img src="/img/nodo.jpg" alt="Sevilla">
+        <span class="card-title white-text" style="background-color: rgba(0, 0, 0, 0.8); padding: 5px 10px; border-radius: 6px;">Sede Sevilla</span>
+      </div>
+  
+      <div class="card-content">
+        <p>Comprometida con la formación académica en el eje cafetero. Promueve el desarrollo cultural y educativo de la región.</p>
+  
+        <!-- Info oculta -->
+        <div id="info-sevilla" class="card-extra" style="display: none; margin-top: 15px;">
+          
+          <p><strong>☎️ Teléfono:</strong> (2) 312 3456</p>
+          <p><strong>✉️ Correo:</strong> <a href="mailto:sevilla@univalle.edu.co">sevilla@univalle.edu.co</a></p>
+          <div class="map-container" style="margin-top: 10px;">
+            <iframe src="https://maps.google.com/maps?q=universidad%20del%20valle%20sevilla&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    frameborder="0" allowfullscreen style="width: 100%; height: 200px;"></iframe>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Botón -->
+      <div class="card-action center-align">
+        <a class="custom-link white-text" id="btn-sevilla" onclick="toggleInfo('info-sevilla', 'btn-sevilla', 'card-sevilla')">Ver más</a>
+      </div>
+    </div>
+  </div>
+  
+  
+  <!-- Modal Sede Cali -->
+<div id="modal-cali" class="modal">
+    <div class="modal-content">
+      <h4>Sede Cali</h4>
+      <p><strong>📍 Dirección:</strong> Calle 13 #100-00, Cali</p>
+      <p><strong>☎️ Teléfono:</strong> (2) 321 2100</p>
+      <p><strong>✉️ Correo:</strong> cali@univalle.edu.co</p>
+      <div class="map-container">
+        <iframe src="https://maps.google.com/maps?q=universidad%20del%20valle%20cali&t=&z=15&ie=UTF8&iwloc=&output=embed" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a href="#!" class="modal-close btn red">Cerrar</a>
+    </div>
+  </div>
+  
+  <!-- Modal Sede Caicedonia -->
+  <div id="modal-caicedonia" class="modal">
+    <div class="modal-content">
+      <h4>Sede Caicedonia</h4>
+      <p><strong>📍 Dirección:</strong> Cra. 15 #10-50, Caicedonia</p>
+      <p><strong>☎️ Teléfono:</strong> (2) 345 6789</p>
+      <p><strong>✉️ Correo:</strong> caicedonia@univalle.edu.co</p>
+      <div class="map-container">
+        <iframe src="https://maps.google.com/maps?q=universidad%20del%20valle%20caicedonia&t=&z=15&ie=UTF8&iwloc=&output=embed" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a href="#!" class="modal-close btn red">Cerrar</a>
+    </div>
+  </div>
+  
+  <!-- Modal Sede Sevilla -->
+  <div id="modal-sevilla" class="modal">
+    <div class="modal-content">
+      <h4>Sede Sevilla</h4>
+      <p><strong>📍 Dirección:</strong> Calle 11 #5-21, Sevilla</p>
+      <p><strong>☎️ Teléfono:</strong> (2) 312 3456</p>
+      <p><strong>✉️ Correo:</strong> sevilla@univalle.edu.co</p>
+      <div class="map-container">
+        <iframe src="https://maps.google.com/maps?q=universidad%20del%20valle%20sevilla&t=&z=15&ie=UTF8&iwloc=&output=embed" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a href="#!" class="modal-close btn red">Cerrar</a>
+    </div>
+  </div>
+  
+  <footer  id="main-footer">
+    <div class="footer-section">
+      <h4><i class="material-icons">gavel</i>Política de privacidad</h4>
+      <p>Vicerrectoría Académica</p>
+      <p>Dirección de Nuevas Tecnologías y Educación Virtual - DINTEV</p>
+    </div>
+  
+    <div class="footer-section">
+      <h4><i class="material-icons">info</i>Contacto</h4>
+      <p><i class="material-icons">language</i><a href="https://dintev.univalle.edu.co" target="_blank">dintev.univalle.edu.co</a></p>
+      <p><i class="material-icons">call</i>602 318 26 49 / 602 318 26 53</p>
+      <p><i class="material-icons">email</i><a href="mailto:campusvirtual@correounivalle.edu.co">campusvirtual@correounivalle.edu.co</a></p>
+      <p><i class="material-icons">location_on</i>Edificio E18 Oficina 2004 / Campus Meléndez</p>
+    </div>
+  
+    <div class="footer-section">
+      <h4>Síguenos</h4>
+      <div class="social-icons">
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-square"></i></a>
+        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fab fa-x-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- Scripts Materialize -->
+  <script src="/js/vendor/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="/js/pages/inicio.js"></script>
+
+
+  <script src="/js/core/layout.js" defer></script>
+</body>
+</html>

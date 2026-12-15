@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificación de Administradores</title>
+
+    <!-- Materialize CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="/css/pages/perfiles.css">
+    <link rel="icon" type="image/png" href="/img/universidad2.png"> <!--icono al la pagina pestaña-->
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+    <header class="header-top">
+        <div class="header-content">
+            <img src="/img/universidad2.png" alt="Logo Univalle" class="header-logo">
+            <span class="header-title">Clasificación de Administradores</span>
+        </div>
+        <div class="header-buttons">
+            <a href="/pages/inicio/principal.html" class="btn-header">
+                <i class="material-icons">arrow_back</i> Volver
+            </a>
+        </div>
+    </header>
+
+    <div class="container">
+        <h4 class="center-align">Lista de Administradores</h4>
+
+        <!-- Contenedor para la clasificación -->
+        <div class="row">
+            <div class="col s12 m6">
+                <div class="card white black-text">
+                    <div class="card-content">
+                        <span class="card-title">Administrador Especial</span>
+                        <div id="adminEspecial"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col s12 m6">
+                <div class="card white black-text">
+                    <div class="card-content">
+                        <span class="card-title">Administradores Normales</span>
+                        <div id="adminNormales"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+
+        <div id="modalInfo" class="modal">
+            <div class="modal-content center-align">
+                <h4>Información del Administrador</h4>
+                <img id="modalImagen" class="admin-avatar-modal" alt="Foto del Administrador">
+                <p><strong>Código:</strong> <span id="modalCodigo"></span></p>
+                <p><strong>Correo:</strong> <span id="modalCorreo"></span></p>
+                <p><strong>País:</strong> <span id="modalPais"></span></p>
+                <p><strong>Sede:</strong> <span id="modalSede"></span></p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-close waves-effect waves-light btn">Cerrar</button>
+            </div>
+        </div>
+        
+
+    <!-- jQuery y Materialize JS -->
+    <script src="/js/vendor/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+    <script src="/js/pages/perfiles.js"></script>
+
+  <script src="/js/core/layout.js" defer></script>
+</body>
+</html>

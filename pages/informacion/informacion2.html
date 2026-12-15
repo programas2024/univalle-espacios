@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Información de la universidad · Univalle Espacios</title>
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link rel="stylesheet" href="/css/pages/informacion.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <style>
+    .info-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding: 22px 24px;
+      border-radius: 14px;
+      background: var(--uv-surface);
+      border: 1px solid var(--uv-border);
+      box-shadow: var(--uv-shadow-sm);
+    }
+    .info-hero-content { flex: 1 1 360px; min-width: 0; }
+    .info-hero .uv-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--uv-red);
+      margin-bottom: 8px;
+    }
+    .info-hero .uv-eyebrow .material-icons { font-size: 16px; }
+    .info-hero .uv-display {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -.015em;
+      color: var(--uv-ink);
+      line-height: 1.15;
+    }
+    .info-hero .uv-lead {
+      margin: 0;
+      max-width: 660px;
+      color: var(--uv-muted);
+      font-size: .95rem;
+      line-height: 1.65;
+    }
+    .info-hero-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .info-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 4px 0 20px; }
+    .info-tile {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 15px 16px; border-radius: 14px;
+      background: var(--uv-surface); border: 1px solid var(--uv-border);
+      box-shadow: var(--uv-shadow-sm);
+    }
+    .info-tile .material-icons {
+      width: 38px; height: 38px; flex: 0 0 auto; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--uv-red-soft); color: var(--uv-red); font-size: 21px;
+    }
+    .info-tile strong { display: block; font-size: .9rem; color: var(--uv-ink); }
+    .info-tile span.txt { display: block; font-size: .8rem; color: var(--uv-muted); line-height: 1.45; }
+
+    @media (max-width: 720px) {
+      .info-hero { padding: 18px 16px; border-radius: 12px; }
+      .info-hero-actions { width: 100%; }
+      .info-hero-actions .uv-btn { flex: 1 1 auto; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<main class="uv-container" id="contenido-principal">
+  <section class="info-hero" aria-labelledby="infoTitulo">
+    <div class="info-hero-content">
+      <span class="uv-eyebrow"><span class="material-icons">school</span> Universidad del Valle · Nodo Sevilla</span>
+      <h1 class="uv-display" id="infoTitulo">Información de la universidad</h1>
+      <p class="uv-lead">Esta plataforma te ayuda a interactuar con los espacios de la universidad de forma fácil y accesible, para que aproveches el entorno universitario y te sientas cómodo en él.</p>
+    </div>
+    <div class="info-hero-actions">
+      <a class="uv-btn uv-btn-ghost" href="/pages/inicio/principal2.html"><span class="material-icons">arrow_back</span> Volver a mi panel</a>
+      <a class="uv-btn" href="/pages/solicitudes/solicitudes.html"><span class="material-icons">add_circle</span> Hacer una solicitud</a>
+      <a class="uv-btn uv-btn-ghost" href="/pages/informacion/documentacion.html"><span class="material-icons">menu_book</span> Guía de uso</a>
+    </div>
+  </section>
+
+  <section class="uv-card" style="margin-bottom:18px">
+    <h2 class="uv-card-title"><span class="material-icons" style="color:var(--uv-red);vertical-align:middle">explore</span> ¿Qué encuentras aquí?</h2>
+    <p class="uv-card-text" style="margin-bottom:16px">El objetivo es que puedas reservar y disfrutar los espacios de la universidad sin complicaciones. Estos son los servicios disponibles:</p>
+    <div class="info-grid">
+      <div class="info-tile">
+        <span class="material-icons">apartment</span>
+        <span><strong>Espacios</strong><span class="txt">Aulas, salas, auditorios y zonas comunes de cada sede.</span></span>
+      </div>
+      <div class="info-tile">
+        <span class="material-icons">assignment</span>
+        <span><strong>Solicitudes</strong><span class="txt">Pide un espacio para tus actividades académicas o culturales.</span></span>
+      </div>
+      <div class="info-tile">
+        <span class="material-icons">event</span>
+        <span><strong>Eventos</strong><span class="txt">Conferencias, talleres y actividades programadas.</span></span>
+      </div>
+      <div class="info-tile">
+        <span class="material-icons">calendar_month</span>
+        <span><strong>Calendario</strong><span class="txt">Fechas importantes del semestre y de cada sede.</span></span>
+      </div>
+      <div class="info-tile">
+        <span class="material-icons">inbox</span>
+        <span><strong>Bandeja</strong><span class="txt">Respuestas y notificaciones sobre tus solicitudes.</span></span>
+      </div>
+      <div class="info-tile">
+        <span class="material-icons">support_agent</span>
+        <span><strong>Soporte</strong><span class="txt">Ayuda si algo no funciona o necesitas orientación.</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="uv-card">
+    <h2 class="uv-card-title"><span class="material-icons" style="color:var(--uv-red);vertical-align:middle">lightbulb</span> Un buen uso de los espacios</h2>
+    <p class="uv-card-text">Reserva con anticipación, respeta el horario asignado y deja el espacio en las mismas condiciones en que lo encontraste. Así más estudiantes y visitantes pueden disfrutar del campus. ¡Explora todo lo que ofrece el sistema!</p>
+  </section>
+</main>
+
+<script src="/js/core/layout.js" defer></script>
+</body>
+</html>

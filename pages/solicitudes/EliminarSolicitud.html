@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eliminar solicitud · Univalle Espacios</title>
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<main class="uv-main" id="contenido-principal">
+  <div class="uv-container">
+    <section class="uv-event-hero" aria-labelledby="tituloEliminar">
+      <div class="uv-event-hero-content">
+        <span class="uv-eyebrow"><span class="material-icons">delete</span> Gestión de solicitudes</span>
+        <h1 class="uv-display" id="tituloEliminar">Eliminar solicitud</h1>
+        <p class="uv-lead">Busca la solicitud por su ID, revisa sus datos y elimínala definitivamente. Esta acción no se puede deshacer.</p>
+      </div>
+      <div class="uv-event-hero-actions">
+        <a class="uv-btn uv-btn-ghost" href="/pages/solicitudes/solicitudes.html"><span class="material-icons">arrow_back</span> Volver a solicitudes</a>
+      </div>
+    </section>
+
+    <section class="uv-sol-panel">
+      <header class="uv-sol-panel-head">
+        <div>
+          <h2>Datos de la solicitud</h2>
+          <p id="solEstadoTexto">Escribe un ID y pulsa Consultar para cargar la solicitud.</p>
+        </div>
+        <span class="uv-sol-estado-chip" id="solEstadoBadge" hidden>—</span>
+      </header>
+
+      <form id="solicitudForm" class="uv-form" onsubmit="return submitForm(event)" novalidate>
+        <div class="uv-sol-lookup">
+          <label for="id" class="uv-field-label">ID de la solicitud</label>
+          <div class="uv-sol-lookup-inline">
+            <input type="number" id="id" name="id" class="uv-input" min="1" step="1" placeholder="Ej: 8" autocomplete="off">
+            <button type="button" class="uv-btn" id="consultarBtn" onclick="consultarSolicitud()">
+              <span class="material-icons">search</span> Consultar
+            </button>
+          </div>
+          <p class="uv-sol-lookup-hint">Puedes ver los ID en la lista de solicitudes.</p>
+        </div>
+
+        <div class="uv-sol-actions-top">
+          <button type="button" class="uv-btn uv-btn-peligro" id="eliminarBtn" hidden>
+            <span class="material-icons">delete_forever</span> Eliminar solicitud
+          </button>
+          <span class="uv-sol-actions-hint">Consulta una solicitud para habilitar la acción.</span>
+        </div>
+
+        <div class="uv-sol-fields">
+          <div class="uv-field uv-field--full">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" class="uv-input" rows="3" disabled></textarea>
+          </div>
+
+          <div class="uv-field">
+            <label for="codigoSolicitud">Código de la solicitud</label>
+            <input type="text" id="codigoSolicitud" class="uv-input" readonly placeholder="Se completa al consultar">
+          </div>
+
+          <div class="uv-field">
+            <label for="codigoEspacio">Código del espacio</label>
+            <input type="text" id="codigoEspacio" class="uv-input" placeholder="Ejemplo: 202" disabled>
+          </div>
+
+          <div class="uv-field">
+            <label for="nombreEspacio">Nombre del espacio</label>
+            <input type="text" id="nombreEspacio" class="uv-input" placeholder="Ejemplo: Laboratorio de Idiomas" disabled>
+          </div>
+
+          <div class="uv-field">
+            <label for="lugar">Lugar / sede</label>
+            <input type="text" id="lugar" class="uv-input" placeholder="Ejemplo: Sevilla" disabled>
+          </div>
+
+          <div class="uv-field">
+            <label for="fecha">Fecha</label>
+            <input type="date" id="fecha" class="uv-input" disabled>
+          </div>
+
+          <div class="uv-field">
+            <label for="horaInicio">Hora de inicio</label>
+            <input type="time" id="horaInicio" class="uv-input" disabled>
+          </div>
+
+          <div class="uv-field">
+            <label for="horaFin">Hora de finalización</label>
+            <input type="time" id="horaFin" class="uv-input" disabled>
+          </div>
+
+          <div class="uv-field">
+            <label for="capacidad">Capacidad</label>
+            <input type="number" id="capacidad" class="uv-input" min="1" step="1" placeholder="Ejemplo: 20" disabled>
+          </div>
+
+          <div class="uv-field">
+            <label for="estado">Estado <span class="uv-badge-static">Solo lectura</span></label>
+            <select id="estado" class="uv-input" disabled>
+              <option value="Pendiente">Pendiente</option>
+              <option value="Aprobado">Aprobado</option>
+              <option value="Rechazado">Rechazado</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="/js/core/api.js"></script>
+<script src="/js/pages/solicitud-admin.js"></script>
+<script src="/js/core/layout.js" defer></script>
+</body>
+</html>

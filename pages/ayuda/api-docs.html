@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentación de la API · Univalle Espacios</title>
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <!-- Swagger UI CSS -->
+  <link rel="stylesheet" type="text/css" href="/api-docs/swagger-ui.css">
+  <style>
+    /* Solo wrapper: fondo, borde, radio - sin tocar internos de Swagger */
+    .uv-swagger-wrap {
+      background: var(--uv-surface);
+      border: 1px solid var(--uv-border);
+      border-radius: var(--uv-radius);
+      box-shadow: var(--uv-shadow-sm);
+      overflow: hidden;
+    }
+    .uv-swagger-wrap .swagger-ui {
+      padding: 0;
+      margin: 0;
+    }
+    /* Móvil: padding interno */
+    @media (max-width: 700px) {
+      .uv-swagger-wrap .swagger-ui .info { margin: 16px; padding: 16px; }
+      .uv-swagger-wrap .swagger-ui .scheme-container { margin: 0 16px 16px; }
+      .uv-swagger-wrap .swagger-ui .opblock { margin: 12px 16px; }
+      .uv-swagger-wrap .swagger-ui .opblock-tag { padding: 12px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<main class="uv-main" id="contenido-principal">
+  <div class="uv-container">
+    <section class="uv-event-hero" aria-labelledby="tituloApiDocs">
+      <div class="uv-event-hero-content">
+        <span class="uv-eyebrow"><span class="material-icons">menu_book</span> Centro de desarrolladores</span>
+        <h1 class="uv-display" id="tituloApiDocs">Documentación de la API</h1>
+        <p class="uv-lead">Especificación OpenAPI 3.0 interactiva. Explora, prueba y descarga la definición de los endpoints para integrar Univalle Espacios.</p>
+      </div>
+      <div class="uv-event-hero-actions">
+        <a class="uv-btn uv-btn-ghost" href="/pages/informacion/documentacion.html"><span class="material-icons">arrow_back</span>Volver a la guía</a>
+        <a class="uv-btn" href="/api/openapi.json" target="_blank" rel="noopener"><span class="material-icons">download</span>Descargar openapi.json</a>
+      </div>
+    </section>
+
+    <div class="uv-swagger-wrap" id="swaggerContainer">
+      <div id="swagger-ui"></div>
+    </div>
+  </div>
+</main>
+
+<!-- Swagger UI JS -->
+<script src="/api-docs/swagger-ui-bundle.js"></script>
+<script src="/api-docs/swagger-ui-standalone-preset.js"></script>
+<script>
+  window.onload = function() {
+    window.ui = SwaggerUIBundle({
+      url: "/api/openapi.json",
+      dom_id: '#swagger-ui',
+      deepLinking: true,
+      presets: [
+        SwaggerUIBundle.presets.apis,
+        SwaggerUIStandalonePreset
+      ],
+      plugins: [
+        SwaggerUIBundle.plugins.DownloadUrl
+      ],
+      layout: "StandaloneLayout",
+      persistAuthorization: true,
+      displayRequestDuration: true,
+      tryItOutEnabled: true,
+      filter: true,
+      docExpansion: "none",
+      defaultModelsExpandDepth: 0,
+      tagsSorter: "alpha",
+      operationsSorter: "method",
+      requestInterceptor: function(req) {
+        req.credentials = "include";
+        return req;
+      }
+    });
+    window.ui.initOAuth({});
+  };
+</script>
+
+<script src="/js/core/layout.js" defer></script>
+</body>
+</html>

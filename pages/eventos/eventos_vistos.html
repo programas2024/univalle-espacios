@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resumen de eventos · Univalle Espacios</title>
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+
+<main class="uv-main" id="contenido-principal">
+  <div class="uv-container">
+    <div class="uv-pagehead">
+      <div>
+        <span class="uv-eyebrow"><span class="material-icons">insights</span>Solo administración</span>
+        <h1 class="uv-display">Resumen de eventos vistos</h1>
+        <p class="uv-lead">Alcance de cada evento entre administradores y estudiantes, con los totales de la comunidad universitaria.</p>
+      </div>
+      <div class="uv-actions">
+        <a class="uv-btn uv-btn-ghost" href="/pages/eventos/eventos.html">
+          <span class="material-icons">arrow_back</span>Volver a eventos
+        </a>
+        <a class="uv-btn uv-btn-soft" href="/pages/ayuda/ayuda-api.html">
+          <span class="material-icons">help_outline</span>Cómo se calcula
+        </a>
+      </div>
+    </div>
+
+    <div id="vistosLoading" class="uv-empty">
+      <span class="material-icons">hourglass_top</span>
+      <h3>Consultando métricas</h3>
+      <p>Estamos cruzando eventos, administradores y estudiantes.</p>
+    </div>
+
+    <div id="vistosDenied" class="uv-alert uv-alert-warn uv-hidden" role="alert">
+      <span class="material-icons">lock</span>
+      <div>
+        <strong>Este resumen es exclusivo del administrador especial.</strong><br>
+        <span id="vistosDeniedText">Inicia sesión con la cuenta autorizada para consultar las métricas.</span>
+        <div class="uv-actions uv-mt-1">
+          <a class="uv-btn uv-btn-sm" href="/pages/auth/login.html"><span class="material-icons">login</span>Iniciar sesión</a>
+          <a class="uv-btn uv-btn-sm uv-btn-ghost" href="/pages/eventos/eventos.html">Volver a eventos</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="vistosContent" class="uv-hidden">
+      <div class="uv-stat-grid">
+        <div class="uv-stat is-red">
+          <span class="uv-stat-label">Total de vistas</span>
+          <span class="uv-stat-value" id="statVistas">—</span>
+          <span class="uv-stat-hint">Admins + estudiantes</span>
+        </div>
+        <div class="uv-stat is-blue">
+          <span class="uv-stat-label">Administradores</span>
+          <span class="uv-stat-value" id="statAdmins">—</span>
+          <span class="uv-stat-hint" id="statAdminsHint">Registrados en la plataforma</span>
+        </div>
+        <div class="uv-stat is-green">
+          <span class="uv-stat-label">Estudiantes</span>
+          <span class="uv-stat-value" id="statEstudiantes">—</span>
+          <span class="uv-stat-hint" id="statEstudiantesHint">Registrados en la plataforma</span>
+        </div>
+        <div class="uv-stat is-amber">
+          <span class="uv-stat-label">Eventos con métricas</span>
+          <span class="uv-stat-value" id="statEventos">—</span>
+          <span class="uv-stat-hint">Publicados en la agenda</span>
+        </div>
+      </div>
+
+      <div class="uv-card uv-mb-2">
+        <h2 class="uv-section-title"><span class="material-icons">leaderboard</span>Eventos más vistos</h2>
+        <p class="uv-section-sub" id="barsSub">Distribución de vistas por evento (máximo = 100%).</p>
+        <div class="uv-bars" id="vistosBars"></div>
+      </div>
+
+      <div class="uv-card">
+        <div class="uv-flex uv-mb-1" style="justify-content:space-between">
+          <div>
+            <h2 class="uv-section-title"><span class="material-icons">table_rows</span>Detalle por evento</h2>
+            <p class="uv-section-sub">Cada fila muestra cuántos administradores y estudiantes han visto el evento.</p>
+          </div>
+          <span class="uv-badge uv-badge-neutral" id="vistosTableCount">—</span>
+        </div>
+        <div class="uv-table-wrap">
+          <table class="uv-table">
+            <thead>
+              <tr>
+                <th scope="col">Evento</th>
+                <th scope="col">Fecha</th>
+                <th scope="col" style="text-align:center">Admins</th>
+                <th scope="col" style="text-align:center">Estudiantes</th>
+                <th scope="col" style="text-align:right">Total</th>
+              </tr>
+            </thead>
+            <tbody id="vistosTableBody"></tbody>
+          </table>
+        </div>
+        <div class="uv-grid uv-grid-2 uv-mt-2">
+          <div class="uv-stat is-green">
+            <span class="uv-stat-label">Más visto</span>
+            <span class="uv-stat-value" style="font-size:1.05rem" id="masVisto">—</span>
+          </div>
+          <div class="uv-stat is-amber">
+            <span class="uv-stat-label">Menos visto</span>
+            <span class="uv-stat-value" style="font-size:1.05rem" id="menosVisto">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var loading = document.getElementById("vistosLoading");
+  var denied = document.getElementById("vistosDenied");
+  var deniedText = document.getElementById("vistosDeniedText");
+  var content = document.getElementById("vistosContent");
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatFecha(value) {
+    if (!value) return "—";
+    var parts = String(value).slice(0, 10).split("-");
+    return parts.length === 3 ? parts[2] + "/" + parts[1] + "/" + parts[0] : String(value);
+  }
+
+  function mostrarDenegado(texto) {
+    loading.hidden = true;
+    content.classList.add("uv-hidden");
+    denied.classList.remove("uv-hidden");
+    if (texto) deniedText.textContent = texto;
+  }
+
+  function render(stats) {
+    var totales = stats.totales || {};
+    var eventos = Array.isArray(stats.eventos) ? stats.eventos : [];
+
+    document.getElementById("statVistas").textContent = totales.vistas != null ? totales.vistas : 0;
+    document.getElementById("statAdmins").textContent = totales.admins != null ? totales.admins : 0;
+    document.getElementById("statEstudiantes").textContent = totales.estudiantes != null ? totales.estudiantes : 0;
+    document.getElementById("statEventos").textContent = eventos.length;
+
+    document.getElementById("statAdminsHint").textContent = (totales.admins_faltan || 0) + " aún no han visto eventos";
+    document.getElementById("statEstudiantesHint").textContent = (totales.estudiantes_faltan || 0) + " aún no han visto eventos";
+
+    var maximo = eventos.reduce(function (max, item) { return Math.max(max, Number(item.total_vistas) || 0); }, 0) || 1;
+
+    document.getElementById("vistosBars").innerHTML = eventos.length
+      ? eventos.map(function (item) {
+          var total = Number(item.total_vistas) || 0;
+          var pct = Math.round((total / maximo) * 100);
+          return '' +
+            '<div class="uv-bar-row">' +
+              '<div class="uv-bar-head">' +
+                '<strong>' + escapeHtml(item.evento_nombre) + '</strong>' +
+                '<span>' + total + ' vista' + (total === 1 ? "" : "s") + '</span>' +
+              '</div>' +
+              '<div class="uv-bar-track" role="img" aria-label="' + escapeHtml(item.evento_nombre) + ': ' + total + ' vistas">' +
+                '<div class="uv-bar-fill" style="width:' + pct + '%"></div>' +
+              '</div>' +
+            '</div>';
+        }).join("")
+      : '<div class="uv-empty"><span class="material-icons">bar_chart</span><h3>Sin vistas registradas</h3><p>Aún no hay eventos con interacciones.</p></div>';
+
+    document.getElementById("vistosTableCount").textContent = eventos.length + " evento" + (eventos.length === 1 ? "" : "s");
+
+    document.getElementById("vistosTableBody").innerHTML = eventos.length
+      ? eventos.map(function (item) {
+          return '' +
+            '<tr>' +
+              '<td><strong>' + escapeHtml(item.evento_nombre) + '</strong></td>' +
+              '<td class="uv-nowrap">' + escapeHtml(formatFecha(item.fecha)) + '</td>' +
+              '<td style="text-align:center">' + (item.admins_vieron || 0) + '</td>' +
+              '<td style="text-align:center">' + (item.estudiantes_vieron || 0) + '</td>' +
+              '<td style="text-align:right"><span class="uv-badge' + (Number(item.total_vistas) > 0 ? " uv-badge-success" : " uv-badge-neutral") + '">' + (item.total_vistas || 0) + '</span></td>' +
+            '</tr>';
+        }).join("")
+      : '<tr><td colspan="5"><div class="uv-empty" style="border:0;box-shadow:none"><span class="material-icons">inbox</span><h3>Sin datos</h3><p>No hay eventos para mostrar.</p></div></td></tr>';
+
+    document.getElementById("masVisto").textContent = stats.masVisto ? stats.masVisto.evento_nombre : "Sin datos";
+    document.getElementById("menosVisto").textContent = stats.menosVisto ? stats.menosVisto.evento_nombre : "Sin datos";
+
+    loading.hidden = true;
+    denied.classList.add("uv-hidden");
+    content.classList.remove("uv-hidden");
+  }
+
+  UV.session().then(function (session) {
+    if (!session || !session.authenticated) {
+      mostrarDenegado("Inicia sesión con la cuenta del administrador especial para consultar este resumen.");
+      return null;
+    }
+    var user = session.user || {};
+    if (user.codigo !== "202156016") {
+      mostrarDenegado("Tu cuenta (" + (user.nombre || user.codigo) + ") no tiene permisos para ver este resumen.");
+      return null;
+    }
+    return UV.get("/api/eventos/estadisticas").then(render);
+  }).catch(function (error) {
+    mostrarDenegado(error.message || "No se pudieron cargar las métricas. Intenta de nuevo.");
+  });
+});
+</script>
+
+<script src="/js/core/layout.js" defer></script>
+</body>
+</html>

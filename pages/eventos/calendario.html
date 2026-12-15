@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eventos - Universidad del Valle</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="/css/pages/theme.css" />
+  <link rel="stylesheet" href="/css/pages/calendario.css" />
+  <link rel="icon" type="image/png" href="/img/universidad2.png" />
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+  <header class="header-top">
+    <img src="/img/universidad2.png" alt="Logo Universidad" class="header-logo" />
+    <h4 class="header-title">Universidad del Valle</h4>
+  </header>
+
+  <!-- Navegación -->
+  <nav class="nav-custom">
+    <ul>
+      <li><a href="/pages/inicio/principal.html">Principal</a></li>
+      <li class="nav-divider">/</li>
+      <li><a href="/pages/eventos/calendario.html">Calendario</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="contenedor-eventos">
+      
+      <!-- Crear Evento -->
+      <div class="card-evento">
+        <div class="option-icon"><i class="material-icons">event</i></div>
+        <h3>Crear Evento</h3>
+        <p>Organiza nuevas actividades académicas o institucionales fácilmente.</p>
+        <button class="btn" onclick="abrirModalCrearEvento()">
+          <i class="material-icons left">event</i>Crear
+        </button>
+      </div>
+
+      <!-- Editar Evento -->
+      <div class="card-evento">
+        <div class="option-icon"><i class="material-icons">edit_calendar</i></div>
+        <h3>Editar Eventos</h3>
+        <p>Actualiza fechas, detalles o información de eventos ya creados.</p>
+        <button class="btn" onclick="abrirModalEditarEvento()">
+          <i class="material-icons left">edit</i>Editar
+        </button>
+      </div>
+
+      <!-- Información -->
+      <div class="card-evento">
+        <div class="option-icon"><i class="material-icons">info</i></div>
+        <h3>Información</h3>
+        <p>Consulta los criterios y requisitos necesarios para registrar eventos.</p>
+        <button class="btn" onclick="mostrarCriterios()">
+          <i class="material-icons left">info</i>Ver
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-section">
+      <h4><i class="material-icons">gavel</i>Política de privacidad</h4>
+      <p>Vicerrectoría Académica</p>
+      <p>Dirección de Nuevas Tecnologías y Educación Virtual - DINTEV</p>
+    </div>
+    <div class="footer-section">
+      <h4><i class="material-icons">info</i>Contacto</h4>
+      <p><i class="material-icons">language</i><a href="https://dintev.univalle.edu.co" target="_blank">dintev.univalle.edu.co</a></p>
+      <p><i class="material-icons">call</i>602 318 26 49 / 602 318 26 53</p>
+      <p><i class="material-icons">email</i><a href="mailto:campusvirtual@correounivalle.edu.co">campusvirtual@correounivalle.edu.co</a></p>
+      <p><i class="material-icons">location_on</i>Edificio E18 Oficina 2004 / Campus Meléndez</p>
+    </div>
+    <div class="footer-section">
+      <h4>Síguenos</h4>
+      <div class="social-icons">
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-square"></i></a>
+        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fab fa-x-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+  <script src="/js/core/api.js"></script>
+  <script src="/js/pages/calendario.js"></script>
+  <script src="/js/core/layout.js" defer></script>
+</body>
+</html>

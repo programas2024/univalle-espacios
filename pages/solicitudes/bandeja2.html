@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis solicitudes · Univalle Espacios</title>
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pages/consulta-espacios.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header-top">
+    <img src="/img/universidad2.png" alt="Logo Universidad" class="header-logo">
+    <span class="header-title">Universidad del Valle</span>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="form-container">
+      <section class="uv-event-hero">
+        <div class="uv-event-hero-content">
+          <span class="uv-eyebrow"><span class="material-icons">inbox</span> Mis solicitudes</span>
+          <h1 class="uv-display">Todas las Solicitudes</h1>
+          <p class="uv-lead">Consulta el estado de tus solicitudes de espacios y abre cada una para ver el detalle.</p>
+        </div>
+        <div class="uv-event-hero-actions">
+          <a class="uv-btn uv-btn-ghost" href="/pages/inicio/principal2.html"><span class="material-icons">arrow_back</span> Volver a mi panel</a>
+          <a class="uv-btn" href="/pages/solicitudes/solicitudes.html"><span class="material-icons">add_circle</span> Hacer una solicitud</a>
+        </div>
+      </section>
+      <div class="uv-sol-toolbar">
+        <p id="solCount">Cargando solicitudes…</p>
+        <div class="uv-sol-chips" id="solChips" role="group" aria-label="Filtrar por estado"></div>
+      </div>
+
+      <div id="spaces-container" class="spaces-container">
+        <!-- Las tarjetas de las solicitudes se cargan aquí dinámicamente -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 Universidad del Valle</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="/js/pages/bandeja2.js"></script>
+  <script src="/js/core/layout.js" defer></script>
+</body>
+</html>

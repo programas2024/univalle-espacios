@@ -1,0 +1,437 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universidad del Valle</title>
+    <!-- Enlace a Materialize CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="/css/pages/theme.css">
+    <link rel="stylesheet" href="/css/pages/principal.css">
+    <link rel="icon" type="image/png" href="/img/universidad2.png"> <!--icono al la pagina pestaña-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+  <!-- Encabezado principal -->
+<header class="header-top">
+  <div class="header-content">
+    <img src="/img/universidad2.png" alt="Logo Univalle" class="header-logo">
+    <span class="header-title">Universidad del Valle</span>
+  </div>
+
+    
+  <!-- Barra de búsqueda -->
+  <div class="busqueda-elegante">
+    <span class="material-icons">search</span>
+    <input type="text" id="searchInput" placeholder="Buscar funciones...">
+  </div>
+
+   
+<!-- ✅ Nuevo botón Casa -->
+<a href="/index.html" class="btn-casa" title="Inicio">
+  <i class="material-icons" style="font-size: 32px;">home</i>
+</a>
+  <!-- Botón Ajustes con menú desplegable -->
+  <div class="ajustes-container">
+    <button class="btn-ajustes" onclick="toggleMenu()" title="Ajustes">
+      <i class="material-icons" style="font-size: 32px;">settings</i>
+    </button>
+    <div class="ajustes-menu" id="ajustesMenu">
+      <button class="menu-opcion" id="aumentarLetra">
+        <i class="material-icons">zoom_in</i> Aumentar letra
+      </button>
+      <button class="menu-opcion" id="reducirLetra">
+        <i class="material-icons">zoom_out</i> Disminuir letra
+      </button>
+      <a href="/pages/ayuda/soporte.html" class="menu-opcion">
+        <i class="material-icons">support_agent</i> Soporte
+      </a>
+      <a href="/pages/informacion/informacion.html" class="menu-opcion">
+        <i class="material-icons">info</i> Información
+      </a>
+      <button class="menu-opcion" onclick="toggleChat()">
+        <i class="material-icons">chat</i> Chat
+      </button>
+    </div>
+  </div>
+  <!-- Botón perfil -->
+  <div class="perfil-header">
+    <a href="#" class="btn-header tooltipped" data-tooltip="Perfil" onclick="togglePerfil()">
+      <i class="material-icons">account_circle</i>
+    </a>
+  </div>
+</header>
+    
+
+      
+    <!-- Panel del chat -->
+<div id="chatPanel" class="chat-panel">
+    <div class="chat-header">
+        <h5><i class="material-icons">message</i> Chat</h5>
+        <button class="btn-flat cerrar-btn" onclick="toggleChat()">
+            <i class="material-icons">close</i>
+        </button>
+    </div>
+
+    <!-- Seleccionar usuario -->
+    <div class="input-field">
+        <select id="receptor">
+            <option value="" disabled selected>Cargando...</option>
+        </select>
+        <label></label>
+    </div>
+
+    <!-- Área de mensajes -->
+    <div id="chatMensajes" class="card-panel z-depth-1"></div>
+
+    <!-- Escribir mensaje -->
+    <div class="input-field">
+        <textarea id="mensaje" class="materialize-textarea" placeholder="Escribe un mensaje..."></textarea>
+    </div>
+
+    <!-- Botones -->
+    <div class="chat-buttons">
+        <button class="btn red darken-3" onclick="enviarMensaje()">Enviar</button>
+        <button class="btn blue darken-3" onclick="verMensajes()">Ver mensajes</button>
+
+    </div>
+</div>
+
+<div class="main-container">
+
+    <!-- Bienvenida -->
+    <section class="uv-panel-hero" aria-labelledby="uvHeroTitle">
+      <div class="uv-panel-hero__text">
+        <span class="uv-panel-hero__eyebrow"><span class="material-icons">space_dashboard</span> Panel de administración</span>
+        <h1 id="uvHeroTitle">Hola<span id="uvHeroName"></span>, ¿qué gestionamos hoy?</h1>
+        <p>Administra espacios, revisa solicitudes y publica novedades para la comunidad universitaria desde un solo lugar.</p>
+      </div>
+      <div class="uv-panel-hero__actions">
+        <a class="uv-btn" href="/pages/solicitudes/bandeja.html"><span class="material-icons">inbox</span> Revisar solicitudes</a>
+        <a class="uv-btn uv-btn-ghost" href="/pages/espacios/espacio.html"><span class="material-icons">apartment</span> Ver espacios</a>
+      </div>
+    </section>
+
+    <!-- Bandeja de entrada -->
+    <div class="option-box">
+      <div class="option-icon"><i class="material-icons">inbox</i></div>
+      <h3>Centro de Solicitudes</h3>
+      <p>Tu decisión mejora el flujo. Revisa, aprueba o rechaza las solicitudes recibidas.</p>
+      <a href="/pages/solicitudes/bandeja.html">Ir a Centro de Solicitudes</a>
+    </div>
+
+    <!-- Entorno de trabajo -->
+    <div class="option-box">
+      <div class="option-icon"><i class="material-icons">apartment</i></div>
+      <h3>Zonas Universitarias</h3>
+      <p>Al actualizar los espacios, haces posible que más estudiantes se sientan bienvenidos..</p>
+      <a href="/pages/espacios/espacio.html">Ir a zonas Universitarias</a>
+    </div>
+
+    <!-- Biblioteca Virtual -->
+    <div class="option-box">
+      <div class="option-icon"><i class="material-icons">menu_book</i></div>
+      <h3>Biblioteca Digital</h3>
+      <p>Explora libros digitales y artículos para respaldar tus decisiones con información sólida..</p>
+      <a href="/pages/informacion/repositorio.html">Ir a Biblioteca Digital</a>
+    </div>
+
+    <!-- Noticias y Eventos -->
+    <div class="option-box">
+      <div class="option-icon"><i class="material-icons">campaign</i></div>
+      <h3>Últimas Noticias</h3>
+      <p>No te pierdas nada. Aquí encuentras las noticias, eventos y novedades institucionales..</p>
+      <a href="/pages/eventos/eventos.html">Ver a Últimas Noticias</a>
+    </div>
+
+    <!-- Calendario Académico -->
+    <div class="option-box">
+      <div class="option-icon"><i class="material-icons">calendar_month</i></div>
+      <h3>Planifica el Semestre</h3>
+      <p>Revisa y organiza las fechas clave del ciclo académico y eventos importantes.</p>
+      <a href="/pages/eventos/calendario.html">Ir a Planifica el Semestre</a>
+    </div>
+
+    <!-- Repositorio -->
+    <div class="option-box">
+      <div class="option-icon"><i class="material-icons">folder</i></div>
+      <h3>Mis Archivos</h3>
+      <p>Revisa tus avances y accede a los documentos guardados en un solo lugar</p>
+      <a href="/pages/informacion/repositorio.html">Ir a Mis Archivos</a>
+    </div>
+
+  </div>
+
+<!-- Panel lateral del perfil -->
+<div id="perfilPanel" class="perfil-panel">
+    <button id="verMasPerfiles" class="ver-perfiles-btn" onclick="window.location.href='/pages/perfil/perfil.html'" title="Ver perfil completo">
+        <i class="material-icons">open_in_new</i>
+    </button>
+
+     <!-- Botón para abrir el modal -->
+<button id="configuracionBtn" title="Preferencias del perfil">
+    <i class="material-icons">settings</i>
+    </button>
+
+    <!-- Imagen de perfil clickeable -->
+    <div class="perfil-titulo">
+        <img id="imgPerfil" src="https://randomuser.me/api/portraits/men/1.jpg" alt="Foto de perfil" 
+            style="width: 80px; height: 80px; border-radius: 50%; cursor: pointer;">
+    </div>
+
+
+
+
+    <p><strong>Nombre:</strong> <span id="nombreUsuario">Cargando...</span></p>
+    <p class="uv-perfil-extra"><strong>Apellidos:</strong> <span id="apellidosUsuario">Cargando...</span></p>
+    <p class="uv-perfil-extra"><strong>Edad:</strong> <span id="edadUsuario">Cargando...</span></p>
+    <p class="uv-perfil-extra"><strong>Género:</strong> <span id="generoUsuario">Cargando...</span></p>
+    
+    <p><strong>Usuario:</strong> <span id="codigoUsuario">Cargando...</span></p>
+    <p><strong>Tipo:</strong> <span id="tipoUsuario">Cargando...</span></p>
+    <p><strong>Correo:</strong> <span id="correoUsuario">Cargando...</span></p>
+    <p class="uv-perfil-extra"><strong>País:</strong> <span id="paisUsuario">Cargando...</span></p>
+    <p><strong>Sede:</strong> <span id="sedeUsuario">Cargando...</span></p>
+
+    <a class="uv-perfil-more" href="/pages/perfil/perfil.html">
+        <span class="material-icons">badge</span> Ver perfil completo
+    </a>
+
+    <button id="cerrarSesionBtn" class="cerrar-sesion-btn" onclick="cerrarSesion();" style="display: none;">Cerrar Sesión</button>
+</div>
+
+
+</button>
+<!-- 🔹 Modal de Configuración (Oculto al inicio) -->
+<div id="configuracionModal">
+    <div class="configuracion-contenido">
+        <h2> Gestionar tu perfil</h2>
+        <p>Aquí puedes elegir qué información mostrar en tu perfil.</p>
+
+        <label><span>Mostrar Nombre</span> <input type="checkbox" id="toggleNombre" checked></label>
+        <label><span>Mostrar Apellidos</span> <input type="checkbox" id="toggleApellidos" checked></label>
+        <label><span>Mostrar Edad</span> <input type="checkbox" id="toggleEdad" checked></label>
+        <label><span>Mostrar Género</span> <input type="checkbox" id="toggleGenero" checked></label>
+        <label><span>Mostrar Correo</span> <input type="checkbox" id="toggleCorreo" checked></label>
+        <label><span>Mostrar País</span> <input type="checkbox" id="togglePais" checked></label>
+        <label><span>Mostrar Sede</span> <input type="checkbox" id="toggleSede" checked></label>
+
+        <hr style="margin: 1rem 0; border-color: var(--uv-border);">
+
+        <h3 style="font-size: 1rem; margin-bottom: 0.75rem;">Apariencia</h3>
+        <div class="uv-config-row">
+          <span class="material-icons" style="font-size: 1.25rem; color: var(--uv-muted);">format_size</span>
+          <div class="uv-config-control">
+            <button type="button" class="uv-btn uv-btn-ghost uv-btn-sm" id="btnFontDown" title="Reducir letra">−</button>
+            <span id="fontSizeLabel" style="min-width: 3rem; text-align: center;">Normal</span>
+            <button type="button" class="uv-btn uv-btn-ghost uv-btn-sm" id="btnFontUp" title="Aumentar letra">+</button>
+          </div>
+        </div>
+        <div class="uv-config-row">
+          <span class="material-icons" style="font-size: 1.25rem; color: var(--uv-muted);">dark_mode</span>
+          <div class="uv-config-control">
+            <label class="uv-switch">
+              <input type="checkbox" id="toggleTheme">
+              <span class="uv-switch-slider"></span>
+            </label>
+            <span id="themeLabel" style="margin-left: 0.5rem;">Tema claro</span>
+          </div>
+        </div>
+
+        <button id="guardarConfig" class="guardar-btn">Guardar</button>
+        <button id="cerrarConfigModal" class="cerrar-btn">Cerrar</button>
+    </div>
+</div>
+
+<<!-- Modal -->
+<div id="modalSeleccion" class="modal">
+    <div class="modal-content">
+        <h2>Selecciona una imagen de perfil</h2>
+
+      
+        <!-- Avatares Deportivos -->
+        <div class="categoria">
+            <h3>Avatares Generales</h3>
+            <div class="imagenes">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl6x6cRcc5c-besgKfH-BM4Kz_14coutNnYw&s" onclick="seleccionarImagen('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTl6x6cRcc5c-besgKfH-BM4Kz_14coutNnYw&s')">
+                <img src="https://d22fxaf9t8d39k.cloudfront.net/c6f45f70cc714e67353ea223b92cd8fbecacf1bc73835db44fb8fa31f23f419020944.jpg" onclick="seleccionarImagen('https://d22fxaf9t8d39k.cloudfront.net/c6f45f70cc714e67353ea223b92cd8fbecacf1bc73835db44fb8fa31f23f419020944.jpg')">
+                <img src="https://img.freepik.com/vector-premium/logotipo-tecnologia-internet-informacion_5379-40.jpg" onclick="seleccionarImagen('https://img.freepik.com/vector-premium/logotipo-tecnologia-internet-informacion_5379-40.jpg')">
+                <img src="https://i.pinimg.com/originals/33/e5/83/33e583b8c82f7e83f86201199933de1b.png" onclick="seleccionarImagen('https://i.pinimg.com/originals/33/e5/83/33e583b8c82f7e83f86201199933de1b.png')">
+                <img src="https://us.123rf.com/450wm/sonulkaster/sonulkaster1705/sonulkaster170500280/78251574-montenegro-s%C3%ADmbolos-culturales-en-forma-redonda-sobre-fondo-blanco.jpg" onclick="seleccionarImagen('https://us.123rf.com/450wm/sonulkaster/sonulkaster1705/sonulkaster170500280/78251574-montenegro-s%C3%ADmbolos-culturales-en-forma-redonda-sobre-fondo-blanco.jpg')">
+                <img src="https://img.freepik.com/foto-gratis/libros-magicos-cuentos-hadas_52683-106694.jpg" onclick="seleccionarImagen('https://img.freepik.com/foto-gratis/libros-magicos-cuentos-hadas_52683-106694.jpg')">
+                <img src="https://thumbs.dreamstime.com/b/happy-safari-animal-cartoon-illustration-45727033.jpg" onclick="seleccionarImagen('https://thumbs.dreamstime.com/b/happy-safari-animal-cartoon-illustration-45727033.jpg')">
+                
+            </div>
+        </div>
+
+        
+
+        <!-- Avatares de Campo -->
+        <div class="categoria">
+            <h3>Avatares de Campo y cuidad</h3>
+            <div class="imagenes">
+                <img src="https://img.freepik.com/vector-premium/ilustracion-dibujos-animados-tierra-elementos-naturaleza_1294240-25778.jpg" onclick="seleccionarImagen('https://img.freepik.com/vector-premium/ilustracion-dibujos-animados-tierra-elementos-naturaleza_1294240-25778.jpg')">
+                <img src="https://previews.123rf.com/images/sanek13744/sanek137442208/sanek13744220800209/190272404-icono-de-tubo-de-ensayo-qu%C3%ADmico-de-dibujos-animados-de-vector-en-estilo-c%C3%B3mico-pictograma-de.jpg" onclick="seleccionarImagen('https://previews.123rf.com/images/sanek13744/sanek137442208/sanek13744220800209/190272404-icono-de-tubo-de-ensayo-qu%C3%ADmico-de-dibujos-animados-de-vector-en-estilo-c%C3%B3mico-pictograma-de.jpg')">
+                <img src="https://img.freepik.com/vector-gratis/analisis-financiero-personaje-dibujos-animados-hombre-lupa-analizando-diagrama-circular-segmentos-coloridos-evaluacion-auditoria-investigacion_335657-847.jpg" onclick="seleccionarImagen('https://img.freepik.com/vector-gratis/analisis-financiero-personaje-dibujos-animados-hombre-lupa-analizando-diagrama-circular-segmentos-coloridos-evaluacion-auditoria-investigacion_335657-847.jpg')">
+                <img src="https://png.pngtree.com/png-clipart/20230915/original/pngtree-cartoon-style-illustration-of-cute-city-with-buildings-in-the-sky-png-image_12166127.png" onclick="seleccionarImagen('https://png.pngtree.com/png-clipart/20230915/original/pngtree-cartoon-style-illustration-of-cute-city-with-buildings-in-the-sky-png-image_12166127.png')">
+                <img src="https://img.freepik.com/vector-premium/ilustracion-circular-montana-casa-edificio-arboles-lago-planeta-tierra-circulo-plantas_657438-38190.jpg?w=360" onclick="seleccionarImagen('https://img.freepik.com/vector-premium/ilustracion-circular-montana-casa-edificio-arboles-lago-planeta-tierra-circulo-plantas_657438-38190.jpg?w=360')">
+                <img src="https://img.freepik.com/vector-premium/ilustracion-circular-cordillera-arboles-flores-rio_657438-24785.jpg?w=360" onclick="seleccionarImagen('https://img.freepik.com/vector-premium/ilustracion-circular-cordillera-arboles-flores-rio_657438-24785.jpg?w=360')">
+            </div>
+        </div>
+
+        <!-- Avatares de Campo -->
+        <div class="categoria">
+            <h3>Avatares de trabajos y hogar</h3>
+            <div class="imagenes">
+                <img src="https://png.pngtree.com/png-clipart/20240821/original/pngtree-cartoon-business-man-png-image_15815744.png" onclick="seleccionarImagen('https://png.pngtree.com/png-clipart/20240821/original/pngtree-cartoon-business-man-png-image_15815744.png')">
+                <img src="https://www.dibujos-faciles.com/wp-content/uploads/2023/02/Dibujar-un-trabajador-paso13.jpg" onclick="seleccionarImagen('https://www.dibujos-faciles.com/wp-content/uploads/2023/02/Dibujar-un-trabajador-paso13.jpg')">
+                <img src="https://i.pinimg.com/474x/99/5d/17/995d17418412e79ddf372d36405d85b3.jpg" onclick="seleccionarImagen('https://i.pinimg.com/474x/99/5d/17/995d17418412e79ddf372d36405d85b3.jpg')">
+                <img src="https://img.freepik.com/vector-gratis/ilustracion-encantadora-casa-dibujos-animados_1308-176057.jpg?semt=ais_hybrid" onclick="seleccionarImagen('https://img.freepik.com/vector-gratis/ilustracion-encantadora-casa-dibujos-animados_1308-176057.jpg?semt=ais_hybrid')">
+                <img src="https://img.freepik.com/vector-gratis/ilustracion-acogedora-casa-familiar-dibujos-animados_1308-164456.jpg" onclick="seleccionarImagen('https://img.freepik.com/vector-gratis/ilustracion-acogedora-casa-familiar-dibujos-animados_1308-164456.jpg')">
+                <img src="https://png.pngtree.com/png-clipart/20240701/original/pngtree-cartoon-house-clip-art-vector-png-image_15463065.png" onclick="seleccionarImagen('https://png.pngtree.com/png-clipart/20240701/original/pngtree-cartoon-house-clip-art-vector-png-image_15463065.png')">
+            </div>
+        </div>
+       <!-- Avatares de Campo -->
+       <div class="categoria">
+        <h3>Avatares de autos y motos</h3>
+        <div class="imagenes">
+            <img src="https://img.freepik.com/vector-premium/ilustracion-dibujos-animados-naranja_1294240-20482.jpg" onclick="seleccionarImagen('https://img.freepik.com/vector-premium/ilustracion-dibujos-animados-naranja_1294240-20482.jpg')">
+            <img src="https://img.freepik.com/vector-premium/cartoon-coche-amarillo-conduciendo-carretera-cielo-azul-montanas_1294240-21816.jpg" onclick="seleccionarImagen('https://img.freepik.com/vector-premium/cartoon-coche-amarillo-conduciendo-carretera-cielo-azul-montanas_1294240-21816.jpg')">
+            <img src="https://img.freepik.com/vector-premium/ilustracion-dibujos-animados-coche-azul-marco-circular_1294240-21150.jpg" onclick="seleccionarImagen('https://img.freepik.com/vector-premium/ilustracion-dibujos-animados-coche-azul-marco-circular_1294240-21150.jpg')">
+            <img src="https://img.freepik.com/vector-premium/concepto-ilustracion-vectorial-realista-motocicleta_1253202-19375.jpg" onclick="seleccionarImagen('https://img.freepik.com/vector-premium/concepto-ilustracion-vectorial-realista-motocicleta_1253202-19375.jpg')">
+            <img src="https://img.freepik.com/vector-premium/conductor-motocicleta-curva_261104-18.jpg" onclick="seleccionarImagen('https://img.freepik.com/vector-premium/conductor-motocicleta-curva_261104-18.jpg')">
+            <img src="https://img.freepik.com/psd-premium/motocicleta-motocicleta_1263326-103121.jpg" onclick="seleccionarImagen('https://img.freepik.com/psd-premium/motocicleta-motocicleta_1263326-103121.jpg')">
+        </div>
+    </div>
+
+    <!-- Avatares de Campo -->
+    <div class="categoria">
+        <h3>Avatares de emijis y perfiles</h3>
+        <div class="imagenes">
+            <img src="https://media.istockphoto.com/id/1477583639/es/vector/vector-de-icono-de-perfil-de-usuario-avatar-o-icono-de-persona-foto-de-perfil-s%C3%ADmbolo-de.jpg?s=612x612&w=0&k=20&c=0gcwgb7AyAlFfcERBkkX7K8AwkjFXHYAwR_mfZlGvss=" onclick="seleccionarImagen('https://media.istockphoto.com/id/1477583639/es/vector/vector-de-icono-de-perfil-de-usuario-avatar-o-icono-de-persona-foto-de-perfil-s%C3%ADmbolo-de.jpg?s=612x612&w=0&k=20&c=0gcwgb7AyAlFfcERBkkX7K8AwkjFXHYAwR_mfZlGvss=')">
+            <img src="https://img.freepik.com/vector-premium/icono-nina-dibujos-animados_24908-23713.jpg" onclick="seleccionarImagen('https://img.freepik.com/vector-premium/icono-nina-dibujos-animados_24908-23713.jpg')">
+            <img src="https://static.vecteezy.com/system/resources/previews/020/629/595/non_2x/a-girl-with-a-blue-circle-behind-her-vector.jpg" onclick="seleccionarImagen('https://static.vecteezy.com/system/resources/previews/020/629/595/non_2x/a-girl-with-a-blue-circle-behind-her-vector.jpg')">
+            <img src="https://i.pinimg.com/736x/f8/88/b3/f888b35aa8f1d4cfbac64302aeb65d2b.jpg" onclick="seleccionarImagen('https://i.pinimg.com/736x/f8/88/b3/f888b35aa8f1d4cfbac64302aeb65d2b.jpg')">
+            <img src="https://i.pinimg.com/736x/58/6e/bb/586ebb8e539bc4bc59abe1266eab40ed.jpg" onclick="seleccionarImagen('https://i.pinimg.com/736x/58/6e/bb/586ebb8e539bc4bc59abe1266eab40ed.jpg')">
+            <img src="https://i.pinimg.com/474x/51/30/5e/51305ea31dcc12d001b5fd8411bbb4c6.jpg" onclick="seleccionarImagen('https://i.pinimg.com/474x/51/30/5e/51305ea31dcc12d001b5fd8411bbb4c6.jpg')">
+        </div>
+    </div>
+        <button class="btn-cerrar" id="btnCerrarModal">Cerrar</button>
+    </div>
+</div>
+
+
+
+<div id="modal-sesion" class="modal-sesion hidden">
+    <div class="modal-sesion-content">
+        <h3>Sesión Expirada</h3>
+        <p>Por seguridad, tu sesión ha caducado. Para seguir navegando, por favor vuelve a iniciar sesión.</p>
+        <button id="accept-btn" class="modal-sesion-btn">Aceptar</button>
+        <a href="/pages/auth/cerrar.html" class="modal-sesion-help-link">Ayuda</a>
+    </div>
+</div>
+
+
+<!-- Botón flotante con imagen y tooltip -->
+<div id="unibot-btn" title="UniChat" style="
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(140deg, #b71c1c, #e53935);
+  border: 2px solid rgba(255,255,255,0.6);
+  border-radius: 50%;
+  box-shadow: 0 10px 22px rgba(183,28,28,0.35);
+  cursor: pointer;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+">
+  <span class="material-icons" style="font-size:32px;color:#fff">smart_toy</span>
+</div>
+
+<!-- Overlay del chat y fondo oscuro -->
+<div id="unibot-chat-overlay" style="display: none;">
+  <div id="unibot-dark-bg"></div> <!-- Fondo oscuro -->
+  
+  <div id="unibot-chat">
+    <div class="unibot-header">
+      <span class="bot-icon material-icons" style="display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.4);color:#fff;vertical-align:middle;margin-right:8px">smart_toy</span>
+      UniBot
+      <span id="cerrar-chat" title="Cerrar">✖</span>
+    </div>
+  
+    
+    <div class="unibot-body" id="chat-body">
+      <div class="bot-msg">👋 ¡Hola! Soy UniBot. ¿En qué te puedo ayudar hoy?</div>
+    </div>
+
+    <!-- Botones sugeridos -->
+    <div class="sugerencias" id="sugerencias">
+      <!-- se llenan con JS -->
+    </div>
+
+    <button id="mostrar-sugerencias-btn" class="btn sugerencias-btn">💡 Sugerencias</button>
+
+     <!-- Botón para activar/desactivar voz del bot -->
+<div style="text-align: right; margin: 5px 10px;">
+  <button id="silencio-btn" title="Silenciar Bot">🔊</button>
+
+
+</div>
+    <div class="unibot-input-group">
+      <input type="text" id="user-input" placeholder="Escribe tu pregunta..." />
+      <button id="audio-btn">🎤</button>
+      <button id="enviar-btn">Enviar</button>
+    </div>
+  </div>
+</div>
+
+
+  
+    
+<footer  id="main-footer">
+  <div class="footer-section">
+    <h4><i class="material-icons">gavel</i>Política de privacidad</h4>
+    <p>Vicerrectoría Académica</p>
+    <p>Dirección de Nuevas Tecnologías y Educación Virtual - DINTEV</p>
+  </div>
+
+  <div class="footer-section">
+    <h4><i class="material-icons">info</i>Contacto</h4>
+    <p><i class="material-icons">language</i><a href="https://dintev.univalle.edu.co" target="_blank">dintev.univalle.edu.co</a></p>
+    <p><i class="material-icons">call</i>602 318 26 49 / 602 318 26 53</p>
+    <p><i class="material-icons">email</i><a href="mailto:campusvirtual@correounivalle.edu.co">campusvirtual@correounivalle.edu.co</a></p>
+    <p><i class="material-icons">location_on</i>Edificio E18 Oficina 2004 / Campus Meléndez</p>
+  </div>
+
+  <div class="footer-section">
+    <h4>Síguenos</h4>
+    <div class="social-icons">
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-square"></i></a>
+      <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="https://twitter.com" target="_blank"><i class="fab fa-x-twitter"></i></a>
+    </div>
+  </div>
+</footer>
+
+    <!-- Enlace a Materialize JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="/js/vendor/jquery.min.js"></script>
+    <script src="/js/core/api.js"></script>
+    <script src="/js/modules/principal.js"></script>
+    <script src="/js/modules/chat.js"></script>
+    <script src="/js/modules/buscar-modulo.js"></script>
+    <script src="/js/core/layout.js" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,285 @@
+/* Estilos generales */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+
+
+.modal {
+    background-color: #ffffff;
+    border-radius: 20px !important;
+    padding: 30px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 4px solid #b40000; /* Borde rojo */
+  }
+  
+  /* Título del modal */
+  .modal-content h4 {
+    color: #b40000;
+    font-size: 26px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 25px;
+  }
+  
+  /* Inputs y textarea */
+  .modal .input-field input,
+  .modal .input-field textarea,
+  .modal .input-field select {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 16px;
+    background-color: #f9f9f9;
+  }
+  
+  .modal .input-field input:focus,
+  .modal .input-field textarea:focus,
+  .modal .input-field select:focus {
+    border: 2px solid #b40000;
+    box-shadow: 0 0 5px rgba(180, 0, 0, 0.5);
+  }
+  
+  /* Etiquetas */
+  .modal .input-field label {
+    color: #b40000;
+    font-weight: bold;
+  }
+  
+  /* Footer del modal */
+  .modal-footer {
+    display: flex;
+    justify-content: space-evenly;
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-top: 2px solid #eee;
+    border-radius: 0 0 20px 20px;
+  }
+  
+  /* Botones del modal */
+  .modal-footer .btn {
+    border-radius: 25px;
+    padding: 10px 25px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+  }
+  
+  /* Botón verde */
+  .modal-footer .btn.green {
+    background-color: #2e7d32 !important;
+    color: white;
+  }
+  
+  .modal-footer .btn.green:hover {
+    background-color: #1b5e20 !important;
+  }
+  
+  /* Botón rojo */
+  .modal-footer .btn.red {
+    background-color: #b40000 !important;
+    color: white;
+  }
+  
+  .modal-footer .btn.red:hover {
+    background-color: #7f0000 !important;
+  }
+  
+  
+
+.nav-custom {
+    background-color: white; /* Fondo blanco fijo */
+    padding: -10px;
+    text-align: left; /* Alineado a la izquierda */
+    position: absolute; /* Lo coloca en una posición específica */
+    top: 70px; /* Ajusta para que quede detrás del header */
+    left: 20px; /* Ajusta el margen izquierdo */
+    font-size: 18px;
+    font-weight: bold;
+    z-index: 1; /* Menor que el header para que quede detrás */
+    left: 0px;
+}
+
+.nav-custom ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-custom li {
+    display: inline-block; /* Mantiene los elementos en línea */
+}
+
+.nav-custom a {
+    text-decoration: none;
+    color: black; /* Color inicial negro */
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: color 0.3s ease-in-out;
+    background-color: transparent !important; /* Evita que cambie el fondo */
+}
+
+.nav-custom a:hover {
+    color: blue !important; /* Solo cambia el color del texto a azul */
+    background-color: transparent !important; /* Asegura que el fondo no cambie */
+}
+
+/* Ajuste del header para que esté sobre la navegación */
+.header-top {
+    background-color: #dc3545;
+    color: white;
+    padding: 10px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    font-size: 20px;
+    font-weight: bold;
+    position: relative; /* Asegura que esté sobre la navegación */
+    z-index: 10; /* Mayor que el de la navegación */
+}
+
+.header-logo {
+    height: 60px;
+    margin-right: 15px;
+}
+
+.header-title {
+    font-size: 24px;
+}
+
+
+.nav-divider {
+    color: black; /* Asegura que el '/' sea negro */
+    font-weight: bold; /* Opcional: para que tenga el mismo grosor que los enlaces */
+    padding: 0 5px; /* Espaciado para que no quede pegado */
+    top: 10px;
+}
+
+
+.contenedor-eventos {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    padding: 30px 10px;
+  }
+  
+  .card-evento {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    width: 280px;
+    height: 550px;
+    text-align: center;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s;
+    margin-top: 20px;
+  }
+  
+  .card-evento:hover {
+    transform: scale(1.03);
+  }
+  
+  .card-img {
+    width: 230px;
+    height: 230px;
+    object-fit: contain;
+    margin: 0 auto 10px;
+  }
+  
+  .card-evento h3 {
+    color: #b40000;
+    margin: 10px 0;
+  }
+  
+  .card-evento p {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  
+  .btn {
+    background-color: #b40000;
+    color: white;
+    padding: 10px 0;
+    border-radius: 8px;
+    width: 100%;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .btn:hover {
+    background-color: #8f0000;
+  }
+  
+  .material-icons {
+    vertical-align: middle;
+  }
+  
+
+  footer {
+    background-color: #b71c1c;
+    color: #ffffff;
+    padding: 40px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 80px;
+    width: 100%;
+  }
+  
+  .footer-section {
+    flex: 1 1 300px;
+    margin: 10px;
+  }
+  
+  .footer-section h4 {
+    margin-bottom: 15px;
+    color: #ffffff;
+  }
+  
+  .footer-section p, .footer-section a {
+    color: #ffffff;
+    text-decoration: none;
+    line-height: 1.8;
+    font-size: 14px;
+  }
+  
+  .footer-section i.material-icons,
+  .footer-section i.fab {
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+  
+  .social-icons a {
+    margin-right: 15px;
+    color: #ffffff;
+    font-size: 42px;
+    transition: color 0.3s ease;
+  }
+  
+  .social-icons a:hover {
+    color: #ffffff;
+  }
+  
+  @media screen and (max-width: 768px) {
+    footer {
+      flex-direction: column;
+      text-align: center;
+    }
+    .footer-section {
+      margin-bottom: 20px;
+    }
+  }

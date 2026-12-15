@@ -1,0 +1,137 @@
+/* Estilo Univalle compartido: mismo rojo, tipografía y tarjetas en todas las páginas */
+:root {
+  --uv-red: #b71c1c;
+  --uv-red-dark: #8e0000;
+  --uv-accent: #e53935;
+  --uv-bg: #f4f4f4;
+  --uv-card: #ffffff;
+  --uv-text: #333333;
+  --uv-muted: #666666;
+  --uv-font: "Poppins", "Roboto", sans-serif;
+  --uv-radius: 16px;
+  --uv-header-h: 70px;
+}
+
+body {
+  font-family: var(--uv-font);
+  background: var(--uv-bg);
+  color: var(--uv-text);
+  margin: 0;
+}
+
+.header-top {
+  background-color: var(--uv-red) !important;
+  color: #fff !important;
+  min-height: var(--uv-header-h);
+}
+
+.header-logo {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+}
+
+.header-title,
+.header-top h4,
+.header-top span {
+  color: #fff !important;
+  font-family: var(--uv-font);
+  font-weight: 600;
+}
+
+body > footer,
+#main-footer {
+  background-color: var(--uv-red);
+  color: #fff;
+}
+
+.btn,
+.btn-entrar,
+.option-box a,
+.custom-link {
+  border-radius: 10px;
+}
+
+.option-box,
+.card-evento,
+.evento-card,
+.card {
+  background: var(--uv-card);
+  border-radius: var(--uv-radius);
+}
+
+.option-icon {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--uv-red);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(183, 28, 28, 0.28);
+}
+
+.option-icon i.material-icons {
+  font-size: 42px;
+  color: #fff;
+}
+
+.option-box img.option-photo,
+.card-evento img.option-photo,
+.sede-thumb {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+  margin: 0 auto 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+.option-box img:not(.option-photo) {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.sede-btn {
+  border: none;
+  background: none;
+  text-align: center;
+  cursor: pointer;
+  color: var(--uv-text);
+  font-family: var(--uv-font);
+  font-weight: 600;
+}
+
+.sede-btn.is-active .sede-thumb,
+.sede-btn:hover .sede-thumb {
+  outline: 3px solid var(--uv-red);
+}
+
+.uv-btn {
+  background: var(--uv-red) !important;
+  color: #fff !important;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.uv-btn:hover {
+  background: var(--uv-red-dark) !important;
+}
+
+.nav-custom {
+  background: #fff !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.nav-custom a {
+  color: var(--uv-red) !important;
+  font-weight: 600;
+}

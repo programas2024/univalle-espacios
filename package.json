@@ -1,0 +1,26 @@
+{
+  "name": "univalle-espacios",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Administración de espacios públicos de la Universidad del Valle - API Node.js + frontend unificado",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "db:migrate": "node server/migrate.js",
+    "db:seed": "node server/seed.js",
+    "check": "node --check server/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.4",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "pg": "^8.12.0",
+    "swagger-ui-express": "^5.0.1"
+  }
+}

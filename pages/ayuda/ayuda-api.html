@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayuda y API · Univalle Espacios</title>
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+
+<main class="uv-main" id="contenido-principal">
+  <div class="uv-container">
+    <section class="uv-event-hero" aria-labelledby="tituloAyuda">
+      <div class="uv-event-hero-content">
+        <span class="uv-eyebrow uv-eyebrow--light"><span class="material-icons">menu_book</span>Centro de ayuda</span>
+        <h1 class="uv-display uv-display--light" id="tituloAyuda">Ayuda y documentación de la API</h1>
+        <p class="uv-lead uv-lead--light">Guía rápida para integrar la plataforma Univalle Espacios. El backend es Node.js + Express sobre PostgreSQL (Supabase) y todos los servicios están documentados con Swagger/OpenAPI.</p>
+      </div>
+      <div class="uv-actions uv-event-hero-actions">
+        <a class="uv-btn uv-btn-ghost" href="/pages/informacion/documentacion.html">
+          <span class="material-icons">arrow_back</span>Volver
+        </a>
+        <a class="uv-btn" href="/api-docs" target="_blank" rel="noopener">
+          <span class="material-icons">open_in_new</span>Abrir Swagger
+        </a>
+        <a class="uv-btn uv-btn-ghost" href="/api/openapi.json" target="_blank" rel="noopener">
+          <span class="material-icons">data_object</span>Ver OpenAPI
+        </a>
+      </div>
+    </section>
+
+    <div class="uv-help-layout">
+      <nav class="uv-help-nav" aria-label="Contenido de ayuda">
+        <a href="#producto" data-target="producto"><span class="material-icons">menu_book</span>¿Buscas usar la plataforma?</a>
+        <a href="#inicio" data-target="inicio"><span class="material-icons">rocket_launch</span>Inicio rápido</a>
+        <a href="#autenticacion" data-target="autenticacion"><span class="material-icons">key</span>Autenticación</a>
+        <a href="#endpoints" data-target="endpoints"><span class="material-icons">api</span>Endpoints</a>
+        <a href="#ejemplos" data-target="ejemplos"><span class="material-icons">code</span>Ejemplos</a>
+        <a href="#errores" data-target="errores"><span class="material-icons">error_outline</span>Errores</a>
+        <a href="#swagger" data-target="swagger"><span class="material-icons">menu_book</span>Swagger</a>
+        <a href="#database" data-target="database"><span class="material-icons">storage</span>Base de datos</a>
+      </nav>
+
+      <div class="uv-help-content">
+        <section class="uv-help-card" id="producto">
+          <h3><span class="material-icons">menu_book</span>¿Buscas cómo usar la plataforma?</h3>
+          <p>Esta página es para <strong>integraciones técnicas</strong>. Si lo que necesitas es aprender a usar el sitio (espacios, solicitudes, eventos, perfil o ajustes), visita la <a href="/pages/informacion/documentacion.html">documentación de la plataforma</a>, escrita para usuarios.</p>
+        </section>
+
+        <section class="uv-help-card" id="inicio">
+          <h3><span class="material-icons">rocket_launch</span>Inicio rápido</h3>
+          <p>La API responde en la misma dirección del sitio, bajo el prefijo <code class="uv-mono">/api</code>. Todas las respuestas son JSON con la forma <code class="uv-mono">{ success, data, message }</code>.</p>
+          <div class="uv-endpoint-list">
+            <div class="uv-endpoint">
+              <span class="uv-method is-get">GET</span>
+              <code>/api/health</code>
+              <span class="uv-endpoint-desc">Estado del servicio y modo de base de datos</span>
+            </div>
+            <div class="uv-endpoint">
+              <span class="uv-method is-get">GET</span>
+              <code>/api/info</code>
+              <span class="uv-endpoint-desc">Versión y mapa de endpoints disponibles</span>
+            </div>
+            <div class="uv-endpoint">
+              <span class="uv-method is-get">GET</span>
+              <code>/api/espacios</code>
+              <span class="uv-endpoint-desc">Listado paginado de espacios</span>
+            </div>
+            <div class="uv-endpoint">
+              <span class="uv-method is-get">GET</span>
+              <code>/api/eventos</code>
+              <span class="uv-endpoint-desc">Agenda de eventos por sede, tipo o mes</span>
+            </div>
+          </div>
+          <div class="uv-code-note"><span>Comprobar el servicio</span><button type="button" data-copy>Copiar</button></div>
+          <pre class="uv-code-block">curl http://localhost:8080/api/health</pre>
+        </section>
+
+        <section class="uv-help-card" id="autenticacion">
+          <h3><span class="material-icons">key</span>Autenticación</h3>
+          <p>El inicio de sesión crea una cookie de sesión <code class="uv-mono">univalle.sid</code> (HttpOnly). Envíala en cada petición con <code class="uv-mono">credentials: "include"</code> o <code class="uv-mono">--cookie-jar</code>.</p>
+          <div class="uv-endpoint-list">
+            <div class="uv-endpoint">
+              <span class="uv-method is-post">POST</span>
+              <code>/api/auth/login</code>
+              <span class="uv-endpoint-desc">Cuerpo: <code>codigo</code>, <code>contrasena</code></span>
+            </div>
+            <div class="uv-endpoint">
+              <span class="uv-method is-get">GET</span>
+              <code>/api/auth/me</code>
+              <span class="uv-endpoint-desc">Usuario de la sesión actual</span>
+            </div>
+            <div class="uv-endpoint">
+              <span class="uv-method is-post">POST</span>
+              <code>/api/auth/logout</code>
+              <span class="uv-endpoint-desc">Cierra la sesión</span>
+            </div>
+            <div class="uv-endpoint">
+              <span class="uv-method is-post">POST</span>
+              <code>/api/auth/password</code>
+              <span class="uv-endpoint-desc">Cambio de contraseña por código</span>
+            </div>
+          </div>
+          <div class="uv-code-note"><span>Iniciar sesión</span><button type="button" data-copy>Copiar</button></div>
+          <pre class="uv-code-block">curl -c cookies.txt -X POST http://localhost:8080/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{ "codigo": "202100001", "contrasena": "Univalle2024!" }'</pre>
+        </section>
+
+        <section class="uv-help-card" id="endpoints">
+          <h3><span class="material-icons">api</span>Endpoints principales</h3>
+          <p>Los endpoints marcados como <strong>Admin</strong> requieren una sesión de administrador; <strong>Sesión</strong> requiere cualquier usuario autenticado.</p>
+          <div class="uv-endpoint-list">
+            <div class="uv-endpoint"><span class="uv-method is-get">GET</span><code>/api/espacios</code><span class="uv-endpoint-desc">Filtros: <code>sede</code>, <code>estado</code>, <code>q</code>, <code>limit</code>, <code>offset</code></span></div>
+            <div class="uv-endpoint"><span class="uv-method is-get">GET</span><code>/api/espacios/:codigo</code><span class="uv-endpoint-desc">Detalle de un espacio</span></div>
+            <div class="uv-endpoint"><span class="uv-method is-post">POST</span><code>/api/espacios</code><span class="uv-endpoint-desc">Admin · Crear espacio</span></div>
+            <div class="uv-endpoint"><span class="uv-method is-put">PUT</span><code>/api/espacios/:codigo</code><span class="uv-endpoint-desc">Admin · Actualizar espacio</span></div>
+            <div class="uv-endpoint"><span class="uv-method is-delete">DELETE</span><code>/api/espacios/:codigo</code><span class="uv-endpoint-desc">Admin · Eliminar espacio</span></div>
+            <div class="uv-endpoint"><span class="uv-method is-get">GET</span><code>/api/solicitudes</code><span class="uv-endpoint-desc">Filtros: <code>estado</code>, <code>fecha</code>, <code>sede</code>, <code>q</code></span></div>
+            <div class="uv-endpoint"><span class="uv-method is-get">GET</span><code>/api/solicitudes/resumen</code><span class="uv-endpoint-desc">Conteos por estado y totales</span></div>
+            <div class="uv-endpoint"><span class="uv-method is-post">POST</span><code>/api/solicitudes</code><span class="uv-endpoint-desc">Radicar una nueva solicitud</span></div>
+            <div class="uv-endpoint"><span class="uv-method is-patch">PATCH</span><code>/api/solicitudes/:id/estado</code><span class="uv-endpoint-desc">Admin · Cambiar estado</span></div>
+            <div class="uv-endpoint"><span class="uv-method is-get">GET</span><code>/api/eventos</code><span class="uv-endpoint-desc">Filtros: <code>sede</code>, <code>tipo</code>, <code>mes</code>, <code>anio</code></span></div>
+            <div class="uv-endpoint"><span class="uv-method is-get">GET</span><code>/api/eventos/mios</code><span class="uv-endpoint-desc">Sesión · Eventos con marca de visto</span></div>
+            <div class="uv-endpoint"><span class="uv-method is-post">POST</span><code>/api/eventos/:id/visto</code><span class="uv-endpoint-desc">Sesión · Marcar evento como visto</span></div>
+            <div class="uv-endpoint"><span class="uv-method is-get">GET</span><code>/api/eventos/estadisticas</code><span class="uv-endpoint-desc">Admin · Métricas de visualización</span></div>
+            <div class="uv-endpoint"><span class="uv-method is-get">GET</span><code>/api/usuarios/me</code><span class="uv-endpoint-desc">Sesión · Perfil completo</span></div>
+            <div class="uv-endpoint"><span class="uv-method is-get">GET</span><code>/api/dashboard</code><span class="uv-endpoint-desc">Sesión · Métricas del panel</span></div>
+            <div class="uv-endpoint"><span class="uv-method is-get">GET</span><code>/api/mensajes</code><span class="uv-endpoint-desc">Sesión · Mensajes recibidos</span></div>
+          </div>
+        </section>
+
+        <section class="uv-help-card" id="ejemplos">
+          <h3><span class="material-icons">code</span>Ejemplos de uso</h3>
+          <p>Usa la API desde JavaScript moderno. Recuerda incluir credenciales si ya iniciaste sesión.</p>
+          <div class="uv-code-note"><span>Listar espacios disponibles en Cali</span><button type="button" data-copy>Copiar</button></div>
+          <pre class="uv-code-block">const respuesta = await fetch("/api/espacios?sede=cali&amp;estado=Disponible", {
+  credentials: "same-origin"
+});
+const { data } = await respuesta.json();
+console.log(data); // [{ codigo_espacio, nombre, capacidad, ... }]</pre>
+
+          <div class="uv-code-note"><span>Radicar una solicitud</span><button type="button" data-copy>Copiar</button></div>
+          <pre class="uv-code-block">await fetch("/api/solicitudes", {
+  method: "POST",
+  credentials: "same-origin",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    codigo_espacio: "101",
+    descripcion: "Foro de emprendimiento",
+    fecha: "2026-03-15",
+    hora_inicio: "08:00",
+    hora_finalizacion: "12:00",
+    capacidad: 120
+  })
+});</pre>
+
+          <div class="uv-code-note"><span>Marcar un evento como visto</span><button type="button" data-copy>Copiar</button></div>
+          <pre class="uv-code-block">await fetch("/api/eventos/1/visto", {
+  method: "POST",
+  credentials: "same-origin"
+});</pre>
+        </section>
+
+        <section class="uv-help-card" id="errores">
+          <h3><span class="material-icons">error_outline</span>Códigos y errores</h3>
+          <p>Los errores siempre incluyen <code class="uv-mono">success: false</code> y un <code class="uv-mono">message</code> legible.</p>
+          <div class="uv-table-wrap">
+            <table class="uv-table">
+              <thead>
+                <tr><th>Código</th><th>Significado</th><th>Acción sugerida</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><span class="uv-badge uv-badge-success">200 / 201</span></td><td>Operación exitosa</td><td>Leer <code>data</code></td></tr>
+                <tr><td><span class="uv-badge uv-badge-warn">400</span></td><td>Datos incompletos o inválidos</td><td>Revisar el cuerpo enviado</td></tr>
+                <tr><td><span class="uv-badge uv-badge-danger">401</span></td><td>Sin sesión activa</td><td>Iniciar sesión en <a href="/pages/auth/login.html">/login.html</a></td></tr>
+                <tr><td><span class="uv-badge uv-badge-danger">403</span></td><td>Permisos insuficientes</td><td>Usar una cuenta administradora</td></tr>
+                <tr><td><span class="uv-badge uv-badge-neutral">404</span></td><td>Recurso no encontrado</td><td>Verificar el código o id</td></tr>
+                <tr><td><span class="uv-badge uv-badge-danger">500</span></td><td>Error interno</td><td>Revisar los logs del servidor</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="uv-help-card" id="swagger">
+          <h3><span class="material-icons">menu_book</span>Swagger / OpenAPI</h3>
+          <p>La documentación interactiva permite probar cada endpoint desde el navegador. La especificación en formato OpenAPI 3.0 está disponible para herramientas como Postman o Insomnia.</p>
+          <div class="uv-actions">
+            <a class="uv-btn" href="/api-docs" target="_blank" rel="noopener"><span class="material-icons">open_in_new</span>Abrir Swagger UI</a>
+            <a class="uv-btn uv-btn-ghost" href="/api/openapi.json" target="_blank" rel="noopener"><span class="material-icons">download</span>Descargar openapi.json</a>
+          </div>
+          <p class="uv-mt-1"><strong>Ruta:</strong> <code class="uv-mono">/api-docs</code> · <strong>Especificación:</strong> <code class="uv-mono">/api/openapi.json</code></p>
+        </section>
+
+        <section class="uv-help-card" id="database">
+          <h3><span class="material-icons">storage</span>Base de datos</h3>
+          <p>La aplicación trabaja solo contra PostgreSQL (Supabase). No existe modo demo en memoria: si falta la conexión, el servidor no arranca y lo indica en <code class="uv-mono">/api/health</code>.</p>
+          <p>Configura la conexión y aplica el esquema con las migraciones:</p>
+          <div class="uv-code-note"><span>Preparar la base de datos</span><button type="button" data-copy>Copiar</button></div>
+          <pre class="uv-code-block">cp .env.example .env
+# Edita DATABASE_URL (o DB_HOST/DB_USER/DB_PASSWORD) y SESSION_SECRET
+npm run db:migrate
+npm run db:seed
+npm start</pre>
+          <p>Las credenciales de acceso las administra el proyecto de Supabase; las altas de usuarios se hacen en la base de datos o con <code class="uv-mono">npm run db:seed</code>.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  /* -------------------- Copiar código -------------------- */
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-copy]");
+    if (!button) return;
+    var note = button.closest(".uv-code-note");
+    var block = note && note.nextElementSibling;
+    if (!block) return;
+    var text = block.textContent;
+    var done = function () {
+      var original = button.textContent;
+      button.textContent = "Copiado";
+      window.setTimeout(function () { button.textContent = original; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(done);
+    } else {
+      var area = document.createElement("textarea");
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      area.remove();
+      done();
+    }
+  });
+
+  /* -------------------- Sincronización nav ↔ contenido -------------------- */
+  var nav = document.querySelector(".uv-help-nav");
+  var links = nav ? nav.querySelectorAll("a[data-target]") : [];
+  var sections = document.querySelectorAll(".uv-help-card[id]");
+  var navOffset = 0;
+
+  function getNavOffset() {
+    var style = getComputedStyle(document.documentElement);
+    var navH = style.getPropertyValue("--uv-nav-h").trim();
+    return navH ? parseInt(navH, 10) + 18 : 90;
+  }
+  navOffset = getNavOffset();
+
+  function scrollToSection(targetId) {
+    var section = document.getElementById(targetId);
+    if (!section) return;
+    var top = section.getBoundingClientRect().top + window.scrollY - navOffset;
+    window.scrollTo({ top: top, behavior: "smooth" });
+  }
+
+  function setActiveLink(targetId) {
+    links.forEach(function (link) {
+      var isActive = link.getAttribute("data-target") === targetId;
+      link.classList.toggle("is-active", isActive);
+    });
+  }
+
+  function scrollToSection(targetId) {
+    var section = document.getElementById(targetId);
+    if (!section) return;
+    var top = section.getBoundingClientRect().top + window.scrollY - navOffset;
+    window.scrollTo({ top: top, behavior: "smooth" });
+  }
+
+  function setActiveLink(targetId) {
+    links.forEach(function (link) {
+      var isActive = link.getAttribute("data-target") === targetId;
+      link.classList.toggle("is-active", isActive);
+    });
+  }
+
+  function onLinkClick(event) {
+    var link = event.currentTarget;
+    var target = link.getAttribute("data-target");
+    if (!target) return;
+    event.preventDefault();
+    scrollToSection(target);
+    setActiveLink(target);
+    history.pushState(null, "", "#" + target);
+  }
+
+  function onScroll() {
+    var scrollY = window.scrollY + navOffset + 20;
+    var activeTarget = null;
+    sections.forEach(function (section) {
+      var rect = section.getBoundingClientRect();
+      var top = rect.top + window.scrollY;
+      var bottom = top + rect.height;
+      if (scrollY >= top && scrollY < bottom) {
+        activeTarget = section.id;
+      }
+    });
+    if (activeTarget) setActiveLink(activeTarget);
+  }
+
+  if (nav && links.length && sections.length) {
+    navOffset = getNavOffset();
+    links.forEach(function (link) {
+      link.addEventListener("click", onLinkClick);
+    });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    var hash = window.location.hash.slice(1);
+    if (hash) {
+      setActiveLink(hash);
+      setTimeout(function () { scrollToSection(hash); }, 100);
+    } else if (sections[0]) {
+      setActiveLink(sections[0].id);
+    }
+  }
+});
+</script>
+
+<script src="/js/core/layout.js" defer></script>
+</body>
+</html>

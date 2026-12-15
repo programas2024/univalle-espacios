@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitudes · Univalle Espacios</title>
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link rel="stylesheet" href="/css/pages/solitudes.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <style>
+    .sol-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); }
+    .sol-card {
+      display: flex; flex-direction: column; gap: 10px;
+      padding: 20px; border-radius: 18px;
+      background: var(--uv-surface); border: 1px solid var(--uv-border);
+      box-shadow: var(--uv-shadow-sm); text-decoration: none !important;
+      color: var(--uv-ink) !important; transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+    .sol-card:hover { transform: translateY(-3px); box-shadow: var(--uv-shadow); border-color: rgba(183,28,28,.3); }
+    .sol-card .sol-ico {
+      width: 46px; height: 46px; border-radius: 13px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--uv-red-soft); color: var(--uv-red); font-size: 24px;
+    }
+    .sol-card h3 { margin: 2px 0 0; font-size: 1rem; }
+    .sol-card p { margin: 0; font-size: .84rem; color: var(--uv-muted); line-height: 1.5; }
+    .sol-card .go { margin-top: auto; display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: .82rem; color: var(--uv-red); }
+    .sol-card .go .material-icons { font-size: 18px; }
+  </style>
+</head>
+<body>
+
+<main class="uv-container" id="contenido-principal">
+  <section class="uv-event-hero">
+    <div class="uv-event-hero-content">
+      <span class="uv-eyebrow"><span class="material-icons">assignment</span> Gestión de solicitudes</span>
+      <h1 class="uv-display">¿Qué quieres hacer con tu solicitud?</h1>
+      <p class="uv-lead">Puedes crear una solicitud nueva para reservar un espacio, modificar una que ya enviaste o eliminarla si cambiaste de planes.</p>
+    </div>
+    <div class="uv-event-hero-actions">
+      <a class="uv-btn uv-btn-ghost" href="/pages/inicio/principal2.html"><span class="material-icons">arrow_back</span> Volver al panel</a>
+    </div>
+  </section>
+
+  <div class="sol-grid">
+    <a class="sol-card" href="/pages/solicitudes/solicitud.html">
+      <span class="material-icons sol-ico">add_circle</span>
+      <h3>Realizar una solicitud</h3>
+      <p>Elige el espacio, la fecha y el horario. Te confirmaremos la disponibilidad.</p>
+      <span class="go">Crear solicitud <span class="material-icons">arrow_forward</span></span>
+    </a>
+
+    <a class="sol-card" href="/pages/solicitudes/modificarSolicitud.html">
+      <span class="material-icons sol-ico">edit</span>
+      <h3>Modificar una solicitud</h3>
+      <p>Cambia la fecha, el horario o los datos de una reserva que ya registraste.</p>
+      <span class="go">Editar solicitud <span class="material-icons">arrow_forward</span></span>
+    </a>
+
+    <a class="sol-card" href="/pages/solicitudes/EliminarSolicitud.html">
+      <span class="material-icons sol-ico">delete</span>
+      <h3>Eliminar una solicitud</h3>
+      <p>Cancela una reserva que ya no necesitas y libera el espacio para otra persona.</p>
+      <span class="go">Cancelar solicitud <span class="material-icons">arrow_forward</span></span>
+    </a>
+
+    <a class="sol-card" href="/pages/informes/informes.html">
+      <span class="material-icons sol-ico">help_outline</span>
+      <h3>Ayuda con el proceso</h3>
+      <p>Consulta cómo llenar el formulario y qué documentos o datos necesitas.</p>
+      <span class="go">Ver ayuda <span class="material-icons">arrow_forward</span></span>
+    </a>
+  </div>
+
+  <div class="uv-card" style="margin-top:20px">
+    <h2 class="uv-card-title"><span class="material-icons" style="color:var(--uv-red);vertical-align:middle">lightbulb</span> Antes de enviar</h2>
+    <p class="uv-card-text">Verifica que el espacio esté disponible en el horario que necesitas y que tus datos de contacto sean correctos. Así evitamos demoras en la aprobación.</p>
+  </div>
+</main>
+
+<script src="/js/core/layout.js" defer></script>
+</body>
+</html>

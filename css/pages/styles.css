@@ -1,0 +1,214 @@
+body {
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+ 
+ 
+}
+
+header, footer {
+  background-color: #dc3545;
+  color: white;
+  padding: 10px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.header-top {
+  margin-top: -17px; /* Baja el encabezado superior */
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.header-logo {
+  height: 60px;
+  margin-right: 15px; /* Espacio entre la imagen y el texto */
+}
+
+.header-top span {
+  font-size: 24px;
+}
+
+.main-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-grow: 1;
+  width: 700%;
+}
+
+.login-container {
+  background: white;
+  border-radius: 15px;
+  padding: 40px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+  margin-top: 40px;
+  height: 500px; /* Altura inicial */
+  transition: height 0.3s ease-in-out; /* Transición suave */
+}
+
+.login-container.error-active {
+  height: 570px; /* Aumenta la altura si hay un error */
+}
+
+.login-logo {
+  width: 100px;
+  margin-bottom: 20px;
+}
+
+.login-container input {
+  padding: 12px; /* Aumenté el tamaño de los campos */
+  font-size: 16px;
+}
+
+.login-container input:focus {
+  border-color: #dc3545;
+  box-shadow: 0 0 5px #dc3545;
+}
+
+.btn-entrar {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 30px;
+  font-size: 16px;
+  width: 100%;
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+}
+
+.btn-entrar:hover {
+  background-color: #b71c1c;
+  box-shadow: 0 0 10px rgba(220, 53, 69, 0.7);
+}
+
+/* Botón Olvidé mi contraseña */
+.btn-olvidar {
+  background-color: white;
+  color: #dc3545;
+  border: none;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 5px 0;
+  width: 100%;
+}
+
+.btn-olvidar:hover {
+  text-decoration: none;
+  color: #b71c1c;
+}
+
+.header-bottom {
+  margin-top: 30px; /* Baja el encabezado inferior */
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.header-button {
+  background-color: transparent;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.header-button:hover {
+  text-decoration: underline;
+}
+
+/* Estilo para el enlace "Regresar" */
+.back-link {
+  display: inline-block;
+  padding: 10px 30px;
+  background-color: white;
+  color: #dc3545;
+  border: none;
+  font-size: 16px;
+  text-align: center;
+  cursor: pointer;
+  margin-top: 20px;
+  border-radius: 5px;
+  transition: all 0.3s;
+}
+
+.back-link:hover {
+  color: #b71c1c;
+}
+
+
+html, body {
+  overflow-x: hidden;
+}
+
+
+
+footer {
+  background-color: #b71c1c;
+  color: #ffffff;
+  padding: 40px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 90px;
+}
+
+.footer-section {
+  flex: 1 1 300px;
+  margin: 10px;
+}
+
+.footer-section h4 {
+  margin-bottom: 15px;
+  color: #ffffff;
+}
+
+.footer-section p, .footer-section a {
+  color: #ffffff;
+  text-decoration: none;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.footer-section i.material-icons,
+.footer-section i.fab {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+.social-icons a {
+  margin-right: 15px;
+  color: #fff;
+  font-size: 42px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #ffffff;
+}
+
+@media screen and (max-width: 768px) {
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-section {
+    margin-bottom: 20px;
+  }
+}

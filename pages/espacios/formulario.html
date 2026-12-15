@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actualizar Estado del Espacio · Univalle Espacios</title>
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<main class="uv-main" id="contenido-principal">
+  <div class="uv-container">
+    <section class="uv-event-hero" aria-labelledby="tituloFormulario">
+      <div class="uv-event-hero-content">
+        <span class="uv-eyebrow"><span class="material-icons">edit</span> Gestión de espacios</span>
+        <h1 class="uv-display" id="tituloFormulario">Actualizar Estado del Espacio</h1>
+        <p class="uv-lead">Selecciona un código de la lista, modifica los datos y guarda los cambios.</p>
+      </div>
+      <div class="uv-event-hero-actions">
+        <a class="uv-btn uv-btn-ghost" href="/pages/espacios/espacio.html"><span class="material-icons">arrow_back</span> Volver a espacios</a>
+        <button type="button" class="uv-btn uv-btn-ghost" id="btnAyudaEspacios" data-ayuda="actualizar"><span class="material-icons">help_outline</span> ¿Cómo funciona?</button>
+      </div>
+    </section>
+
+    <div class="uv-form-layout">
+      <!-- Panel lateral: Códigos disponibles -->
+      <aside class="uv-codigo-panel">
+        <header class="uv-codigo-header">
+          <h3><span class="material-icons">code</span> Códigos Disponibles</h3>
+        </header>
+        <div class="uv-codigo-filtros">
+          <label for="filtro-sede" class="uv-field-label">Filtrar por Sede</label>
+          <select id="filtro-sede" class="uv-input">
+            <option value="todas">Todas</option>
+            <option value="Sevilla">Sevilla</option>
+            <option value="Caicedonia">Caicedonia</option>
+            <option value="Cali">Cali</option>
+          </select>
+          <label for="buscar-codigo" class="uv-field-label">Buscar código</label>
+          <input type="text" id="buscar-codigo" class="uv-input" placeholder="Buscar código...">
+        </div>
+        <ul id="lista-codigos" class="uv-codigo-lista" role="list"></ul>
+      </aside>
+
+      <!-- Panel principal: Formulario -->
+      <section class="uv-formulario-panel">
+        <form id="formulario-espacio" class="uv-form" novalidate>
+          <div class="uv-field">
+            <label for="codigo-espacio">Código del Espacio <span class="uv-required" aria-hidden="true">*</span></label>
+            <select id="codigo-espacio" name="codigo_espacio" class="uv-input" required>
+              <option value="">Seleccione un código...</option>
+            </select>
+          </div>
+
+          <div class="uv-field">
+            <label for="nombre-espacio">Nombre del Espacio <span class="uv-required" aria-hidden="true">*</span></label>
+            <input type="text" id="nombre-espacio" name="nombre" class="uv-input" placeholder="Ejemplo: Biblioteca Central" required>
+          </div>
+
+          <div class="uv-field">
+            <label for="descripcion">Descripción del Espacio <span class="uv-required" aria-hidden="true">*</span></label>
+            <textarea id="descripcion" name="descripcion" class="uv-input" rows="3" placeholder="Ejemplo: Sala de estudio con acceso a internet y aire acondicionado." required></textarea>
+          </div>
+
+          <div class="uv-field">
+            <label for="capacidad">Capacidad de Personas <span class="uv-required" aria-hidden="true">*</span></label>
+            <select id="capacidad" name="capacidad" class="uv-input" required>
+              <option value="">Seleccione la capacidad...</option>
+              <option value="1">1 persona</option>
+              <option value="5">Hasta 5 personas</option>
+              <option value="10">Hasta 10 personas</option>
+              <option value="20">Hasta 20 personas</option>
+              <option value="50">Más de 50 personas</option>
+            </select>
+          </div>
+
+          <div class="uv-field">
+            <label for="estado">Estado del Espacio <span class="uv-required" aria-hidden="true">*</span></label>
+            <select id="estado" name="estado" class="uv-input" required>
+              <option value="">Seleccione el estado...</option>
+              <option value="Disponible">Disponible</option>
+              <option value="Ocupado">Ocupado</option>
+              <option value="Mantenimiento">Mantenimiento</option>
+            </select>
+          </div>
+
+          <div class="uv-form-actions">
+            <button type="submit" class="uv-btn"><span class="material-icons">save</span> Actualizar Estado</button>
+            <a class="uv-btn uv-btn-ghost" href="/pages/espacios/espacio.html"><span class="material-icons">close</span> Salir</a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="/js/core/api.js"></script>
+<script src="/js/modules/espacios-ayuda.js"></script>
+<script src="/js/pages/codigos.js"></script>
+<script src="/js/pages/formulario.js"></script>
+<script src="/js/core/layout.js" defer></script>
+</body>
+</html>

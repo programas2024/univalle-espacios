@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Repositorio · Univalle Espacios</title>
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+
+<main class="uv-main" id="contenido-principal">
+  <div class="uv-container">
+    <div class="uv-pagehead">
+      <div>
+        <span class="uv-eyebrow"><span class="material-icons">folder_shared</span>Zona protegida</span>
+        <h1 class="uv-display">Repositorio de informes</h1>
+        <p class="uv-lead">Accede a reportes académicos y administrativos. Por seguridad, este apartado solicita un PIN de 6 dígitos.</p>
+      </div>
+      <div class="uv-actions">
+        <a class="uv-btn uv-btn-ghost" href="/pages/inicio/principal.html">
+          <span class="material-icons">arrow_back</span>Volver al panel
+        </a>
+        <button class="uv-btn uv-btn-soft" type="button" id="lockAgain">
+          <span class="material-icons">lock</span>Bloquear de nuevo
+        </button>
+      </div>
+    </div>
+
+    <div id="repoLoading" class="uv-empty">
+      <span class="material-icons">hourglass_top</span>
+      <h3>Verificando acceso</h3>
+      <p>Comprobando tu sesión y los permisos del repositorio.</p>
+    </div>
+
+    <div id="repoDenied" class="uv-alert uv-alert-warn uv-hidden" role="alert">
+      <span class="material-icons">shield</span>
+      <div>
+        <strong>No tienes acceso a este repositorio.</strong><br>
+        <span id="repoDeniedText">Este apartado está reservado para administradores autenticados.</span>
+        <div class="uv-actions uv-mt-1">
+          <a class="uv-btn uv-btn-sm" href="/pages/auth/login.html"><span class="material-icons">login</span>Iniciar sesión</a>
+          <a class="uv-btn uv-btn-sm uv-btn-ghost" href="/index.html">Volver al inicio</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="repoContent" class="uv-hidden">
+      <div class="uv-alert uv-alert-info uv-mb-2">
+        <span class="material-icons">verified_user</span>
+        <div>
+          <strong>Acceso verificado durante esta sesión.</strong>
+          <span id="repoUserLine">Los informes se muestran con datos en tiempo real de la API.</span>
+        </div>
+      </div>
+
+      <div class="uv-repo-grid">
+        <a class="uv-repo-card" href="/pages/informes/informe.html">
+          <span class="uv-icon"><span class="material-icons">description</span></span>
+          <h3>Informe general</h3>
+          <p>Reporte consolidado de actividades académicas y administrativas de la plataforma.</p>
+          <span class="uv-repo-cta"><span class="material-icons">open_in_new</span>Abrir informe</span>
+        </a>
+
+        <a class="uv-repo-card" href="/pages/eventos/eventos_vistos.html">
+          <span class="uv-icon uv-icon-green"><span class="material-icons">insights</span></span>
+          <h3>Resumen de eventos</h3>
+          <p>Vistas por evento, cobertura entre administradores y estudiantes, y eventos destacados.</p>
+          <span class="uv-repo-cta"><span class="material-icons">open_in_new</span>Ver métricas</span>
+        </a>
+
+        <a class="uv-repo-card" href="/pages/solicitudes/bandeja.html">
+          <span class="uv-icon uv-icon-blue"><span class="material-icons">inbox</span></span>
+          <h3>Centro de solicitudes</h3>
+          <p>Bandeja con las solicitudes de espacios, su estado y las acciones de aprobación.</p>
+          <span class="uv-repo-cta"><span class="material-icons">open_in_new</span>Ir a la bandeja</span>
+        </a>
+
+        <button class="uv-repo-card" type="button" id="downloadCsv" style="text-align:left;font-family:inherit;cursor:pointer">
+          <span class="uv-icon uv-icon-soft"><span class="material-icons">download</span></span>
+          <h3>Exportar solicitudes</h3>
+          <p>Descarga un archivo CSV con todas las solicitudes registradas para análisis externo.</p>
+          <span class="uv-repo-cta"><span class="material-icons">table_view</span>Descargar CSV</span>
+        </button>
+
+        <a class="uv-repo-card" href="/api-docs" target="_blank" rel="noopener">
+          <span class="uv-icon uv-icon-soft"><span class="material-icons">menu_book</span></span>
+          <h3>Documentación API</h3>
+          <p>Referencia interactiva (Swagger) de todos los servicios que alimentan los informes.</p>
+          <span class="uv-repo-cta"><span class="material-icons">open_in_new</span>Abrir Swagger</span>
+        </a>
+
+        <a class="uv-repo-card" href="/pages/auth/change-password.html">
+          <span class="uv-icon uv-icon-soft"><span class="material-icons">key</span></span>
+          <h3>Seguridad de la cuenta</h3>
+          <p>Cambia tu contraseña institucional y mantén protegido el acceso al repositorio.</p>
+          <span class="uv-repo-cta"><span class="material-icons">open_in_new</span>Cambiar contraseña</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="uv-pin-overlay uv-hidden" id="pinOverlay" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+  <div class="uv-pin-card">
+    <div class="uv-pin-icon"><span class="material-icons">lock</span></div>
+    <h3 id="pinTitle">Confirma tu identidad</h3>
+    <p>Ingresa el PIN de 6 dígitos para desbloquear el repositorio de informes.</p>
+    <div class="uv-pin-inputs" id="pinInputs">
+      <input type="password" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Dígito 1">
+      <input type="password" inputmode="numeric" maxlength="1" aria-label="Dígito 2">
+      <input type="password" inputmode="numeric" maxlength="1" aria-label="Dígito 3">
+      <input type="password" inputmode="numeric" maxlength="1" aria-label="Dígito 4">
+      <input type="password" inputmode="numeric" maxlength="1" aria-label="Dígito 5">
+      <input type="password" inputmode="numeric" maxlength="1" aria-label="Dígito 6">
+    </div>
+    <div class="uv-pin-error" id="pinError" role="alert"></div>
+    <div class="uv-pin-actions">
+      <button class="uv-btn" type="button" id="pinSubmit">
+        <span class="material-icons">lock_open</span>Desbloquear repositorio
+      </button>
+      <button class="uv-btn uv-btn-ghost uv-btn-sm" type="button" id="pinCancel">
+        Cancelar y volver al panel
+      </button>
+      <p class="uv-hint" id="pinHint" style="margin:2px 0 0"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var PIN_TTL = 30 * 60 * 1000;
+  var overlay = document.getElementById("pinOverlay");
+  var inputs = Array.prototype.slice.call(document.querySelectorAll("#pinInputs input"));
+  var pinError = document.getElementById("pinError");
+  var loading = document.getElementById("repoLoading");
+  var denied = document.getElementById("repoDenied");
+  var deniedText = document.getElementById("repoDeniedText");
+  var content = document.getElementById("repoContent");
+  var currentUser = null;
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function showDenied(text) {
+    loading.hidden = true;
+    content.classList.add("uv-hidden");
+    denied.classList.remove("uv-hidden");
+    overlay.classList.add("uv-hidden");
+    if (text) deniedText.textContent = text;
+  }
+
+  function showContent(session) {
+    currentUser = session.user;
+    loading.hidden = true;
+    denied.classList.add("uv-hidden");
+    content.classList.remove("uv-hidden");
+    overlay.classList.add("uv-hidden");
+    document.getElementById("repoUserLine").textContent =
+      "Sesión de " + (currentUser.nombre || currentUser.codigo) + " · " + (currentUser.correo || currentUser.codigo);
+    document.querySelectorAll("#repoContent a[href='/pages/eventos/eventos_vistos.html']").forEach(function (link) {
+      if (currentUser.codigo !== "202156016") link.classList.add("uv-hidden");
+    });
+  }
+
+  var stored = 0;
+  try { stored = Number(sessionStorage.getItem("uv-pin-at") || 0) || 0; } catch (e) {}
+
+  function openPin() {
+    overlay.classList.remove("uv-hidden");
+    pinError.textContent = "";
+    inputs.forEach(function (input) { input.value = ""; input.classList.remove("is-filled"); });
+    window.setTimeout(function () { inputs[0].focus(); }, 60);
+  }
+
+  function pinValue() {
+    return inputs.map(function (input) { return input.value; }).join("");
+  }
+
+  function validarPin() {
+    var pin = pinValue();
+    if (!/^\d{6}$/.test(pin)) {
+      pinError.textContent = "El PIN debe tener 6 dígitos.";
+      return;
+    }
+    pinError.textContent = "";
+    var button = document.getElementById("pinSubmit");
+    button.disabled = true;
+
+    UV.post("/api/auth/verificar-pin", { pin: pin }).then(function (data) {
+      if (!data.success) throw new Error(data.message || "PIN incorrecto.");
+      return UV.post("/api/auth/pin-validado", { validado: true });
+    }).then(function () {
+      try { sessionStorage.setItem("uv-pin-at", String(Date.now())); } catch (e) {}
+      var session = { authenticated: true, user: currentUser };
+      showContent(session);
+      uvToast("PIN validado. Repositorio desbloqueado.", "success");
+    }).catch(function (error) {
+      pinError.textContent = error.message || "PIN incorrecto. Intenta de nuevo.";
+      inputs.forEach(function (input) { input.value = ""; input.classList.remove("is-filled"); });
+      inputs[0].focus();
+    }).then(function () {
+      button.disabled = false;
+    });
+  }
+
+  inputs.forEach(function (input, index) {
+    input.addEventListener("input", function () {
+      this.value = this.value.replace(/\D/g, "").slice(0, 1);
+      this.classList.toggle("is-filled", Boolean(this.value));
+      if (this.value && index < inputs.length - 1) inputs[index + 1].focus();
+      if (pinValue().length === 6) validarPin();
+    });
+
+    input.addEventListener("keydown", function (event) {
+      if (event.key === "Backspace" && !this.value && index > 0) {
+        event.preventDefault();
+        inputs[index - 1].focus();
+        inputs[index - 1].value = "";
+        inputs[index - 1].classList.remove("is-filled");
+      }
+      if (event.key === "Enter") {
+        event.preventDefault();
+        validarPin();
+      }
+    });
+
+    input.addEventListener("paste", function (event) {
+      event.preventDefault();
+      var text = (event.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 6);
+      if (!text) return;
+      text.split("").forEach(function (digit, i) {
+        if (inputs[i]) { inputs[i].value = digit; inputs[i].classList.add("is-filled"); }
+      });
+      var next = Math.min(text.length, inputs.length - 1);
+      inputs[next].focus();
+      if (text.length === 6) validarPin();
+    });
+  });
+
+  document.getElementById("pinSubmit").addEventListener("click", validarPin);
+  document.getElementById("pinCancel").addEventListener("click", function () {
+    window.location.href = "/pages/inicio/principal.html";
+  });
+
+  document.getElementById("lockAgain").addEventListener("click", function () {
+    try { sessionStorage.removeItem("uv-pin-at"); } catch (e) {}
+    content.classList.add("uv-hidden");
+    openPin();
+    uvToast("Repositorio bloqueado.", "info");
+  });
+
+  document.getElementById("downloadCsv").addEventListener("click", function () {
+    var button = this;
+    button.disabled = true;
+    UV.get("/api/solicitudes?limit=1000").then(function (items) {
+      var rows = Array.isArray(items) ? items : [];
+      var headers = ["codigo_solicitud", "codigo_espacio", "nombre_espacio", "descripcion", "lugar", "capacidad", "fecha", "hora_inicio", "hora_finalizacion", "estado"];
+      var lines = [headers.join(",")].concat(rows.map(function (item) {
+        return headers.map(function (key) {
+          var value = item[key] == null ? "" : String(item[key]);
+          return '"' + value.replace(/"/g, '""') + '"';
+        }).join(",");
+      }));
+      var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var link = document.createElement("a");
+      link.href = url;
+      link.download = "solicitudes-univalle-" + new Date().toISOString().slice(0, 10) + ".csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      uvToast("CSV generado con " + rows.length + " solicitudes.", "success");
+    }).catch(function (error) {
+      uvToast(error.message || "No se pudo generar el CSV.", "danger");
+    }).then(function () {
+      button.disabled = false;
+    });
+  });
+
+  UV.session().then(function (session) {
+    if (!session || !session.authenticated) {
+      showDenied("Inicia sesión como administrador para acceder al repositorio.");
+      return;
+    }
+    var user = session.user || {};
+    if (user.tipo !== "admin") {
+      showDenied("El repositorio solo está disponible para administradores.");
+      return;
+    }
+    currentUser = user;
+    if (stored && Date.now() - stored < PIN_TTL) {
+      showContent(session);
+      return;
+    }
+    loading.hidden = true;
+    denied.classList.add("uv-hidden");
+    content.classList.add("uv-hidden");
+    openPin();
+  }).catch(function () {
+    showDenied("No se pudo verificar la sesión. Inicia sesión de nuevo.");
+  });
+
+});
+</script>
+
+<script src="/js/core/layout.js" defer></script>
+</body>
+</html>

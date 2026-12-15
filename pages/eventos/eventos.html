@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eventos · Univalle Espacios</title>
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+
+<main class="uv-main" id="contenido-principal">
+  <div class="uv-container">
+    <section class="uv-event-hero" aria-labelledby="tituloEventos">
+      <div class="uv-event-hero-content">
+        <span class="uv-eyebrow uv-eyebrow--light"><span class="material-icons">campaign</span>Agenda universitaria</span>
+        <h1 class="uv-display uv-display--light" id="tituloEventos">Eventos y noticias</h1>
+        <p class="uv-lead uv-lead--light">Conferencias, talleres, ferias y actividades culturales de las sedes Cali, Sevilla y Caicedonia.</p>
+      </div>
+      <div class="uv-actions uv-event-hero-actions">
+        <a class="uv-btn uv-btn-ghost" href="#" id="btnVolverInicio" onclick="volverAlInicio(event)">
+          <span class="material-icons">arrow_back</span>Volver al inicio
+        </a>
+        <a class="uv-btn uv-btn-hero" href="/pages/eventos/calendario.html" id="btnVerCalendario" data-uv-hide-role="estudiante">
+          <span class="material-icons">calendar_month</span>Ver calendario
+        </a>
+        <a class="uv-btn uv-btn-hero-ghost uv-hidden" id="resumenLink" href="/pages/eventos/eventos_vistos.html">
+          <span class="material-icons">insights</span>Resumen de eventos
+        </a>
+      </div>
+    </section>
+
+    <div class="uv-filterbar" role="search" aria-label="Filtros de eventos">
+      <div class="uv-flex" id="sedeFilters" role="group" aria-label="Filtrar por sede">
+        <button class="uv-chip is-active" type="button" data-sede="todos"><span class="material-icons">apps</span>Todos</button>
+        <button class="uv-chip" type="button" data-sede="cali"><span class="material-icons">location_city</span>Cali</button>
+        <button class="uv-chip" type="button" data-sede="sevilla"><span class="material-icons">park</span>Sevilla</button>
+        <button class="uv-chip" type="button" data-sede="caicedonia"><span class="material-icons">landscape</span>Caicedonia</button>
+      </div>
+      <div class="uv-search">
+        <span class="material-icons">search</span>
+        <input id="eventoSearch" type="text" placeholder="Buscar por nombre, lugar o descripción..." aria-label="Buscar eventos">
+      </div>
+      <select class="uv-select" id="tipoFilter" aria-label="Filtrar por público">
+        <option value="">Todo público</option>
+        <option value="estudiantes">Estudiantes</option>
+        <option value="administradores">Administradores</option>
+      </select>
+      <button class="uv-icon-btn" type="button" id="refreshEventos" title="Actualizar" aria-label="Actualizar eventos" style="background:#eef1f6;border-color:#e6e8ef;color:#5f6b7a">
+        <span class="material-icons">refresh</span>
+      </button>
+    </div>
+
+    <div class="uv-flex uv-mb-2" style="justify-content:space-between">
+      <span class="uv-badge uv-badge-neutral" id="eventosCount">Cargando eventos…</span>
+      <span class="uv-badge uv-badge-info" id="sessionHint"><span class="material-icons">info</span>Inicia sesión para marcar eventos como vistos</span>
+    </div>
+
+    <div id="eventosLoading" class="uv-empty">
+      <span class="material-icons">hourglass_top</span>
+      <h3>Cargando eventos</h3>
+      <p>Estamos consultando la agenda de las tres sedes.</p>
+    </div>
+
+    <div id="eventosGrid" class="uv-event-grid" hidden></div>
+
+    <div id="eventosEmpty" class="uv-empty uv-hidden">
+      <span class="material-icons">event_busy</span>
+      <h3>No hay eventos con estos filtros</h3>
+      <p>Prueba con otra sede, otro público o limpia la búsqueda.</p>
+      <button class="uv-btn uv-btn-ghost uv-mt-1" type="button" id="clearFilters">Limpiar filtros</button>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var IMAGENES = { cali: "/img/cali.jpg", sevilla: "/img/nodo.jpg", caicedonia: "/img/caicedonia.jpg" };
+  var MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  var MESES_LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+  var state = { eventos: [], sede: "todos", tipo: "", q: "", session: null };
+  var grid = document.getElementById("eventosGrid");
+  var loading = document.getElementById("eventosLoading");
+  var empty = document.getElementById("eventosEmpty");
+  var count = document.getElementById("eventosCount");
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fechaPartes(fecha) {
+    var parts = String(fecha || "").slice(0, 10).split("-");
+    if (parts.length !== 3) return { dia: "—", mes: "—", texto: String(fecha || "") };
+    var dia = parts[2];
+    var mes = MESES[Number(parts[1]) - 1] || parts[1];
+    var mesLargo = MESES_LARGOS[Number(parts[1]) - 1] || parts[1];
+    return { dia: dia, mes: mes, texto: Number(dia) + " de " + mesLargo + " de " + parts[0] };
+  }
+
+  function imagenSede(sede) {
+    return IMAGENES[String(sede || "").toLowerCase().trim()] || "/img/universidad2.png";
+  }
+
+  function hora(value) {
+    if (!value) return "";
+    return String(value).slice(0, 5);
+  }
+
+  function setCount(visibles, total) {
+    count.textContent = visibles === total
+      ? total + " evento" + (total === 1 ? "" : "s")
+      : visibles + " de " + total + " eventos";
+  }
+
+  function render() {
+    var q = state.q.toLowerCase().trim();
+    var visibles = state.eventos.filter(function (evento) {
+      if (state.sede !== "todos" && String(evento.sede || "").toLowerCase() !== state.sede) return false;
+      if (state.tipo && String(evento.tipo_usuario || "") !== state.tipo) return false;
+      if (!q) return true;
+      return [evento.nombre, evento.descripcion, evento.lugar].join(" ").toLowerCase().indexOf(q) !== -1;
+    });
+
+    loading.hidden = true;
+    grid.hidden = visibles.length === 0;
+    empty.classList.toggle("uv-hidden", visibles.length !== 0);
+    setCount(visibles.length, state.eventos.length);
+
+    var recordatoriosGuardados = leerRecordatorios();
+
+    grid.innerHTML = visibles.map(function (evento) {
+      var f = fechaPartes(evento.fecha);
+      var visto = evento.visto != null && Number(evento.visto) > 0;
+      var tieneRecordatorio = recordatoriosGuardados.some(function (r) {
+        return String(r.id) === String(evento.id);
+      });
+      var esAdmin = state.session && state.session.user && state.session.user.tipo === "admin";
+      var puedeMarcar = state.session && state.session.authenticated;
+      var estado = visto
+        ? '<span class="uv-event-seen"><span class="material-icons">task_alt</span>Visto</span>'
+        : puedeMarcar
+          ? '<button class="uv-btn uv-btn-sm uv-btn-soft" type="button" data-visto="' + Number(evento.id) + '"><span class="material-icons">visibility</span>Marcar visto</button>'
+          : '<span class="uv-muted" style="font-size:.76rem">Inicia sesión para marcarlo</span>';
+
+      return '' +
+        '<article class="uv-event-card">' +
+          '<div class="uv-event-media">' +
+            '<img src="' + escapeHtml(imagenSede(evento.sede)) + '" alt="Sede ' + escapeHtml(evento.sede || "Univalle") + '" loading="lazy">' +
+            '<button type="button" class="uv-event-menu' + (tieneRecordatorio ? " tiene-recordatorio" : "") + '" data-menu="' + Number(evento.id) + '" title="' + (tieneRecordatorio ? "Recordatorio activo · opciones" : "Opciones del evento") + '" aria-label="Opciones del evento">' +
+              '<span class="material-icons">more_vert</span>' +
+            '</button>' +
+            '<span class="uv-event-sede"><span class="material-icons">place</span>' + escapeHtml(evento.sede || "Univalle") + '</span>' +
+            '<span class="uv-event-date"><strong>' + escapeHtml(f.dia) + '</strong><span>' + escapeHtml(f.mes) + '</span></span>' +
+          '</div>' +
+          '<div class="uv-event-body">' +
+            '<h2 class="uv-event-title">' + escapeHtml(evento.nombre) + '</h2>' +
+            '<p class="uv-event-text">' + escapeHtml(evento.descripcion || "Evento académico de la Universidad del Valle.") + '</p>' +
+            '<div class="uv-event-meta">' +
+              '<span><span class="material-icons">schedule</span>' + escapeHtml(hora(evento.hora_inicio)) + (evento.hora_fin ? " – " + escapeHtml(hora(evento.hora_fin)) : "") + '</span>' +
+              '<span><span class="material-icons">meeting_room</span>' + escapeHtml(evento.lugar || "Por confirmar") + '</span>' +
+            '</div>' +
+            '<div class="uv-event-meta">' +
+              '<span class="uv-badge ' + (String(evento.tipo_usuario) === "administradores" ? "uv-badge-info" : "uv-badge-success") + '">' +
+                '<span class="material-icons" style="font-size:14px">groups</span>' + escapeHtml(evento.tipo_usuario || "estudiantes") +
+              '</span>' +
+            '</div>' +
+            '<div class="uv-event-foot">' +
+              '<span class="uv-muted" style="font-size:.78rem">' + escapeHtml(f.texto) + '</span>' +
+              estado +
+            '</div>' +
+          '</div>' +
+        '</article>';
+    }).join("");
+  }
+
+  /* ---------------- Recordatorios del navegador ---------------- */
+
+  var RECORDATORIOS_KEY = "uv_recordatorios_eventos";
+  var SWAL_EVENTO = window.Swal
+    ? Swal.mixin({
+        customClass: {
+          popup: "uv-swal-popup",
+          title: "uv-swal-title",
+          htmlContainer: "uv-swal-html",
+          confirmButton: "uv-swal-confirm uv-btn uv-btn-primary",
+          cancelButton: "uv-swal-cancel uv-btn uv-btn-ghost",
+          actions: "uv-swal-actions"
+        },
+        buttonsStyling: false,
+        background: "#fff",
+        color: "#1f2430"
+      })
+    : null;
+
+  function leerRecordatorios() {
+    try {
+      var data = JSON.parse(window.localStorage.getItem(RECORDATORIOS_KEY) || "[]");
+      return Array.isArray(data) ? data : [];
+    } catch (error) {
+      return [];
+    }
+  }
+
+  function guardarRecordatorios(lista) {
+    try {
+      window.localStorage.setItem(RECORDATORIOS_KEY, JSON.stringify(lista));
+    } catch (error) {
+      /* sin almacenamiento disponible */
+    }
+  }
+
+  function obtenerRecordatorio(id) {
+    return leerRecordatorios().filter(function (r) {
+      return String(r.id) === String(id);
+    })[0] || null;
+  }
+
+  function fechaHoraTexto(ms) {
+    try {
+      return new Date(ms).toLocaleString("es-CO", { dateStyle: "long", timeStyle: "short" });
+    } catch (error) {
+      return new Date(ms).toString();
+    }
+  }
+
+  function inicioEvento(evento) {
+    var partes = String(evento.fecha || "").slice(0, 10).split("-");
+    if (partes.length !== 3) return null;
+    var h = String(evento.hora_inicio || "09:00").slice(0, 5).split(":");
+    var fecha = new Date(
+      Number(partes[0]),
+      Number(partes[1]) - 1,
+      Number(partes[2]),
+      Number(h[0] || 9),
+      Number(h[1] || 0),
+      0,
+      0
+    );
+    return isNaN(fecha.getTime()) ? null : fecha;
+  }
+
+  function asegurarPermisoNotificaciones() {
+    if (!("Notification" in window)) return Promise.resolve("unsupported");
+    if (Notification.permission === "granted") return Promise.resolve("granted");
+    if (Notification.permission === "denied") return Promise.resolve("denied");
+    try {
+      var resultado = Notification.requestPermission();
+      if (resultado && typeof resultado.then === "function") {
+        return resultado.catch(function () { return "default"; });
+      }
+      return Promise.resolve("default");
+    } catch (error) {
+      return Promise.resolve("default");
+    }
+  }
+
+  function abrirMenuEvento(evento) {
+    if (!SWAL_EVENTO) return;
+    var recordatorio = obtenerRecordatorio(evento.id);
+    var f = fechaPartes(evento.fecha);
+    var horario = hora(evento.hora_inicio) || "Hora por confirmar";
+
+    SWAL_EVENTO.fire({
+      title: "Opciones del evento",
+      html:
+        '<div class="uv-recordatorio">' +
+          '<p class="uv-recordatorio-evento"><span class="material-icons">event</span>' + escapeHtml(evento.nombre) + '</p>' +
+          '<p><span class="material-icons">calendar_today</span>' + escapeHtml(f.texto) + '</p>' +
+          '<p><span class="material-icons">schedule</span>' + escapeHtml(horario) + (evento.hora_fin ? " – " + escapeHtml(hora(evento.hora_fin)) : '') + '</p>' +
+          '<p><span class="material-icons">place</span>' + escapeHtml(evento.lugar || "Lugar por confirmar") + '</p>' +
+          (recordatorio
+            ? '<p class="uv-recordatorio-activo"><span class="material-icons">notifications_active</span>Recordatorio: ' + escapeHtml(fechaHoraTexto(recordatorio.recordarEn)) + '</p>'
+            : '') +
+        '</div>',
+      showCancelButton: true,
+      confirmButtonText: recordatorio ? "Quitar recordatorio" : "Agregar recordatorio del navegador",
+      cancelButtonText: "Cerrar",
+      focusCancel: true
+    }).then(function (resultado) {
+      if (!resultado.isConfirmed) return;
+      if (recordatorio) quitarRecordatorio(evento);
+      else programarRecordatorio(evento);
+    });
+  }
+
+  function quitarRecordatorio(evento) {
+    var lista = leerRecordatorios().filter(function (r) {
+      return String(r.id) !== String(evento.id);
+    });
+    guardarRecordatorios(lista);
+    render();
+    SWAL_EVENTO.fire({
+      icon: "success",
+      title: "Recordatorio eliminado",
+      text: "Ya no te avisaremos de este evento.",
+      confirmButtonText: "Entendido"
+    });
+  }
+
+  function programarRecordatorio(evento) {
+    SWAL_EVENTO.fire({
+      title: "Recordatorio del navegador",
+      html: '<p class="uv-recordatorio-nota">Elige cuándo quieres que te avisemos. El navegador pedirá permiso para mostrar la notificación.</p>',
+      input: "select",
+      inputOptions: {
+        "0": "Al iniciar el evento",
+        "15": "15 minutos antes",
+        "60": "1 hora antes",
+        "1440": "1 día antes",
+        "prueba": "En 1 minuto (para probar)"
+      },
+      inputValue: "60",
+      showCancelButton: true,
+      confirmButtonText: "Programar recordatorio",
+      cancelButtonText: "Cancelar"
+    }).then(function (resultado) {
+      if (!resultado.isConfirmed) return;
+
+      var avisoEn;
+      if (resultado.value === "prueba") {
+        avisoEn = Date.now() + 60000;
+      } else {
+        var inicio = inicioEvento(evento);
+        if (!inicio) {
+          SWAL_EVENTO.fire({
+            icon: "error",
+            title: "Sin fecha válida",
+            text: "Este evento no tiene una fecha válida para programar el recordatorio.",
+            confirmButtonText: "Cerrar"
+          });
+          return;
+        }
+        avisoEn = inicio.getTime() - Number(resultado.value) * 60000;
+        if (avisoEn <= Date.now()) {
+          SWAL_EVENTO.fire({
+            icon: "info",
+            title: "El aviso ya pasó",
+            text: "La fecha y hora de este evento ya ocurrieron. Elige otro evento.",
+            confirmButtonText: "Cerrar"
+          });
+          return;
+        }
+      }
+
+      asegurarPermisoNotificaciones().then(function (permiso) {
+        var lista = leerRecordatorios().filter(function (r) {
+          return String(r.id) !== String(evento.id);
+        });
+        lista.push({
+          id: evento.id,
+          nombre: evento.nombre || "Evento universitario",
+          fecha: evento.fecha,
+          hora: evento.hora_inicio,
+          lugar: evento.lugar,
+          sede: evento.sede,
+          recordarEn: avisoEn,
+          avisado: false
+        });
+        guardarRecordatorios(lista);
+        render();
+
+        SWAL_EVENTO.fire({
+          icon: "success",
+          title: "Recordatorio programado",
+          html:
+            '<p class="uv-recordatorio-nota">Te avisaremos el <strong>' + escapeHtml(fechaHoraTexto(avisoEn)) + '</strong>.</p>' +
+            (permiso === "granted"
+              ? '<p class="uv-recordatorio-nota">Notificaciones activadas en este navegador.</p>'
+              : '<p class="uv-recordatorio-nota">Las notificaciones están bloqueadas o no disponibles; el aviso aparecerá dentro de esta página. Mantén la pestaña abierta.</p>'),
+          confirmButtonText: "Entendido"
+        });
+      });
+    });
+  }
+
+  function mostrarAvisoRecordatorio(recordatorio) {
+    var cuerpo = [recordatorio.fecha, hora(recordatorio.hora), recordatorio.lugar]
+      .filter(Boolean)
+      .join(" · ");
+
+    if (window.Notification && Notification.permission === "granted") {
+      try {
+        new Notification("Recordatorio: " + recordatorio.nombre, {
+          body: cuerpo || "Tu evento está por comenzar.",
+          icon: "/img/universidad2.png",
+          tag: "uv-evento-" + recordatorio.id
+        });
+        return;
+      } catch (error) {
+        /* si falla, mostramos el aviso dentro de la página */
+      }
+    }
+
+    if (SWAL_EVENTO) {
+      SWAL_EVENTO.fire({
+        icon: "info",
+        title: "Recordatorio de evento",
+        html:
+          '<div class="uv-recordatorio">' +
+            '<p class="uv-recordatorio-evento"><span class="material-icons">event</span>' + escapeHtml(recordatorio.nombre) + '</p>' +
+            '<p><span class="material-icons">calendar_today</span>' + escapeHtml(fechaPartes(recordatorio.fecha).texto) + '</p>' +
+            '<p><span class="material-icons">schedule</span>' + escapeHtml(hora(recordatorio.hora) || "Hora por confirmar") + '</p>' +
+            '<p><span class="material-icons">place</span>' + escapeHtml(recordatorio.lugar || "Lugar por confirmar") + '</p>' +
+          '</div>',
+        confirmButtonText: "Entendido"
+      });
+    }
+  }
+
+  function comprobarRecordatorios() {
+    var ahora = Date.now();
+    var lista = leerRecordatorios();
+    var cambios = false;
+
+    lista.forEach(function (recordatorio) {
+      if (!recordatorio.avisado && Number(recordatorio.recordarEn) <= ahora) {
+        recordatorio.avisado = true;
+        cambios = true;
+        mostrarAvisoRecordatorio(recordatorio);
+      }
+    });
+
+    if (cambios) guardarRecordatorios(lista);
+  }
+
+  function cargar() {
+    loading.hidden = false;
+    grid.hidden = true;
+    empty.classList.add("uv-hidden");
+
+    UV.session().then(function (session) {
+      state.session = session;
+      var hint = document.getElementById("sessionHint");
+      document.getElementById("resumenLink").classList.toggle(
+        "uv-hidden",
+        !(session && session.user && session.user.codigo === "202156016")
+      );
+
+      if (session && session.authenticated) {
+        hint.className = "uv-badge uv-badge-success";
+        hint.innerHTML = '<span class="material-icons" style="font-size:14px">check_circle</span>Sesión activa: ' + escapeHtml(session.user.nombre || session.user.codigo);
+        return UV.request("/api/eventos/mios").then(function (data) {
+          state.eventos = Array.isArray(data.eventos) ? data.eventos : [];
+        });
+      }
+
+      hint.className = "uv-badge uv-badge-info";
+      hint.innerHTML = '<span class="material-icons" style="font-size:14px">info</span>Inicia sesión para marcar eventos como vistos';
+      return UV.get("/api/eventos?limit=300").then(function (data) {
+        state.eventos = Array.isArray(data) ? data : [];
+      });
+    }).then(function () {
+      state.eventos.sort(function (a, b) {
+        return String(a.fecha).localeCompare(String(b.fecha));
+      });
+      render();
+    }).catch(function (error) {
+      loading.hidden = true;
+      grid.hidden = true;
+      empty.classList.remove("uv-hidden");
+      empty.querySelector("h3").textContent = "No se pudieron cargar los eventos";
+      empty.querySelector("p").textContent = error.message || "Revisa la conexión con el servidor.";
+    });
+  }
+
+  document.getElementById("sedeFilters").addEventListener("click", function (event) {
+    var chip = event.target.closest("[data-sede]");
+    if (!chip) return;
+    state.sede = chip.dataset.sede;
+    Array.prototype.forEach.call(this.querySelectorAll(".uv-chip"), function (item) {
+      item.classList.toggle("is-active", item === chip);
+    });
+    render();
+  });
+
+  document.getElementById("eventoSearch").addEventListener("input", function () {
+    state.q = this.value;
+    render();
+  });
+
+  document.getElementById("tipoFilter").addEventListener("change", function () {
+    state.tipo = this.value;
+    render();
+  });
+
+  document.getElementById("refreshEventos").addEventListener("click", function () {
+    if (window.UV) UV.session(true);
+    cargar();
+  });
+
+  document.getElementById("clearFilters").addEventListener("click", function () {
+    state.sede = "todos";
+    state.tipo = "";
+    state.q = "";
+    document.getElementById("eventoSearch").value = "";
+    document.getElementById("tipoFilter").value = "";
+    Array.prototype.forEach.call(document.querySelectorAll("#sedeFilters .uv-chip"), function (item) {
+      item.classList.toggle("is-active", item.dataset.sede === "todos");
+    });
+    render();
+  });
+
+  grid.addEventListener("click", function (event) {
+    var menu = event.target.closest("[data-menu]");
+    if (menu) {
+      var eventoMenu = state.eventos.find(function (item) {
+        return String(item.id) === String(menu.dataset.menu);
+      });
+      if (eventoMenu) abrirMenuEvento(eventoMenu);
+      return;
+    }
+
+    var button = event.target.closest("[data-visto]");
+    if (!button) return;
+    var id = button.dataset.visto;
+    button.disabled = true;
+    UV.post("/api/eventos/" + encodeURIComponent(id) + "/visto")
+      .then(function () {
+        var evento = state.eventos.find(function (item) { return String(item.id) === String(id); });
+        if (evento) evento.visto = 1;
+        render();
+        uvToast("Evento marcado como visto.", "success");
+      })
+      .catch(function (error) {
+        button.disabled = false;
+        uvToast(error.message || "No se pudo marcar el evento.", "danger");
+      });
+  });
+
+  cargar();
+  comprobarRecordatorios();
+  window.setInterval(comprobarRecordatorios, 20000);
+});
+
+function volverAlInicio(event) {
+  event.preventDefault();
+  var cached = null;
+  try { cached = JSON.parse(sessionStorage.getItem("uv_session_cache") || "null"); } catch (e) {}
+  var role = !cached || !cached.authenticated || !cached.user
+    ? "publico"
+    : (cached.user.tipo === "admin" ? "admin" : "estudiante");
+  var destino = (role === "estudiante") ? "/pages/inicio/principal2.html" : "/index.html";
+  window.location.href = destino;
+}
+</script>
+
+<script src="/js/core/layout.js" defer></script>
+</body>
+</html>

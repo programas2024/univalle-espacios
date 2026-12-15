@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Información del sistema · Univalle Espacios</title>
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<main class="uv-main" id="contenido-principal">
+  <div class="uv-container">
+    <section class="uv-event-hero" aria-labelledby="tituloInfo">
+      <div class="uv-event-hero-content">
+        <span class="uv-eyebrow"><span class="material-icons">info</span> Acerca de la plataforma</span>
+        <h1 class="uv-display" id="tituloInfo">Información del sistema</h1>
+        <p class="uv-lead">Univalle Espacios reúne en un solo lugar la administración de espacios, las solicitudes de la comunidad universitaria, los eventos y el calendario académico de las sedes de Cali, Sevilla y Caicedonia.</      </div>
+      <div class="uv-event-hero-actions">
+        <a class="uv-btn uv-btn-ghost" href="/pages/inicio/principal.html"><span class="material-icons">arrow_back</span> Volver al panel</a>
+        <a class="uv-btn uv-btn-ghost" href="/pages/informacion/documentacion.html"><span class="material-icons">menu_book</span> Ver la guía</a>
+        <button type="button" class="uv-btn uv-btn-ghost" id="btnComoFunciona"><span class="material-icons">help_outline</span> Cómo funciona</button>
+        <a class="uv-btn uv-btn-ghost" href="/pages/ayuda/soporte.html"><span class="material-icons">support_agent</span> Contactar soporte</a>
+      </div>
+    </section>
+
+    <section class="uv-info-card">
+      <header class="uv-info-card-header">
+        <span class="material-icons" style="color:var(--uv-red);vertical-align:middle">dashboard</span>
+        <h2>¿Qué puedes hacer aquí?</h2>
+      </header>
+      <p class="uv-info-card-text">El menú principal organiza las tareas por módulo. Cada uno resuelve una necesidad concreta de la comunidad:</p>
+
+      <div class="uv-modulos-grid">
+        <article class="uv-modulo-card">
+          <span class="uv-modulo-icon"><span class="material-icons">inbox</span></span>
+          <strong>Solicitudes</strong>
+          <span class="txt">Revisa, aprueba o rechaza las solicitudes de uso de espacios.</span>
+        </article>
+        <article class="uv-modulo-card">
+          <span class="uv-modulo-icon"><span class="material-icons">apartment</span></span>
+          <strong>Espacios</strong>
+          <span class="txt">Consulta y actualiza la información de aulas, salas y auditorios.</span>
+        </article>
+        <article class="uv-modulo-card">
+          <span class="uv-modulo-icon"><span class="material-icons">event</span></span>
+          <strong>Eventos</strong>
+          <span class="txt">Descubre actividades, noticias y novedades de cada sede.</span>
+        </article>
+        <article class="uv-modulo-card">
+          <span class="uv-modulo-icon"><span class="material-icons">calendar_month</span></span>
+          <strong>Calendario</strong>
+          <span class="txt">Ubica fechas importantes y la programación académica.</span>
+        </article>
+        <article class="uv-modulo-card">
+          <span class="uv-modulo-icon"><span class="material-icons">menu_book</span></span>
+          <strong>Documentación</strong>
+          <span class="txt">Aprende a usar cada módulo paso a paso, según tu rol.</span>
+        </article>
+        <article class="uv-modulo-card">
+          <span class="uv-modulo-icon"><span class="material-icons">support_agent</span></span>
+          <strong>Soporte</strong>
+          <span class="txt">Escríbenos si algo no funciona o necesitas orientación.</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="uv-info-card">
+      <header class="uv-info-card-header">
+        <span class="material-icons" style="color:var(--uv-red);vertical-align:middle">verified_user</span>
+        <h2>Roles y permisos</h2>
+      </header>
+      <p class="uv-info-card-text">La plataforma adapta lo que ves según tu rol. Un <strong>administrador</strong> gestiona espacios, solicitudes y eventos; un <strong>estudiante</strong> consulta disponibilidad y envía solicitudes. Si crees que tu rol no es correcto, contacta a soporte.</p>
+    </section>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var btn = document.getElementById("btnComoFunciona");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      if (window.Swal) {
+        Swal.fire({
+          title: "¿Cómo funciona el sistema?",
+          html: '<div class="uv-info-modal">' +
+            '<p>Usa la barra de navegación superior para moverte entre módulos. Desde el menú de ajustes (rueda) puedes cambiar el tamaño de la letra y el tema claro u oscuro.</p>' +
+            '<ul>' +
+            '<li><span class="material-icons">inbox</span><span><strong>Solicitudes:</strong> revisa y gestiona las reservas de espacios.</span></li>' +
+            '<li><span class="material-icons">apartment</span><span><strong>Espacios:</strong> consulta y actualiza aulas, salas y auditorios.</span></li>' +
+            '<li><span class="material-icons">event</span><span><strong>Eventos:</strong> infórmate sobre actividades y novedades.</span></li>' +
+            '<li><span class="material-icons">calendar_month</span><span><strong>Calendario:</strong> consulta fechas y programación.</span></li>' +
+            '<li><span class="material-icons">folder</span><span><strong>Repositorio:</strong> accede a documentos institucionales.</span></li>' +
+            '<li><span class="material-icons">person</span><span><strong>Perfil:</strong> revisa tus datos y cierra sesión de forma segura.</span></li>' +
+            '</ul>' +
+            '<p style="margin-top:12px">Si tienes dudas, visita la <a href="/pages/informacion/documentacion.html">documentación</a> o escríbenos desde <a href="/pages/ayuda/soporte.html">soporte</a>.</p>' +
+            '</div>',
+          imageUrl: "/img/universidad2.png",
+          imageWidth: 64,
+          imageHeight: 64,
+          imageAlt: "Universidad del Valle",
+          confirmButtonText: "Entendido",
+          customClass: {
+            popup: "uv-swal-popup uv-swal-ancho",
+            title: "uv-swal-title",
+            htmlContainer: "uv-swal-html",
+            confirmButton: "uv-swal-confirm uv-btn uv-btn-primary",
+            actions: "uv-swal-actions"
+          },
+          buttonsStyling: false,
+          background: "#fff",
+          color: "#1f2430"
+        });
+      }
+    });
+  });
+</script>
+<script src="/js/core/layout.js" defer></script>
+</body>
+</html>

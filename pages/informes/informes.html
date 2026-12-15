@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayuda con solicitudes · Univalle Espacios</title>
+  <link rel="icon" type="image/png" href="/img/universidad2.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link rel="stylesheet" href="/css/pages/informes.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <style>
+    .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .steps li { display: flex; gap: 14px; align-items: flex-start; }
+    .steps .num {
+      flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+      background: var(--uv-red); color: #fff; font-weight: 700; font-size: .82rem;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .steps strong { display: block; font-size: .92rem; color: var(--uv-ink); }
+    .steps .txt strong { display: inline; font-size: inherit; color: inherit; }
+    .steps span.txt { display: block; font-size: .85rem; color: var(--uv-muted); line-height: 1.55; }
+  </style>
+</head>
+<body>
+
+<main class="uv-container" id="contenido-principal">
+  <section class="uv-event-hero" aria-labelledby="tituloInformes">
+    <div class="uv-event-hero-content">
+      <span class="uv-eyebrow"><span class="material-icons">help_outline</span> Guía rápida</span>
+      <h1 class="uv-display" id="tituloInformes">Cómo gestionar tus solicitudes</h1>
+      <p class="uv-lead">Crear, modificar o eliminar una solicitud es sencillo. Aquí tienes el paso a paso y lo que necesitas tener a mano.</p>
+    </div>
+    <div class="uv-event-hero-actions">
+      <a class="uv-btn uv-btn-ghost" href="/pages/solicitudes/solicitudes.html"><span class="material-icons">arrow_back</span> Volver a solicitudes</a>
+    </div>
+  </section>
+
+  <section class="uv-card" style="margin-bottom:18px">
+    <h2 class="uv-card-title"><span class="material-icons" style="color:var(--uv-red);vertical-align:middle">route</span> Paso a paso</h2>
+    <ol class="steps">
+      <li>
+        <span class="num">1</span>
+        <span><strong>Realizar una solicitud</strong><span class="txt">Elige “Realizar solicitud” y completa los campos del formulario: código del espacio, nombre, descripción, capacidad, fecha y horas de inicio y fin. Debes conocer el <strong>código del espacio</strong> que quieres reservar; puedes consultarlo en la lista de códigos disponibles.</span></span>
+      </li>
+      <li>
+        <span class="num">2</span>
+        <span><strong>Modificar una solicitud</strong><span class="txt">Entra a tu bandeja de entrada, ubica la solicitud y copia su <strong>ID</strong>. Con ese ID puedes abrir “Modificar solicitud” y actualizar la fecha, el horario o los datos.</span></span>
+      </li>
+      <li>
+        <span class="num">3</span>
+        <span><strong>Eliminar una solicitud</strong><span class="txt">Si ya no necesitas el espacio, usa “Eliminar solicitud” con el mismo ID. El espacio quedará libre para otra persona.</span></span>
+      </li>
+      <li>
+        <span class="num">4</span>
+        <span><strong>Salir</strong><span class="txt">Cuando termines, vuelve a tu panel con el botón “Listo” o con la barra de navegación superior.</span></span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="uv-card">
+    <h2 class="uv-card-title"><span class="material-icons" style="color:var(--uv-red);vertical-align:middle">tips_and_updates</span> Consejos</h2>
+    <p class="uv-card-text">Verifica la disponibilidad antes de enviar, revisa que tus datos de contacto sean correctos y guarda el ID de tu solicitud. Si tienes dudas, visita la <a href="/pages/informacion/documentacion.html">guía de uso</a> o escríbenos desde <a href="/pages/ayuda/soporte.html">soporte</a>.</p>
+    <div class="uv-actions" style="margin-top:16px">
+      <a class="uv-btn" href="/pages/solicitudes/solicitudes.html"><span class="material-icons">assignment</span> Ir a mis solicitudes</a>
+    </div>
+  </section>
+</main>
+
+<script src="/js/core/layout.js" defer></script>
+</body>
+</html>

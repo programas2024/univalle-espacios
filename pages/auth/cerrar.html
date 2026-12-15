@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="stylesheet" href="/css/pages/theme.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro de Ayuda - Universidad del Valle</title>
+
+    <!-- Materialize CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <!-- Íconos de Materialize -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/pages/cerrar.css">
+
+ 
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <header class="header-top">
+        <img src="/img/universidad2.png" alt="Logo Univalle" class="header-logo">
+        <span class="header-title">Universidad del Valle</span>
+    </header>
+
+    <header class="nav-header">
+        <nav class="nav-links">
+            <a href="/pages/inicio/principal.html">Principal</a> <span>/</span>
+            <a href="/pages/auth/cerrar.html">Espacios</a> <span>/</span>
+        </nav>
+    </header>
+    
+
+    <!-- Contenedor Principal -->
+    <div class="container-help">
+        
+        <!-- Menú de Preguntas -->
+        <div class="questions-menu">
+            <h5>Preguntas Frecuentes</h5>
+            <a onclick="showContent('caducidad', this)"><i class="material-icons">schedule</i> ¿Por qué se caduca la sesión?</a>
+            <a onclick="showContent('importancia', this)"><i class="material-icons">security</i> ¿Qué importancia tiene?</a>
+            <a onclick="showContent('seguridad', this)"><i class="material-icons">lock</i> ¿Cómo proteger mi cuenta?</a>
+            <a onclick="showContent('dispositivos', this)"><i class="material-icons">devices</i> ¿Puedo iniciar sesión en varios dispositivos?</a>
+            <a onclick="showContent('phishing', this)"><i class="material-icons">warning</i> ¿Qué es el phishing?</a>
+            <a onclick="showContent('recuperar', this)"><i class="material-icons">help</i> ¿Cómo recuperar mi cuenta?</a>
+            <a onclick="showContent('cerrar', this)"><i class="material-icons">exit_to_app</i> ¿Debo cerrar sesión en dispositivos compartidos?</a>
+        </div>
+
+<!-- Contenedor de Respuestas -->
+<div class="answers-container" id="content">
+    <h4><i class="material-icons">schedule</i> ¿Por qué se caduca la sesión?</h4>
+    <p>Para evitar accesos no autorizados y proteger la privacidad de los usuarios.</p>
+    
+   
+
+    <p><b>🏦 Ejemplo:</b> En la banca en línea, si no realizas ninguna acción durante unos minutos, tu sesión se cierra automáticamente.</p>
+
+    <p><b>📱 Ejemplo:</b> En redes sociales, si inicias sesión en un dispositivo nuevo, la sesión anterior puede caducar por seguridad.</p>
+
+    <p><b>💻 Ejemplo:</b> En sistemas empresariales, la sesión se cierra después de 30 minutos de inactividad para proteger datos sensibles.</p>
+
+    <p><b>🛍️ Ejemplo:</b> En tiendas en línea, si no realizas una compra en cierto tiempo, la sesión expira para prevenir fraudes.</p>
+</div>
+
+
+    </div>
+
+    <!-- Script para cambiar contenido -->
+    <script>
+        function showContent(option, element) {
+            let content = document.getElementById("content");
+            let questions = document.querySelectorAll('.questions-menu a');
+            questions.forEach(q => q.classList.remove('active-question'));
+            element.classList.add('active-question');
+
+            let responses = {
+               "caducidad": `<h4><i class="material-icons">schedule</i> ¿Por qué se caduca la sesión?</h4>
+              <p>Para evitar accesos no autorizados y proteger la privacidad de los usuarios.</p>
+
+              <h5>Ejemplos claros:</h5>
+              <ul>
+                  <li style="margin-bottom: 10px;">
+                      <strong>🏦 Banca en línea:</strong> Si dejas abierta tu sesión y no hay actividad, se cierra automáticamente para evitar que alguien más acceda a tu cuenta.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>💻 Sistemas empresariales:</strong> Un software de gestión cierra sesión después de 30 minutos de inactividad para proteger datos sensibles.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>📱 Redes sociales:</strong> Si usas una cuenta en un dispositivo nuevo, la sesión anterior puede caducar por seguridad.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>🛍️ Tiendas en línea:</strong> Algunas plataformas cierran sesión si no realizas una compra en cierto tiempo para prevenir fraudes.
+                  </li>
+              </ul>`,
+
+
+                "importancia": `<h4><i class="material-icons">security</i> ¿Qué importancia tiene?</h4>
+                <p>Cerrar sesión es una medida de seguridad fundamental en cualquier sistema o plataforma en línea. Su importancia radica en proteger la información del usuario, evitar accesos no autorizados y prevenir fraudes.</p>
+
+                <h5>Ejemplos claros:</h5>
+                <ul>
+                    <li style="margin-bottom: 10px;">
+                        <strong>🔐 Seguridad en dispositivos compartidos:</strong> 
+                        Si inicias sesión en un banco desde una computadora pública y no cierras sesión, alguien más podría acceder a tu cuenta.
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <strong>🔏 Protección contra accesos no autorizados:</strong> 
+                        Si dejas abierta tu sesión en el trabajo, alguien podría leer o enviar correos en tu nombre.
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <strong>🆔 Evitar el robo de identidad:</strong> 
+                        Si alguien accede a tu cuenta de redes sociales porque no cerraste sesión, podría publicar cosas sin tu consentimiento.
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <strong>📩 Mantener la privacidad en aplicaciones personales:</strong> 
+                        Si prestas tu teléfono y dejas abierta una app de mensajería, otra persona podría leer tus conversaciones privadas.
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <strong>🛒 Prevenir compras no autorizadas:</strong> 
+                        Si usas una cuenta de compras y no cierras sesión, alguien más podría hacer compras con tu tarjeta sin permiso.
+                    </li>
+                </ul>`,
+
+               "seguridad": `<h4><i class="material-icons">lock</i> ¿Cómo proteger mi cuenta?</h4>
+              <p>Usa contraseñas fuertes y activa la autenticación en dos pasos.</p>
+
+              <h5>Ejemplos claros:</h5>
+              <ul>
+                  <li style="margin-bottom: 10px;">
+                      <strong>🔑 Usa contraseñas seguras:</strong> Evita usar fechas de nacimiento o palabras comunes. Opta por combinaciones de letras, números y símbolos.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>📲 Activa la autenticación en dos pasos:</strong> Recibirás un código en tu teléfono o correo al iniciar sesión, evitando accesos no autorizados.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>🛑 No compartas tus credenciales:</strong> Nunca le des tu usuario y contraseña a nadie, ni siquiera a amigos o familiares.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>🔄 Cambia tu contraseña regularmente:</strong> Para evitar riesgos, actualiza tu clave cada cierto tiempo, especialmente en cuentas bancarias.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>🖥️ Cierra sesión en dispositivos compartidos:</strong> Si usas una computadora pública, asegúrate de cerrar sesión antes de salir.
+                  </li>
+              </ul>`,
+
+              "dispositivos": `<h4><i class="material-icons">devices</i> ¿Puedo iniciar sesión en varios dispositivos?</h4>
+              <p>Sí, pero revisa que sean dispositivos seguros.</p>
+
+              <h5>Ejemplos claros:</h5>
+              <ul>
+                  <li style="margin-bottom: 10px;">
+                      <strong>📱 Redes sociales:</strong> Puedes iniciar sesión en tu teléfono y computadora al mismo tiempo, pero verifica que no haya accesos sospechosos.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>💻 Aplicaciones de trabajo:</strong> Herramientas como Google Drive permiten acceder desde varios dispositivos para mayor comodidad.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>🏦 Banca en línea:</strong> Aunque puedes ingresar desde tu móvil y PC, algunos bancos limitan el acceso a un solo dispositivo por seguridad.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>🎮 Plataformas de videojuegos:</strong> Algunos servicios permiten iniciar sesión en múltiples dispositivos, pero no jugar simultáneamente.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>🛑 Seguridad:</strong> Si notas inicios de sesión en dispositivos desconocidos, cambia tu contraseña y revisa las configuraciones de seguridad.
+                  </li>
+              </ul>`,
+
+              "phishing": `<h4><i class="material-icons">warning</i> ¿Qué es el phishing?</h4>
+              <p>Un método de estafa para robar datos personales.</p>
+ 
+              <h5>Ejemplos claros:</h5>
+              <ul>
+                  <li style="margin-bottom: 10px;">
+                      <strong>📧 Correos falsos:</strong> Recibes un correo que parece ser de tu banco pidiéndote actualizar tu contraseña en un enlace falso.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>📱 Mensajes sospechosos:</strong> Te llega un SMS diciendo que ganaste un premio y te piden ingresar tus datos en una página web dudosa.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>🔗 Enlaces engañosos:</strong> Alguien te envía un link que imita una página oficial para que ingreses tu usuario y contraseña.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>📞 Llamadas fraudulentas:</strong> Un supuesto representante de tu banco te llama para "verificar" tu cuenta y te pide información privada.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>💻 Anuncios falsos:</strong> Ves una publicidad en redes sociales que promete descuentos increíbles, pero al hacer clic, piden tus datos bancarios.
+                  </li>
+              </ul>`,
+ 
+
+              "recuperar": `<h4><i class="material-icons">help</i> ¿Cómo recuperar mi cuenta?</h4>
+              <p>Utiliza la opción de recuperación de cuenta.</p>
+
+              <h5>Ejemplo en la Universidad del Valle:</h5>
+              <ul>
+                  <li style="margin-bottom: 10px;">
+                      <strong>🔑 Restablecer contraseña:</strong> Ingresa al portal de la Universidad del Valle y selecciona "¿Olvidaste tu contraseña?". Sigue los pasos para generar una nueva clave.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>📧 Correo institucional:</strong> Si no puedes acceder, revisa tu correo institucional para instrucciones de recuperación o contacta al soporte técnico.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>📞 Contactar soporte:</strong> Llama o envía un correo al departamento de TI de la universidad para asistencia en la recuperación de tu cuenta.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>🆔 Verificación de identidad:</strong> En algunos casos, se solicitará tu cédula o carnet estudiantil para validar que eres el dueño de la cuenta.
+                  </li>
+              </ul>`,
+
+              "cerrar": `<h4><i class="material-icons">exit_to_app</i> ¿Debo cerrar sesión en dispositivos compartidos?</h4>
+              <p>Sí, para evitar que alguien acceda sin permiso.</p>
+   
+              <h5>Ejemplo en la Universidad del Valle:</h5>
+              <ul>
+                  <li style="margin-bottom: 10px;">
+                      <strong>💻 Computadoras de la universidad:</strong> Si inicias sesión en una sala de informática o en la biblioteca, cierra tu sesión al terminar para evitar que otra persona use tu cuenta.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>🏫 Equipos de compañeros:</strong> Si accedes desde la laptop de un amigo para revisar el portal estudiantil, recuerda cerrar sesión para proteger tu información.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>📱 Dispositivos públicos:</strong> Si usas un celular ajeno para entrar a tu correo institucional, asegúrate de cerrar sesión y borrar datos guardados.
+                  </li>
+                  <li style="margin-bottom: 10px;">
+                      <strong>🔐 Medidas de seguridad:</strong> Activa la autenticación en dos pasos para mayor protección en caso de olvidar cerrar sesión en un dispositivo compartido.
+                  </li>
+              </ul>`
+   
+            };
+
+            content.innerHTML = responses[option];
+        }
+    </script>
+
+  <script src="/js/core/layout.js" defer></script>
+</body>
+</html>

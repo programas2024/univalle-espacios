@@ -1,0 +1,251 @@
+/* General */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    color: #ffffff;
+}
+
+/* Header */
+.header-top {
+    background-color: #dc3545;
+    color: white;
+    padding: 10px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    font-size: 20px;
+    font-weight: bold;
+    z-index: 90;
+}
+
+.header-logo {
+    height: 60px;
+    margin-right: 15px;
+}
+
+.header-title {
+    font-size: 24px;
+}
+
+/* Main Content */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 30px 0;
+    margin-top: -10px;
+    margin-right: 250px;
+    
+}
+
+/* Formulario */
+.form-container {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+label {
+    font-size: 18px;
+    color: #555;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+input:invalid {
+    border-color: red;
+}
+
+/* Imagen */
+.image-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.university-image {
+    width: 100px;
+    height: auto;
+}
+
+/* Botones (Alineados horizontalmente) */
+.form-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px; /* Espacio entre los botones */
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #c82333;
+}
+
+.btn-danger {
+    background-color: #8B0000;
+    color: white;
+    border: none;
+}
+
+.btn-danger:hover {
+    background-color: #660000;
+}
+
+/* Footer */
+footer {
+    background-color: #ffffff;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #000000;
+}
+
+
+.codigo-container {
+    width: 500px;
+    padding: 15px;
+    border: 1px solid #000000;
+    border-radius: 8px;
+    background-color: #ffffff;
+    margin-right: 130px;
+    color: #000000;
+    margin-top: 50px;
+    height: 280px;
+    max-height: 350px;
+    overflow-y: auto;
+    transition: height 0.3s ease-in-out;
+}
+
+/* Personalizar la barra de desplazamiento */
+.codigo-container::-webkit-scrollbar {
+    width: 6px; /* Ancho del scroll */
+}
+
+.codigo-container::-webkit-scrollbar-track {
+    background: #f0f0f0; /* Color del fondo de la barra */
+    border-radius: 10px;
+}
+
+.codigo-container::-webkit-scrollbar-thumb {
+    background: #888; /* Color del "control" del scroll */
+    border-radius: 10px;
+}
+
+.codigo-container::-webkit-scrollbar-thumb:hover {
+    background: #555; /* Color al pasar el mouse */
+}
+
+
+.list-group-item.active {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+}
+
+/* Encabezado de navegación con corte inclinado */
+.nav-header {
+    background-color: #f4f7fa; /* Color de fondo */
+    padding: 15px;
+    border-bottom: 2px solid #000000; /* Línea inferior */
+    text-align: left;
+    position: relative;
+    width: 100%;
+    
+    z-index: 9;
+    margin-top: -10px;
+}
+
+/* Estilo de los enlaces */
+.nav-links {
+    font-size: 16px;
+    font-weight: bold;
+    margin-left: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #000;
+    margin-right: 5px;
+}
+
+.nav-links a:hover {
+    color: #007bff;
+}
+
+.nav-links span {
+    color: #000;
+    margin-right: 5px;
+}
+
+
+
+.filter-container {
+    position: relative;
+    margin-bottom: 10px;
+  }
+  
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 5px;
+    width: 150px;
+  }
+  
+  .dropdown-menu a {
+    display: block;
+    padding: 5px;
+    text-decoration: none;
+    color: black;
+  }
+  
+  .dropdown-menu a:hover {
+    background: #f0f0f0;
+  }
+  
+  .show {
+    display: block;
+  }
+  
