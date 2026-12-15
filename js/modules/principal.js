@@ -191,7 +191,72 @@
   window.abrirModal = function abrirModal() {
     var modal = $("modalSeleccion");
     if (modal) modal.style.display = "flex";
+    inicializarAvatares();
   };
+
+  function inicializarAvatares() {
+    if (window._avataresInicializados) return;
+    window._avataresInicializados = true;
+
+    // 1. Avatares estilo persona (DiceBear avataaars)
+    var contenedorPersona = $("avataresPersona");
+    if (contenedorPersona && contenedorPersona.children.length === 0) {
+      var estilosPersona = ["avataaars", "personas", "micah", "big-smile", "notionists"];
+      var semillasPersona = ["ana", "carlos", "laura", "diego", "maria", "juan", "sofia", "andres", "paula", "felipe", "valentina", "sebastian"];
+      estilosPersona.forEach(function (estilo) {
+        semillasPersona.forEach(function (semilla) {
+          var url = "https://api.dicebear.com/7.x/" + estilo + "/svg?seed=" + encodeURIComponent(semilla) + "&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf";
+          var img = document.createElement("img");
+          img.src = url;
+          img.alt = "Avatar " + estilo + " " + semilla;
+          img.onclick = function () { window.seleccionarImagen(url); };
+          img.loading = "lazy";
+          contenedorPersona.appendChild(img);
+        });
+      });
+    }
+
+    // 2. Avatares de sedes (imágenes locales)
+    var contenedorSedes = $("avataresSedes");
+    if (contenedorSedes && contenedorSedes.children.length === 0) {
+      var sedes = [
+        { nombre: "Cali", archivo: "cali.jpg" },
+        { nombre: "Caicedonia", archivo: "caicedonia.jpg" },
+        { nombre: "Universidad", archivo: "universidad.png" },
+        { nombre: "Campus", archivo: "inicio.png" },
+        { nombre: "Estudiantes", archivo: "estudiantes.png" },
+        { nombre: "Facultad", archivo: "nodo.jpg" }
+      ];
+      sedes.forEach(function (s) {
+        var url = "/img/" + s.archivo;
+        var img = document.createElement("img");
+        img.src = url;
+        img.alt = "Sede " + s.nombre;
+        img.title = s.nombre;
+        img.onclick = function () { window.seleccionarImagen(url); };
+        img.loading = "lazy";
+        contenedorSedes.appendChild(img);
+      });
+    }
+
+    // 3. Avatares estilo bot/tech (DiceBear bottts, pixel-art)
+    var contenedorBot = $("avataresBot");
+    if (contenedorBot && contenedorBot.children.length === 0) {
+      var estilosBot = ["bottts", "pixel-art", "identicon", "initials"];
+      var semillasBot = ["unibot", "asistente", "ia", "tech", "codigo", "datos", "sistema", "auto"];
+      estilosBot.forEach(function (estilo) {
+        semillasBot.forEach(function (semilla) {
+          var url = "https://api.dicebear.com/7.x/" + estilo + "/svg?seed=" + encodeURIComponent(semilla) + "&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf";
+          var img = document.createElement("img");
+          img.src = url;
+          img.alt = "Bot " + estilo + " " + semilla;
+          img.onclick = function () { window.seleccionarImagen(url); };
+          img.loading = "lazy";
+          contenedorBot.appendChild(img);
+        });
+      });
+    }
+  }
 
   window.cerrarModal = function cerrarModal() {
     var modal = $("modalSeleccion");

@@ -39,9 +39,8 @@ diseño unificados.
 
 ```bash
 npm install
-cp .env.example .env   # completa la conexión a la base de datos
-npm run db:migrate     # esquema base + migración de rendimiento
-npm run db:seed        # datos de ejemplo (opcional)
+cp .env.example .env   # completa la conexión a la base de datos y SESSION_SECRET
+npm run db:migrate     # esquema base, RLS y rendimiento
 npm start
 ```
 
@@ -56,6 +55,22 @@ npm run dev
 Sin `.env` el servidor **no arranca**: la aplicación no tiene modo demo ni datos
 en memoria.
 
+### Crear la primera cuenta
+
+No hay usuarios ni contraseñas por defecto. Crea la cuenta administradora con:
+
+```bash
+npm run user:create -- --tipo admin --codigo 202199999 \
+  --correo admin@univalle.edu.co --nombre Ana --apellidos Perez --sede Cali
+```
+
+Si omites `--password`, el script genera una contraseña aleatoria y la muestra
+una sola vez. Para estudiantes:
+
+```bash
+npm run user:create -- --tipo estudiante --codigo 202199998 --sede Cali
+```
+
 ---
 
 ## Conectar la base de datos
@@ -67,7 +82,6 @@ en memoria.
 
 ```bash
 npm run db:migrate
-npm run db:seed      # opcional
 ```
 
 4. Reinicia el servidor. `/api/health` debe responder `status: "ok"` y
@@ -77,16 +91,26 @@ Variables principales:
 
 | Variable           | Uso                                             |
 | ------------------ | ----------------------------------------------- |
+| `NODE_ENV`         | `production` en el servidor final               |
 | `DATABASE_URL`     | URI completa de Postgres (tiene prioridad)      |
 | `DB_HOST` ...      | Conexión por campos separados                   |
 | `SUPABASE_URL`     | URL del proyecto de Supabase                    |
 | `SUPABASE_ANON_KEY`| Clave pública (solo si el navegador la necesita)|
-| `SESSION_SECRET`   | Firma de la cookie de sesión (cámbiala en prod) |
+| `SESSION_SECRET`   | Firma de la cookie de sesión (obligatoria)      |
+| `SESSION_HOURS`    | Duración de la sesión (por defecto 12 h)        |
+| `COOKIE_SECURE`    | Cookies solo por HTTPS (automático con https)   |
 | `PORT`             | Puerto HTTP (por defecto 8080)                  |
-| `DEFAULT_PASSWORD` | Contraseña inicial para usuarios nuevos         |
+| `APP_URL`          | URL pública de la aplicación                    |
+| `STATIC_MAX_AGE`   | Caché de CSS/JS/imágenes en segundos            |
 
-Las contraseñas se guardan con **bcrypt**. Las contraseñas heredadas en texto
-plano se aceptan una vez y se actualizan automáticamente al iniciar sesión.
+Las contraseñas se guardan **cifradas con bcrypt directamente en Supabase**.
+Cambiar la contraseña no depende de la sesión del navegador: al guardarla, el
+usuario puede iniciar sesión desde cualquier dispositivo. Las contraseñas
+heredadas en texto plano se aceptan una vez y se actualizan automáticamente al
+iniciar sesión.
+
+> Las migraciones **no incluyen datos de ejemplo ni usuarios de prueba**, y
+> nunca sobrescriben contraseñas existentes.
 
 ---
 
@@ -146,7 +170,7 @@ server/
   db.js           Pool de PostgreSQL
   cache.js        Caché TTL en memoria
   migrate.js      Migraciones de base de datos
-  seed.js         Datos de ejemplo
+  create-user.js  Alta de cuentas con contraseña cifrada
 css/
   app.css         Sistema de diseño compartido
   pages.css       Componentes de las páginas nuevas
@@ -162,10 +186,10 @@ js/
   pages/          Lógica de cada página
 documentacion-proyecto/  Documentación técnica, ejecutiva y diagramas (MD/PDF)
 supabase/
-  migrations/     Esquema y migración de rendimiento
+  migrations/     Esquema, RLS y rendimiento (sin datos de ejemplo)
 scripts/
   inject-layout.js  Inyecta el layout compartido en pages/
-  dev/              Utilidades locales de base de datos y bcrypt
+  dev/              Utilidades locales de diagnóstico
 ```
 
 ### Páginas
@@ -211,19 +235,24 @@ el menú de ajustes en todas las páginas. Los estilos compartidos viven en
 
 - No subas `.env` al repositorio.
 - La `service_role` de Supabase nunca debe enviarse al navegador.
-- En producción configura `NODE_ENV=production` y un `SESSION_SECRET` propio.
+- En producción configura `NODE_ENV=production`, un `SESSION_SECRET` propio y
+  sirve la aplicación por HTTPS (`COOKIE_SECURE=true`).
+- No hay usuarios, contraseñas ni datos de ejemplo en el código ni en las
+  migraciones; las cuentas se crean con `npm run user:create`.
 - El repositorio de informes pide un PIN de 6 dígitos además de la sesión.
+- Los endpoints de acceso tienen límite de intentos y las cookies son
+  `httpOnly` + `sameSite=lax`.
 
 ---
 
 ## Scripts útiles
 
 ```bash
-npm start            # servidor
-npm run dev          # servidor con recarga
-npm run db:migrate   # migraciones
-npm run db:seed      # datos de ejemplo
-npm run check        # verificación de sintaxis del servidor
+npm start              # servidor
+npm run dev            # servidor con recarga
+npm run db:migrate     # esquema (sin datos de ejemplo)
+npm run user:create    # crear cuenta admin/estudiante
+npm run check          # verificación de sintaxis del servidor
 node scripts/inject-layout.js   # reinyecta layout en las páginas HTML
 ```
 

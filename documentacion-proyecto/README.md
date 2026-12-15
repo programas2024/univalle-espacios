@@ -29,27 +29,31 @@ Modernización de una aplicación PHP legacy a **JavaScript-only SPA** con:
 - ✅ **Mobile-first** (390px), 0 errores consola, accesibilidad básica
 - ✅ **Pruebas de regresión** automatizadas con Playwright (8 scripts QA)
 
-## Credenciales de Prueba
+## Cuentas y contraseñas
 
-| Rol | Código | Contraseña |
-|-----|--------|------------|
-| Admin | `202156016` | `Univalle2024!` |
-| Estudiante | `202100001` | `Univalle2024!` |
+No hay usuarios, contraseñas ni datos de ejemplo en el código ni en las
+migraciones. Las cuentas se crean con:
+
+```bash
+npm run user:create -- --tipo admin --codigo 202199999 \
+  --correo admin@univalle.edu.co --nombre Ana --apellidos Perez --sede Cali
+```
+
+La contraseña se guarda cifrada con bcrypt en Supabase y se puede cambiar desde
+la plataforma; el cambio persiste y permite iniciar sesión desde cualquier
+navegador.
 
 ## Levantar el Proyecto
 
 ```powershell
 cd "C:\OneDrive\Desktop\ultima version htlm universidad 2"
-$env:SUPABASE_URL="https://<project>.supabase.co"
-$env:SUPABASE_ANON_KEY="<anon-key>"
-$env:SUPABASE_SERVICE_ROLE_KEY="<service-role>"
-$env:JWT_SECRET="<clave-larga>"
-$env:SESSION_COOKIE_NAME="uv_session"
-$env:PORT=8080
+# 1. Copia .env.example a .env y completa DATABASE_URL y SESSION_SECRET
 npm install
-$env:NODE_TLS_REJECT_UNAUTHORIZED="0"
-Start-Process -FilePath "node" -ArgumentList "server/index.js" -WorkingDirectory "." -WindowStyle Hidden
-# Abrir http://localhost:8080/espacio.html
+npm run db:migrate
+npm run user:create -- --tipo admin --codigo 202199999 `
+  --correo admin@univalle.edu.co --nombre Ana --apellidos Perez --sede Cali
+npm start
+# Abrir http://localhost:8080/
 ```
 
 ## Estructura Clave
@@ -64,10 +68,10 @@ Start-Process -FilePath "node" -ArgumentList "server/index.js" -WorkingDirectory
 ├── js/pages/codigos.js         # Actualizar espacio
 ├── server/routes.js            # Endpoints /api/espacios, /api/auth
 ├── supabase/migrations/        # 6 migraciones SQL
-├── espacio.html                # Entry point (3 tarjetas)
-├── crear-espacio.html          # Crear (admin)
-├── formulario.html             # Actualizar
-└── consulta-espacios.html      # Catálogo público
+├── pages/espacios/espacio.html                # Entry point (3 tarjetas)
+├── pages/espacios/crear-espacio.html          # Crear (admin)
+├── pages/espacios/formulario.html             # Actualizar
+└── pages/espacios/consulta-espacios.html      # Catálogo público
 ```
 
 ---

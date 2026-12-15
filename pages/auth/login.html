@@ -59,16 +59,6 @@
         </button>
       </form>
 
-      <div class="uv-demo-box">
-        <span>Cuentas de demostración</span>
-        <div class="uv-demo-list" id="demoAccounts">
-          <button type="button" data-codigo="202156016" data-rol="Admin especial"><span class="material-icons">verified_user</span>Admin especial</button>
-          <button type="button" data-codigo="1001" data-rol="Administrador"><span class="material-icons">admin_panel_settings</span>Administrador</button>
-          <button type="button" data-codigo="202100001" data-rol="Estudiante"><span class="material-icons">school</span>Estudiante</button>
-        </div>
-        <p class="uv-hint" style="margin:10px 0 0">Contraseña para todas: <strong>Univalle2024!</strong></p>
-      </div>
-
       <div class="uv-auth-links">
         <a href="/pages/auth/forgot-password.html">¿Olvidaste tu contraseña?</a>
         <a href="/pages/ayuda/ayuda-api.html">Ayuda y API</a>
@@ -112,16 +102,6 @@ document.addEventListener("DOMContentLoaded", function () {
     contrasena.type = showing ? "password" : "text";
     toggle.querySelector(".material-icons").textContent = showing ? "visibility" : "visibility_off";
     toggle.setAttribute("aria-label", showing ? "Mostrar contraseña" : "Ocultar contraseña");
-  });
-
-  document.getElementById("demoAccounts").addEventListener("click", function (event) {
-    var target = event.target.closest("button[data-codigo]");
-    if (!target) return;
-    codigo.value = target.dataset.codigo;
-    contrasena.value = "Univalle2024!";
-    clearError();
-    contrasena.focus();
-    if (window.uvToast) uvToast("Cuenta de " + target.dataset.rol + " lista. Pulsa Entrar.", "info");
   });
 
   form.addEventListener("submit", function (event) {

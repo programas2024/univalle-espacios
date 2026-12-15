@@ -421,7 +421,7 @@ sequenceDiagram
     participant REPO as repo.createEspacio()
     participant DB as PostgreSQL
     
-    ADM->>CREAR: Abre /crear-espacio.html
+    ADM->>CREAR: Abre /pages/espacios/crear-espacio.html
     CREAR->>CREAR: bloquearCampos(true)
     CREAR->>LIST: cargarCodigos() GET /api/espacios?limit=200
     LIST-->>CREAR: 40 espacios → usados[]
@@ -485,7 +485,7 @@ sequenceDiagram
     participant REPO as repo.createSolicitud()
     participant DB as PostgreSQL
     
-    EST->>SOL: Abre /solicitud.html
+    EST->>SOL: Abre /pages/solicitudes/solicitud.html
     SOL->>SEL: Cargar espacios GET /api/espacios?estado=Disponible
     SEL-->>SOL: 36 espacios disponibles
     
@@ -523,7 +523,7 @@ sequenceDiagram
     participant DB as PostgreSQL
     participant CACHE as Cache Server
     
-    ADM->>BAN: Abre /bandeja.html
+    ADM->>BAN: Abre /pages/solicitudes/bandeja.html
     BAN->>API: GET /api/solicitudes?estado=Pendiente
     API->>CACHE: cache.wrap 8s
     CACHE-->>API: 12 pendientes
@@ -569,7 +569,7 @@ sequenceDiagram
     API-->>EVT: 201
     EVT-->>ADM: Toast + refresh
     
-    EST->>EVT: Abre /eventos.html
+    EST->>EVT: Abre /pages/eventos/eventos.html
     EVT->>API: GET /api/eventos/mios
     API->>REPO: eventosParaUsuario(codigo)
     REPO->>DB: SELECT + LEFT JOIN eventos_vistos
@@ -599,7 +599,7 @@ sequenceDiagram
     participant REPO as repo
     participant DB as PostgreSQL
     
-    U->>FORGOT: Abre /forgot-password.html
+    U->>FORGOT: Abre /pages/auth/forgot-password.html
     U->>FORGOT: Paso 1: Código "202100001"
     U->>FORGOT: Click Verificar
     
@@ -644,7 +644,7 @@ sequenceDiagram
     participant REPO as repo.dashboard()
     participant DB as PostgreSQL
     
-    ADM->>DASH: Abre /principal.html
+    ADM->>DASH: Abre /pages/inicio/principal.html
     DASH->>DASH: UV.session() → admin
     DASH->>API: GET /api/dashboard
     
@@ -700,34 +700,34 @@ sequenceDiagram
 flowchart TD
     subgraph PUBLICO["PÚBLICO (Sin sesión)"]
         PUB_INDEX["index.html\nLanding"]
-        PUB_EVENTOS["eventos.html"]
-        PUB_DOCS["documentacion.html"]
-        PUB_LOGIN["login.html"]
-        PUB_FORGOT["forgot-password.html"]
-        PUB_404["404.html"]
+        PUB_EVENTOS["pages/eventos/eventos.html"]
+        PUB_DOCS["pages/informacion/documentacion.html"]
+        PUB_LOGIN["pages/auth/login.html"]
+        PUB_FORGOT["pages/auth/forgot-password.html"]
+        PUB_404["pages/404.html"]
     end
 
     subgraph ADMIN["ADMIN (Sesión admin)"]
-        ADM_PRINCIPAL["principal.html\nDashboard"]
-        ADM_ESPACIOS["espacio.html"]
-        ADM_CREAR["crear-espacio.html"]
-        ADM_ACTUALIZAR["formulario.html"]
-        ADM_VER["consulta-espacios.html"]
-        ADM_BANDEJA["bandeja.html"]
-        ADM_EVENTOS["eventos.html"]
-        ADM_VISTOS["eventos_vistos.html"]
-        ADM_CALENDARIO["calendario.html"]
-        ADM_PERFIL["perfil.html"]
-        ADM_CERRAR["cerrar.html"]
+        ADM_PRINCIPAL["pages/inicio/principal.html\nDashboard"]
+        ADM_ESPACIOS["pages/espacios/espacio.html"]
+        ADM_CREAR["pages/espacios/crear-espacio.html"]
+        ADM_ACTUALIZAR["pages/espacios/formulario.html"]
+        ADM_VER["pages/espacios/consulta-espacios.html"]
+        ADM_BANDEJA["pages/solicitudes/bandeja.html"]
+        ADM_EVENTOS["pages/eventos/eventos.html"]
+        ADM_VISTOS["pages/eventos/eventos_vistos.html"]
+        ADM_CALENDARIO["pages/eventos/calendario.html"]
+        ADM_PERFIL["pages/perfil/perfil.html"]
+        ADM_CERRAR["pages/auth/cerrar.html"]
     end
 
     subgraph ESTUDIANTE["ESTUDIANTE (Sesión estudiante)"]
-        EST_PRINCIPAL["principal2.html\nDashboard"]
-        EST_EVENTOS["eventos.html"]
-        EST_SOLICITUD["solicitud.html"]
-        EST_BANDEJA["bandeja.html"]
-        EST_PERFIL["perfil.html"]
-        EST_CERRAR["cerrar.html"]
+        EST_PRINCIPAL["pages/inicio/principal2.html\nDashboard"]
+        EST_EVENTOS["pages/eventos/eventos.html"]
+        EST_SOLICITUD["pages/solicitudes/solicitud.html"]
+        EST_BANDEJA["pages/solicitudes/bandeja.html"]
+        EST_PERFIL["pages/perfil/perfil.html"]
+        EST_CERRAR["pages/auth/cerrar.html"]
     end
 
     PUB_INDEX --> PUB_LOGIN
@@ -796,15 +796,15 @@ journey
 
 ```mermaid
 flowchart TD
-    START(["Inicio: espacio.html"]) --> ROL{"¿Rol?"}
+    START(["Inicio: pages/espacios/espacio.html"]) --> ROL{"¿Rol?"}
     
-    ROL -->|Admin| ADMIN_ESP["espacio.html\n3 tarjetas"]
-    ROL -->|Estudiante| EST_ESP["consulta-espacios.html"]
-    ROL -->|Público| PUB_ESP["consulta-espacios.html"]
+    ROL -->|Admin| ADMIN_ESP["pages/espacios/espacio.html\n3 tarjetas"]
+    ROL -->|Estudiante| EST_ESP["pages/espacios/consulta-espacios.html"]
+    ROL -->|Público| PUB_ESP["pages/espacios/consulta-espacios.html"]
     
-    ADMIN_ESP --> CREAR["crear-espacio.html"]
-    ADMIN_ESP --> ACTUALIZAR["formulario.html"]
-    ADMIN_ESP --> VER["consulta-espacios.html"]
+    ADMIN_ESP --> CREAR["pages/espacios/crear-espacio.html"]
+    ADMIN_ESP --> ACTUALIZAR["pages/espacios/formulario.html"]
+    ADMIN_ESP --> VER["pages/espacios/consulta-espacios.html"]
     
     CREAR --> CARGA["Cargar 40 códigos"]
     CARGA --> ESCRIBE["Usuario escribe código"]
@@ -856,7 +856,7 @@ flowchart TD
 ```mermaid
 flowchart TD
     subgraph EST["ESTUDIANTE"]
-        EST_INI(["principal2.html"]) --> EST_CRE["solicitud.html"]
+        EST_INI(["pages/inicio/principal2.html"]) --> EST_CRE["pages/solicitudes/solicitud.html"]
         EST_CRE --> EST_SEL["Selecciona espacio 36 disp"]
         EST_SEL --> EST_FORM["Llena fecha, hora, desc"]
         EST_FORM --> EST_ENV["POST /api/solicitudes"]
@@ -873,7 +873,7 @@ flowchart TD
     end
     
     subgraph ADM["ADMIN - BANDEJA"]
-        ADM_INI(["principal.html"]) --> ADM_BAN["bandeja.html"]
+        ADM_INI(["pages/inicio/principal.html"]) --> ADM_BAN["pages/solicitudes/bandeja.html"]
         ADM_BAN --> ADM_LST["GET ?estado=Pendiente"]
         ADM_LST --> ADM_TBL["Tabla 12 pendientes"]
         ADM_TBL --> ADM_ACT{"Click Aprobar/Rechazar"}
@@ -885,7 +885,7 @@ flowchart TD
     end
     
     subgraph EST_SEG["SEGUIMIENTO ESTUDIANTE"]
-        EST_OK --> EST_MIS["bandeja.html mis solicitudes"]
+        EST_OK --> EST_MIS["pages/solicitudes/bandeja.html mis solicitudes"]
         EST_MIS --> EST_VER["Ver: Pendiente/Aprobado/Rechazado"]
         ADM_CH -.->|Notif futuro| EST_NOT["Notificación"]
         EST_NOT --> EST_VER
@@ -902,7 +902,7 @@ flowchart TD
 ```mermaid
 flowchart TD
     subgraph ADM_C["ADMIN - CREAR"]
-        ADM_E["eventos.html"] --> ADM_N["Click Nuevo"]
+        ADM_E["pages/eventos/eventos.html"] --> ADM_N["Click Nuevo"]
         ADM_N --> ADM_F["Modal: nombre, fecha, tipo, sede"]
         ADM_F --> ADM_T{"tipo_usuario"}
         ADM_T -->|estudiantes| ADM_EST["Visible 1250 est"]
@@ -914,7 +914,7 @@ flowchart TD
     end
     
     subgraph EST_V["ESTUDIANTE - VER"]
-        EST_E["eventos.html"] --> EST_M["GET /eventos/mios"]
+        EST_E["pages/eventos/eventos.html"] --> EST_M["GET /eventos/mios"]
         EST_M --> EST_R["eventosParaUsuario(cod)"]
         EST_R --> EST_DB["LEFT JOIN eventos_vistos"]
         EST_DB --> EST_C["Cards + badge Visto/Nuevo"]
@@ -926,7 +926,7 @@ flowchart TD
     end
     
     subgraph ADM_S["ADMIN - STATS"]
-        ADM_ST["eventos_vistos.html"] --> ADM_G["GET /estadisticas"]
+        ADM_ST["pages/eventos/eventos_vistos.html"] --> ADM_G["GET /estadisticas"]
         ADM_G --> ADM_Q["JOIN eventos+vistos+admin+est"]
         ADM_Q --> ADM_D["Por evento: admins_vieron, est_vieron, total"]
         ADM_D --> ADM_DASH["Dashboard tabla + masVisto"]
@@ -1566,7 +1566,7 @@ flowchart TB
 
 ```mermaid
 flowchart TD
-    START(["Usuario en crear-espacio.html"]) --> CARGA["Cargar panel códigos GET /api/espacios?limit=200"]
+    START(["Usuario en pages/espacios/crear-espacio.html"]) --> CARGA["Cargar panel códigos GET /api/espacios?limit=200"]
     CARGA --> INPUT["Usuario escribe código"]
     INPUT --> DEBOUNCE["Debounce 550ms"]
     DEBOUNCE --> VALID{"Formato válido?\nregex ^[A-Za-z0-9._-]{1,20}$"}
@@ -1629,7 +1629,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    START(["Admin en bandeja.html"]) --> LOAD["GET /api/solicitudes?estado=Pendiente"]
+    START(["Admin en pages/solicitudes/bandeja.html"]) --> LOAD["GET /api/solicitudes?estado=Pendiente"]
     LOAD --> CACHE_SRV{"cache.wrap < 8s?"}
     CACHE_SRV -->|Hit| RET_CACHE["Return cached"]
     CACHE_SRV -->|Miss| QUERY["repo.listSolicitudes(filtros)"]
@@ -1673,7 +1673,7 @@ flowchart TD
 ```mermaid
 flowchart TD
     subgraph ADM_C["ADMIN - CREAR EVENTO"]
-        A1(["Admin en eventos.html"]) --> A2["Click Nuevo Evento"]
+        A1(["Admin en pages/eventos/eventos.html"]) --> A2["Click Nuevo Evento"]
         A2 --> A3["Modal: nombre, fecha, tipo, sede, lugar"]
         A3 --> A4{"tipo_usuario"}
         A4 -->|estudiantes| A5["Público: 1250 estudiantes"]
@@ -1687,7 +1687,7 @@ flowchart TD
     end
     
     subgraph EST_V["ESTUDIANTE - VER EVENTOS"]
-        B1(["Estudiante en eventos.html"]) --> B2["GET /api/eventos/mios"]
+        B1(["Estudiante en pages/eventos/eventos.html"]) --> B2["GET /api/eventos/mios"]
         B2 --> B3["repo.eventosParaUsuario(cod_est)"]
         B3 --> B4["LEFT JOIN eventos_vistos WHERE tipo='estudiantes'"]
         B4 --> B5["Render cards + badge Visto/Nuevo"]
@@ -1700,7 +1700,7 @@ flowchart TD
     end
     
     subgraph ADM_S["ADMIN - ESTADÍSTICAS"]
-        C1(["Admin en eventos_vistos.html"]) --> C2["GET /api/eventos/estadisticas"]
+        C1(["Admin en pages/eventos/eventos_vistos.html"]) --> C2["GET /api/eventos/estadisticas"]
         C2 --> C3["repo.estadisticasEventos()"]
         C3 --> C4["JOIN eventos+vistos+admin+est GROUP BY evento"]
         C4 --> C5["Por evento: admins_vieron, est_vieron, total\nGlobales: admins, est, vistas, faltan"]
@@ -1708,7 +1708,7 @@ flowchart TD
     end
     
     subgraph ADM_SP["ADMIN ESPECIAL 202156016"]
-        D1(["Admin especial eventos.html"]) --> D2["flag es_admin_especial=true"]
+        D1(["Admin especial pages/eventos/eventos.html"]) --> D2["flag es_admin_especial=true"]
         D2 --> D3["Ve TODOS eventos (incluye tipo=administradores)"]
     end
     

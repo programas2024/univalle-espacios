@@ -317,8 +317,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "0": "Al iniciar el evento",
         "15": "15 minutos antes",
         "60": "1 hora antes",
-        "1440": "1 día antes",
-        "prueba": "En 1 minuto (para probar)"
+        "1440": "1 día antes"
       },
       inputValue: "60",
       showCancelButton: true,
@@ -327,30 +326,25 @@ document.addEventListener("DOMContentLoaded", function () {
     }).then(function (resultado) {
       if (!resultado.isConfirmed) return;
 
-      var avisoEn;
-      if (resultado.value === "prueba") {
-        avisoEn = Date.now() + 60000;
-      } else {
-        var inicio = inicioEvento(evento);
-        if (!inicio) {
-          SWAL_EVENTO.fire({
-            icon: "error",
-            title: "Sin fecha válida",
-            text: "Este evento no tiene una fecha válida para programar el recordatorio.",
-            confirmButtonText: "Cerrar"
-          });
-          return;
-        }
-        avisoEn = inicio.getTime() - Number(resultado.value) * 60000;
-        if (avisoEn <= Date.now()) {
-          SWAL_EVENTO.fire({
-            icon: "info",
-            title: "El aviso ya pasó",
-            text: "La fecha y hora de este evento ya ocurrieron. Elige otro evento.",
-            confirmButtonText: "Cerrar"
-          });
-          return;
-        }
+      var inicio = inicioEvento(evento);
+      if (!inicio) {
+        SWAL_EVENTO.fire({
+          icon: "error",
+          title: "Sin fecha válida",
+          text: "Este evento no tiene una fecha válida para programar el recordatorio.",
+          confirmButtonText: "Cerrar"
+        });
+        return;
+      }
+      var avisoEn = inicio.getTime() - Number(resultado.value) * 60000;
+      if (avisoEn <= Date.now()) {
+        SWAL_EVENTO.fire({
+          icon: "info",
+          title: "El aviso ya pasó",
+          text: "La fecha y hora de este evento ya ocurrieron. Elige otro evento.",
+          confirmButtonText: "Cerrar"
+        });
+        return;
       }
 
       asegurarPermisoNotificaciones().then(function (permiso) {

@@ -455,40 +455,6 @@
 }
 .uv-password-toggle:hover { background: var(--uv-surface-2); color: var(--uv-red); }
 
-.uv-demo-box {
-  margin-top: 20px;
-  border: 1px dashed var(--uv-border);
-  border-radius: 14px;
-  padding: 14px;
-  background: var(--uv-surface-2);
-}
-.uv-demo-box > span {
-  display: block;
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-weight: 700;
-  color: var(--uv-muted);
-  margin-bottom: 9px;
-}
-.uv-demo-list { display: flex; flex-wrap: wrap; gap: 8px; }
-.uv-demo-list button {
-  border: 1px solid var(--uv-border);
-  background: var(--uv-surface);
-  color: var(--uv-ink);
-  border-radius: 10px;
-  padding: 7px 11px;
-  font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 600;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.uv-demo-list button:hover { border-color: rgba(183, 28, 28, 0.35); color: var(--uv-red); background: var(--uv-red-soft); }
-.uv-demo-list .material-icons { font-size: 16px; }
-
 .uv-auth-links {
   display: flex;
   align-items: center;

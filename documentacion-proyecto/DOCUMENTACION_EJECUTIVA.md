@@ -150,9 +150,9 @@ graph TD
 
 ```mermaid
 graph LR
-    ESPACIO[espacio.html<br/>Entry point: 3 tarjetas] --> CREAR[crear-espacio.html<br/>Solo Admin]
-    ESPACIO --> ACT[formulario.html<br/>Solo Admin]
-    ESPACIO --> VER[consulta-espacios.html<br/>Público]
+    ESPACIO[pages/espacios/espacio.html<br/>Entry point: 3 tarjetas] --> CREAR[pages/espacios/crear-espacio.html<br/>Solo Admin]
+    ESPACIO --> ACT[pages/espacios/formulario.html<br/>Solo Admin]
+    ESPACIO --> VER[pages/espacios/consulta-espacios.html<br/>Público]
     
     CREAR --> PANEL[Panel Izq: Códigos usados<br/>Filtros sede/búsqueda<br/>Clic = autollenar]
     CREAR --> FORM[Formulario Der:<br/>Verificación OBLIGATORIA<br/>Fieldset bloqueado]
@@ -221,11 +221,11 @@ stateDiagram-v2
 
 | Página | Rol | Función |
 |--------|-----|---------|
-| `solicitud.html` | **Estudiante** | Crear solicitud (selector espacio + fecha/hora) |
-| `bandeja.html` / `bandeja2.html` | **Admin** | Bandeja: listado, filtros, aprobar/rechazar |
-| `solicitudes.html` | **Admin** | Listado tabular paginado |
-| `modificarSolicitud.html` | **Admin** | Editar solicitud existente |
-| `EliminarSolicitud.html` | **Admin** | Eliminar solicitud |
+| `pages/solicitudes/solicitud.html` | **Estudiante** | Crear solicitud (selector espacio + fecha/hora) |
+| `pages/solicitudes/bandeja.html` / `pages/solicitudes/bandeja2.html` | **Admin** | Bandeja: listado, filtros, aprobar/rechazar |
+| `pages/solicitudes/solicitudes.html` | **Admin** | Listado tabular paginado |
+| `pages/solicitudes/modificarSolicitud.html` | **Admin** | Editar solicitud existente |
+| `pages/solicitudes/EliminarSolicitud.html` | **Admin** | Eliminar solicitud |
 
 ### Reglas Clave (RN-SOL-01 a RN-SOL-10)
 
@@ -573,20 +573,20 @@ graph TB
 ## 9️⃣ LEVANTAR EL PROYECTO
 
 ```powershell
-# Variables de entorno
-$env:SUPABASE_URL="https://<project>.supabase.co"
-$env:SUPABASE_ANON_KEY="<anon-key>"
-$env:SUPABASE_SERVICE_ROLE_KEY="<service-role>"
-$env:JWT_SECRET="<clave-64-chars>"
-$env:SESSION_COOKIE_NAME="univalle.sid"
-$env:PORT=8080
+# Variables en .env (copia .env.example)
+# NODE_ENV=production
+# DATABASE_URL=postgresql://postgres.<proyecto>:<clave>@<host>:5432/postgres
+# SESSION_SECRET=<secreto-largo>
+# APP_URL=http://localhost:8080
 
 # Instalación
 cd "C:\OneDrive\Desktop\ultima version htlm universidad 2"
 npm install
+npm run db:migrate
+npm run user:create -- --tipo admin --codigo 202199999 `
+  --correo admin@univalle.edu.co --nombre Ana --apellidos Perez --sede Cali
 
 # Servidor detached
-$env:NODE_TLS_REJECT_UNAUTHORIZED="0"
 Start-Process -FilePath "node" -ArgumentList "server/index.js" `
   -WorkingDirectory "." -WindowStyle Hidden `
   -RedirectStandardOutput "$env:TEMP\server.log" `
@@ -594,18 +594,17 @@ Start-Process -FilePath "node" -ArgumentList "server/index.js" `
 
 # URLs
 # Público:     http://localhost:8080/index.html
-# Admin:       http://localhost:8080/principal.html
-# Estudiante:  http://localhost:8080/principal2.html
-# Espacios:    http://localhost:8080/espacio.html
+# Admin:       http://localhost:8080/pages/inicio/principal.html
+# Estudiante:  http://localhost:8080/pages/inicio/principal2.html
+# Espacios:    http://localhost:8080/pages/espacios/espacio.html
 ```
 
-### Credenciales de Prueba
+### Cuentas y contraseñas
 
-| Rol | Código | Contraseña |
-|-----|--------|------------|
-| **Admin Especial** | `202156016` | `Univalle2024!` |
-| **Admin Normal** | `202100002` | `Univalle2024!` |
-| **Estudiante** | `202100001` | `Univalle2024!` |
+No se publican cuentas ni contraseñas de prueba. Las cuentas se crean con
+`npm run user:create` y las contraseñas se guardan cifradas con bcrypt en
+Supabase. Cambiar la contraseña desde la plataforma actualiza la base de datos,
+no la sesión: el usuario puede iniciar sesión desde cualquier navegador.
 
 ---
 

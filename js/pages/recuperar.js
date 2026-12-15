@@ -1,7 +1,8 @@
 /* Recuperación de contraseña en 3 pasos (sin email):
    1. forgot-password.html   -> ingresa código, verifica que existe
-   2. forgot-password2.html  -> ingresa nombre, verifica que coincide
-   3. change-password.html   -> ingresa nueva contraseña
+   2. forgot-password2.html  -> ingresa nombre; el servidor guarda una
+      autorización temporal en la sesión para el paso 3
+   3. change-password.html   -> ingresa nueva contraseña (script propio de la página)
 */
 (function () {
   "use strict";
@@ -99,48 +100,9 @@
     });
   }
 
-  function initPaso3() {
-    var form = $("passwordForm") || $("forgot-form");
-    if (!form) return;
-    var inputNueva = $("nueva") || $("user-password");
-    var inputConfirmar = $("confirmar");
-    var codigo = getQueryParam("codigo");
-
-    if (!codigo) {
-      showMessage("Falta el código. Inicia el proceso desde el principio.", false);
-      return;
-    }
-
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      var nueva = inputNueva ? inputNueva.value : "";
-      var confirmar = inputConfirmar ? inputConfirmar.value : "";
-      if (!nueva || !confirmar) return showMessage("Completa ambos campos.", false);
-      if (nueva !== confirmar) return showMessage("Las contraseñas no coinciden.", false);
-      if (nueva.length < 8) return showMessage("La contraseña debe tener al menos 8 caracteres.", false);
-
-      post("/api/auth/password", { codigo: codigo, new_password: nueva })
-        .then(function (result) {
-          var data = result.data || {};
-          if (result.ok && data.success) {
-            showMessage("Contraseña actualizada correctamente. Redirigiendo al login…", true);
-            window.setTimeout(function () {
-              window.location.href = "/pages/auth/login.html";
-            }, 1500);
-          } else {
-            showMessage(data.message || "No se pudo actualizar la contraseña.", false);
-          }
-        })
-        .catch(function () {
-          showMessage("Hubo un error al procesar la solicitud.", false);
-        });
-    });
-  }
-
   function init() {
     var path = window.location.pathname.toLowerCase();
     if (path.includes("forgot-password2")) initPaso2();
-    else if (path.includes("change-password")) initPaso3();
     else initPaso1();
   }
 

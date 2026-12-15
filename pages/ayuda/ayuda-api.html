@@ -103,13 +103,13 @@
             <div class="uv-endpoint">
               <span class="uv-method is-post">POST</span>
               <code>/api/auth/password</code>
-              <span class="uv-endpoint-desc">Cambio de contraseña por código</span>
+              <span class="uv-endpoint-desc">Cambio de contraseña (sesión o recuperación verificada)</span>
             </div>
           </div>
           <div class="uv-code-note"><span>Iniciar sesión</span><button type="button" data-copy>Copiar</button></div>
           <pre class="uv-code-block">curl -c cookies.txt -X POST http://localhost:8080/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{ "codigo": "202100001", "contrasena": "Univalle2024!" }'</pre>
+  -d '{ "codigo": "202100001", "contrasena": "TuContraseñaSegura1" }'</pre>
         </section>
 
         <section class="uv-help-card" id="endpoints">
@@ -205,9 +205,8 @@ console.log(data); // [{ codigo_espacio, nombre, capacidad, ... }]</pre>
           <pre class="uv-code-block">cp .env.example .env
 # Edita DATABASE_URL (o DB_HOST/DB_USER/DB_PASSWORD) y SESSION_SECRET
 npm run db:migrate
-npm run db:seed
 npm start</pre>
-          <p>Las credenciales de acceso las administra el proyecto de Supabase; las altas de usuarios se hacen en la base de datos o con <code class="uv-mono">npm run db:seed</code>.</p>
+          <p>Las credenciales de acceso se administran en Supabase. Para dar de alta una cuenta usa <code class="uv-mono">npm run user:create</code>; la contraseña se guarda cifrada con bcrypt y se puede cambiar desde la plataforma.</p>
         </section>
       </div>
     </div>

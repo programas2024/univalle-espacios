@@ -1,8 +1,5 @@
 "use strict";
 
-// Permitir certificados autofirmados en desarrollo (Supabase)
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
-
 /**
  * Aplica todas las migraciones SQL de supabase/migrations en orden.
  * Uso: npm run db:migrate
@@ -11,6 +8,7 @@ process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
 const fs = require("fs");
 const path = require("path");
 const config = require("./config");
+const pgOptions = require("./pg-options");
 const { Client } = require("pg");
 
 async function main() {
@@ -19,21 +17,7 @@ async function main() {
     process.exit(1);
   }
 
-  const client = new Client(
-    config.dbUrl
-      ? {
-          connectionString: config.dbUrl,
-          ssl: /sslmode=disable/i.test(config.dbUrl) ? false : { rejectUnauthorized: false },
-        }
-      : {
-          host: config.db.host,
-          port: config.db.port,
-          database: config.db.name,
-          user: config.db.user,
-          password: config.db.password,
-          ssl: config.db.ssl === "disable" ? false : { rejectUnauthorized: false },
-        }
-  );
+  const client = new Client(pgOptions.options());
 
   await client.connect();
   console.log("Conectado a la base de datos.");

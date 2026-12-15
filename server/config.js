@@ -50,6 +50,7 @@ const config = {
   env: process.env.NODE_ENV || "development",
   isProd: (process.env.NODE_ENV || "development") === "production",
   appUrl: (process.env.APP_URL || "http://localhost:8080").replace(/\/$/, ""),
+  trustProxy: bool(process.env.TRUST_PROXY, true),
 
   // Base de datos (Postgres / Supabase). Es obligatoria: la aplicación no
   // arranca sin una conexión real, no existe modo demo en memoria.
@@ -79,6 +80,13 @@ const config = {
     crypto.randomBytes(32).toString("hex"),
   sessionHours: Number(process.env.SESSION_HOURS || 12),
 
+  // Cookies seguras: por defecto solo en producción con APP_URL https.
+  // Puedes forzarlo con COOKIE_SECURE=true/false.
+  cookieSecure: bool(process.env.COOKIE_SECURE, /^https:/i.test(process.env.APP_URL || "")),
+
+  // Caché de estáticos en producción (1 hora). En desarrollo no se cachea.
+  staticMaxAge: Number(process.env.STATIC_MAX_AGE || (process.env.NODE_ENV === "production" ? 3600 : 0)),
+
   // Correo (opcional)
   mail: {
     host: process.env.SMTP_HOST || "",
@@ -88,8 +96,6 @@ const config = {
     from: process.env.SMTP_FROM || "",
     fromName: process.env.SMTP_FROM_NAME || "Notificaciones Universidad",
   },
-
-  defaultPassword: process.env.DEFAULT_PASSWORD || "Univalle2024!",
 };
 
 module.exports = config;

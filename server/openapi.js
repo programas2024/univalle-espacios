@@ -187,8 +187,8 @@ servidor no arranca y lo indica con un error claro.
                 type: "object",
                 required: ["codigo", "contrasena"],
                 properties: {
-                  codigo: { type: "string", example: "1001" },
-                  contrasena: { type: "string", example: "Univalle2024!" },
+                  codigo: { type: "string", example: "202100001" },
+                  contrasena: { type: "string", example: "TuContraseñaSegura1" },
                 },
               },
             },

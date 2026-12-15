@@ -1,10 +1,8 @@
 "use strict";
 
-// Permitir certificados autofirmados en desarrollo (Supabase)
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
-
 const { Pool } = require("pg");
 const config = require("./config");
+const pgOptions = require("./pg-options");
 
 let pool = null;
 let ready = false;
@@ -28,23 +26,7 @@ function createPool() {
     connectionTimeoutMillis: 8_000,
     allowExitOnIdle: true,
   };
-  if (config.dbUrl) {
-    pool = new Pool({
-      ...common,
-      connectionString: config.dbUrl,
-      ssl: /sslmode=disable/i.test(config.dbUrl) ? false : { rejectUnauthorized: false },
-    });
-  } else {
-    pool = new Pool({
-      ...common,
-      host: config.db.host,
-      port: config.db.port,
-      database: config.db.name,
-      user: config.db.user,
-      password: config.db.password,
-      ssl: config.db.ssl === "disable" ? false : { rejectUnauthorized: false },
-    });
-  }
+  pool = new Pool({ ...common, ...pgOptions.options() });
   pool.on("error", (err) => {
     lastError = err.message;
     console.error("[db] error en conexión inactiva:", err.message);

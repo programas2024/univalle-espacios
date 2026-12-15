@@ -18,6 +18,29 @@ function invalidate(...prefixes) {
   prefixes.forEach((prefix) => cache.invalidate(prefix));
 }
 
+/**
+ * Cierra las sesiones abiertas del usuario en otros navegadores cuando cambia
+ * su contraseña. La sesión actual (si existe) se conserva.
+ */
+function cerrarOtrasSesiones(req, codigo) {
+  return new Promise((resolve) => {
+    const store = req.sessionStore;
+    if (!store || typeof store.all !== "function") return resolve();
+    store.all((err, sesiones) => {
+      if (err || !sesiones) return resolve();
+      Object.keys(sesiones).forEach((sid) => {
+        if (sid === req.sessionID) return;
+        const user = sesiones[sid] && sesiones[sid].user;
+        if (user && String(user.codigo) === String(codigo)) {
+          store.destroy(sid, () => {});
+        }
+      });
+      resolve();
+    });
+  });
+}
+
+
 /* ------------------------------------------------------------------ */
 /* Autenticación                                                       */
 /* ------------------------------------------------------------------ */
@@ -28,7 +51,7 @@ router.post(
     const body = req.body || {};
     const result = await auth.login(
       body.codigo ?? body.usuario ?? body.user_code,
-      body.contrasena ?? body["contraseña"] ?? body.password ?? body.new_password
+      body.contrasena ?? body["contraseña"] ?? body.password
     );
     if (!result.ok) return res.status(401).json({ success: false, message: result.message });
     await auth.setSession(req, result.user);
@@ -110,6 +133,11 @@ router.post(
     if (!match) {
       return res.status(401).json({ success: false, message: "El nombre no coincide con el código ingresado." });
     }
+    // Autorización temporal para el paso 3 (cambiar contraseña). Vive en la
+    // sesión del navegador y caduca a los 15 minutos.
+    if (req.session) {
+      req.session.reset = { codigo: String(codigo), tipo, at: Date.now() };
+    }
     return res.json({ success: true, message: "Verificación exitosa. Puede cambiar su contraseña.", tipo });
   })
 );
@@ -117,18 +145,48 @@ router.post(
 router.post(
   "/auth/password",
   asyncRoute(async (req, res) => {
-    const codigo = String(req.body.usuario ?? req.body.codigo ?? req.body.user_code ?? "").trim();
-    const nueva = String(req.body.new_password ?? req.body.password ?? req.body.contrasena ?? "");
-    if (!codigo || !nueva) {
-      return res.status(400).json({ success: false, message: "Datos incompletos." });
-    }
+    const body = req.body || {};
+    const nueva = String(body.new_password ?? body.password ?? body.contrasena ?? "");
     if (nueva.length < 8) {
       return res.status(400).json({ success: false, message: "La contraseña debe tener al menos 8 caracteres." });
     }
-    const tipo = (await repo.findUser("admin", codigo)) ? "admin" : (await repo.findUser("estudiante", codigo)) ? "estudiante" : null;
-    if (!tipo) return res.status(404).json({ success: false, message: "Usuario no encontrado." });
-    await repo.updatePassword(tipo, codigo, await auth.hashPassword(nueva));
-    return res.json({ success: true, message: "Contraseña actualizada correctamente." });
+
+    const sessionUser = auth.optionalUser(req);
+    let tipo;
+    let codigo;
+
+    if (sessionUser) {
+      // Usuario con sesión activa: solo puede cambiar su propia contraseña.
+      tipo = sessionUser.tipo;
+      codigo = String(sessionUser.codigo);
+    } else {
+      // Flujo de recuperación: exige haber superado la verificación de nombre.
+      const grant = req.session && req.session.reset;
+      const solicitado = String(body.usuario ?? body.codigo ?? body.user_code ?? "").trim();
+      const vigente = grant && Date.now() - Number(grant.at || 0) < 15 * 60 * 1000;
+      if (!vigente || String(grant.codigo) !== solicitado) {
+        return res.status(403).json({
+          success: false,
+          message: "Debes verificar tu identidad antes de cambiar la contraseña.",
+        });
+      }
+      tipo = grant.tipo;
+      codigo = String(grant.codigo);
+    }
+
+    const actualizado = await repo.updatePassword(tipo, codigo, await auth.hashPassword(nueva));
+    if (!actualizado) {
+      return res.status(404).json({ success: false, message: "Usuario no encontrado." });
+    }
+
+    if (req.session) delete req.session.reset;
+    await cerrarOtrasSesiones(req, codigo);
+    invalidate("users");
+
+    return res.json({
+      success: true,
+      message: "Contraseña actualizada y guardada en Supabase. Ya puedes iniciar sesión con ella desde cualquier navegador.",
+    });
   })
 );
 

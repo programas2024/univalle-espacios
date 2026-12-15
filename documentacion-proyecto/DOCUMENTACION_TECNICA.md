@@ -63,11 +63,11 @@ graph TB
             INICIO[inicio.js<br/>index.html / principal*.html]
             ESPACIOS_CREAR[crear-espacio.js]
             ESPACIOS_VER[consulta-espacios.js]
-            ESPACIOS_ACT[codigos.js<br/>formulario.html]
+            ESPACIOS_ACT[codigos.js<br/>pages/espacios/formulario.html]
             SOLICITUDES_BANDEJA[bandeja.js<br/>bandeja2.js]
             SOLICITUDES_CREAR[solicitud.js]
             SOLICITUDES_ADMIN[solicitud-admin.js]
-            EVENTOS[eventos.js<br/>eventos_vistos.html]
+            EVENTOS[eventos.js<br/>pages/eventos/eventos_vistos.html]
             CALENDARIO[calendario.js]
             PERFILES[perfiles.js]
             RECUPERAR[recuperar.js]
@@ -162,29 +162,29 @@ sequenceDiagram
 
 | Sección | Público (Logout) | Admin | Estudiante |
 |---------|------------------|-------|------------|
-| **Inicio** | `index.html` | `principal.html` | `principal2.html` |
-| **Espacios** | — | `espacio.html` → `crear-espacio.html` / `formulario.html` / `consulta-espacios.html` | `consulta-espacios.html` (solo lectura) |
-| **Solicitudes** | — | `bandeja.html` / `bandeja2.html` / `solicitudes.html` / `modificarSolicitud.html` / `EliminarSolicitud.html` | `solicitud.html` (crear) / `bandeja.html` (mis solicitudes) |
-| **Eventos** | `eventos.html` | `eventos.html` (crear/editar) / `eventos_vistos.html` (stats) | `eventos.html` (ver) / `eventos_vistos.html` (mis eventos) |
-| **Calendario** | — | `calendario.html` | `calendario.html` |
-| **Ayuda** | `ayuda-api.html` / `soporte.html` / `soporte2.html` | `ayuda-api.html` / `soporte.html` / `informes.html` | `ayuda-api.html` / `soporte.html` / `informacion.html` |
-| **Documentación** | `documentacion.html` | `documentacion.html` | `documentacion.html` |
-| **Perfil** | — | `perfil.html` / `change-password.html` | `perfil.html` / `change-password.html` |
+| **Inicio** | `index.html` | `pages/inicio/principal.html` | `pages/inicio/principal2.html` |
+| **Espacios** | — | `pages/espacios/espacio.html` → `pages/espacios/crear-espacio.html` / `pages/espacios/formulario.html` / `pages/espacios/consulta-espacios.html` | `pages/espacios/consulta-espacios.html` (solo lectura) |
+| **Solicitudes** | — | `pages/solicitudes/bandeja.html` / `pages/solicitudes/bandeja2.html` / `pages/solicitudes/solicitudes.html` / `pages/solicitudes/modificarSolicitud.html` / `pages/solicitudes/EliminarSolicitud.html` | `pages/solicitudes/solicitud.html` (crear) / `pages/solicitudes/bandeja.html` (mis solicitudes) |
+| **Eventos** | `pages/eventos/eventos.html` | `pages/eventos/eventos.html` (crear/editar) / `pages/eventos/eventos_vistos.html` (stats) | `pages/eventos/eventos.html` (ver) / `pages/eventos/eventos_vistos.html` (mis eventos) |
+| **Calendario** | — | `pages/eventos/calendario.html` | `pages/eventos/calendario.html` |
+| **Ayuda** | `pages/ayuda/ayuda-api.html` / `pages/ayuda/soporte.html` / `pages/ayuda/soporte2.html` | `pages/ayuda/ayuda-api.html` / `pages/ayuda/soporte.html` / `pages/informes/informes.html` | `pages/ayuda/ayuda-api.html` / `pages/ayuda/soporte.html` / `pages/informacion/informacion.html` |
+| **Documentación** | `pages/informacion/documentacion.html` | `pages/informacion/documentacion.html` | `pages/informacion/documentacion.html` |
+| **Perfil** | — | `pages/perfil/perfil.html` / `pages/auth/change-password.html` | `pages/perfil/perfil.html` / `pages/auth/change-password.html` |
 
 ### 3.2 Archivos HTML Principales (32 archivos)
 
 | Categoría | Archivos | Descripción |
 |-----------|----------|-------------|
-| **Entry Points** | `index.html`, `principal.html`, `principal2.html` | Landing público / Dashboard admin / Dashboard estudiante |
-| **Auth** | `login.html`, `forgot-password.html`, `forgot-password2.html`, `change-password.html`, `cerrar.html` | Login, recuperación, cambio contraseña, logout |
-| **Espacios (4)** | `espacio.html`, `crear-espacio.html`, `formulario.html`, `consulta-espacios.html` | Módulo central + 3 operaciones |
-| **Solicitudes (6)** | `bandeja.html`, `bandeja2.html`, `solicitudes.html`, `solicitud.html`, `modificarSolicitud.html`, `EliminarSolicitud.html` | Bandeja admin, crear, editar, eliminar |
-| **Eventos (2)** | `eventos.html`, `eventos_vistos.html` | Listado + estadísticas de vistas |
-| **Calendario** | `calendario.html` | Vista mensual académica |
-| **Ayuda/Info (7)** | `ayuda-api.html`, `soporte.html`, `soporte2.html`, `informes.html`, `informes2.html`, `informacion.html`, `informacion2.html` | Documentación, API docs, soporte, informes |
-| **Perfil/Config (2)** | `perfil.html`, `perfiles.html` | Perfil usuario + configuración admin |
-| **Sistema** | `documentacion.html`, `api-docs.html`, `ayuda-api.html`, `404.html` | Docs técnicas, Swagger UI, ayuda API |
-| **Legacy/Deprecated** | `formulario2.html`, `formulario3.html`, `repositorio.html`, `info-cali.html`, `calendario.html` | Versiones antiguas (no usadas en nav actual) |
+| **Entry Points** | `index.html`, `pages/inicio/principal.html`, `pages/inicio/principal2.html` | Landing público / Dashboard admin / Dashboard estudiante |
+| **Auth** | `pages/auth/login.html`, `pages/auth/forgot-password.html`, `pages/auth/forgot-password2.html`, `pages/auth/change-password.html`, `pages/auth/cerrar.html` | Login, recuperación, cambio contraseña, logout |
+| **Espacios (4)** | `pages/espacios/espacio.html`, `pages/espacios/crear-espacio.html`, `pages/espacios/formulario.html`, `pages/espacios/consulta-espacios.html` | Módulo central + 3 operaciones |
+| **Solicitudes (6)** | `pages/solicitudes/bandeja.html`, `pages/solicitudes/bandeja2.html`, `pages/solicitudes/solicitudes.html`, `pages/solicitudes/solicitud.html`, `pages/solicitudes/modificarSolicitud.html`, `pages/solicitudes/EliminarSolicitud.html` | Bandeja admin, crear, editar, eliminar |
+| **Eventos (2)** | `pages/eventos/eventos.html`, `pages/eventos/eventos_vistos.html` | Listado + estadísticas de vistas |
+| **Calendario** | `pages/eventos/calendario.html` | Vista mensual académica |
+| **Ayuda/Info (7)** | `pages/ayuda/ayuda-api.html`, `pages/ayuda/soporte.html`, `pages/ayuda/soporte2.html`, `pages/informes/informes.html`, `pages/informes/informes2.html`, `pages/informacion/informacion.html`, `pages/informacion/informacion2.html` | Documentación, API docs, soporte, informes |
+| **Perfil/Config (2)** | `pages/perfil/perfil.html`, `pages/perfil/perfiles.html` | Perfil usuario + configuración admin |
+| **Sistema** | `pages/informacion/documentacion.html`, `api-docs.html`, `pages/ayuda/ayuda-api.html`, `pages/404.html` | Docs técnicas, Swagger UI, ayuda API |
+| **Legacy/Deprecated** | `pages/espacios/formulario2.html`, `pages/espacios/formulario3.html`, `pages/informacion/repositorio.html`, `pages/informacion/info-cali.html`, `pages/eventos/calendario.html` | Versiones antiguas (no usadas en nav actual) |
 
 ---
 
@@ -198,9 +198,9 @@ sequenceDiagram
 
 ```mermaid
 graph TD
-    ESPACIO[espacio.html<br/>Punto de entrada<br/>3 tarjetas navegación] --> CREAR[crear-espacio.html<br/>Solo Admin]
-    ESPACIO --> ACTUALIZAR[formulario.html<br/>Solo Admin]
-    ESPACIO --> VER[consulta-espacios.html<br/>Público]
+    ESPACIO[pages/espacios/espacio.html<br/>Punto de entrada<br/>3 tarjetas navegación] --> CREAR[pages/espacios/crear-espacio.html<br/>Solo Admin]
+    ESPACIO --> ACTUALIZAR[pages/espacios/formulario.html<br/>Solo Admin]
+    ESPACIO --> VER[pages/espacios/consulta-espacios.html<br/>Público]
 
     CREAR --> PANEL_IZQ[Panel Izquierdo:<br/>Códigos usados + filtros]
     CREAR --> FORM_DER[Formulario Derecho:<br/>Verificación obligatoria]
@@ -277,12 +277,12 @@ CREATE POLICY "write_admin" ON espacios FOR ALL USING (auth.jwt() ->> 'role' = '
 
 | Página | Rol | Función |
 |--------|-----|---------|
-| `solicitud.html` | Estudiante | Crear nueva solicitud (selector espacio + fecha/hora) |
-| `bandeja.html` | Admin | Bandeja entrada: listado, filtros, aprobar/rechazar |
-| `bandeja2.html` | Admin | Vista alternativa / detalle |
-| `solicitudes.html` | Admin | Listado tabular con paginación |
-| `modificarSolicitud.html` | Admin | Editar solicitud existente |
-| `EliminarSolicitud.html` | Admin | Eliminar solicitud |
+| `pages/solicitudes/solicitud.html` | Estudiante | Crear nueva solicitud (selector espacio + fecha/hora) |
+| `pages/solicitudes/bandeja.html` | Admin | Bandeja entrada: listado, filtros, aprobar/rechazar |
+| `pages/solicitudes/bandeja2.html` | Admin | Vista alternativa / detalle |
+| `pages/solicitudes/solicitudes.html` | Admin | Listado tabular con paginación |
+| `pages/solicitudes/modificarSolicitud.html` | Admin | Editar solicitud existente |
+| `pages/solicitudes/EliminarSolicitud.html` | Admin | Eliminar solicitud |
 
 #### Flujo de Vida de una Solicitud
 
@@ -363,8 +363,8 @@ CREATE TABLE solicitudes (
 
 | Página | Función |
 |--------|---------|
-| `eventos.html` | Listado público + creación/edición (admin) |
-| `eventos_vistos.html` | Estadísticas de visualización (admins/estudiantes que vieron) |
+| `pages/eventos/eventos.html` | Listado público + creación/edición (admin) |
+| `pages/eventos/eventos_vistos.html` | Estadísticas de visualización (admins/estudiantes que vieron) |
 
 #### Flujo y Segmentación
 
@@ -374,8 +374,8 @@ flowchart TD
     TIPO -->|estudiantes| EST[Visible para todos estudiantes]
     TIPO -->|administradores| ADM[Visible solo para admins]
     
-    EST --> VER_EST[Estudiante ve en eventos.html<br/>GET /eventos/mios]
-    ADM --> VER_ADM[Admin ve en eventos.html<br/>GET /eventos/mios + es_admin_especial]
+    EST --> VER_EST[Estudiante ve en pages/eventos/eventos.html<br/>GET /eventos/mios]
+    ADM --> VER_ADM[Admin ve en pages/eventos/eventos.html<br/>GET /eventos/mios + es_admin_especial]
     
     VER_EST --> CLICK[Click "Marcar como visto"]
     VER_ADM --> CLICK
@@ -440,7 +440,7 @@ CREATE TABLE eventos_vistos (
 
 **Impacto:** **MEDIO** — Vista de solo lectura, útil para planificación
 
-- **Página:** `calendario.html`
+- **Página:** `pages/eventos/calendario.html`
 - **JS:** `calendario.js`
 - **Datos:** Eventos + Solicitudes aprobadas combinados en vista mensual
 - **Filtros:** Mes/año, sede, tipo
@@ -452,7 +452,7 @@ CREATE TABLE eventos_vistos (
 
 **Impacto:** **MEDIO** — Comunicación 1-a-1 entre usuarios
 
-- **Páginas:** `chat.html` (no listada pero existe en módulos), `bandeja.html` integra
+- **Páginas:** `chat.html` (no listada pero existe en módulos), `pages/solicitudes/bandeja.html` integra
 - **JS:** `js/modules/chat.js`
 - **Endpoints:**
   - `GET /api/mensajes?receptor=` — Lista mensajes recibidos
@@ -519,7 +519,7 @@ sequenceDiagram
     L->>J: Firmar JWT {codigo, tipo, iat, exp}
     J-->>L: Token
     L->>C: Set-Cookie: univalle.sid=token (HttpOnly, SameSite=Lax, Secure)
-    L-->>F: {success: true, user: {...}, redirect: 'principal.html'}
+    L-->>F: {success: true, user: {...}, redirect: 'pages/inicio/principal.html'}
     F->>F: UV.session(true) → actualiza navbar
 ```
 
@@ -866,13 +866,13 @@ CREATE POLICY "vistos_upsert" ON eventos_vistos FOR INSERT WITH CHECK (auth.role
 | Health check | ✅ | ✅ | ✅ | ✅ |
 | API Info | ✅ | ✅ | ✅ | ✅ |
 
-### 8.2 Credenciales de Prueba
+### 8.2 Cuentas y contraseñas
 
-| Rol | Código | Contraseña | Notas |
-|-----|--------|------------|-------|
-| **Admin Especial** | `202156016` | `Univalle2024!` | `es_especial=true`, ve flag en eventos |
-| **Admin Normal** | `202100002` | `Univalle2024!` | Admin estándar |
-| **Estudiante** | `202100001` | `Univalle2024!` | Estudiante estándar |
+No hay credenciales de prueba en el repositorio ni en las migraciones. Las
+cuentas se crean con `npm run user:create`; la contraseña se cifra con bcrypt y
+se almacena en Supabase (`admin."contraseña"` o `estudiante."contraseña"`).
+Cambiarla desde la plataforma actualiza esa columna, por lo que el acceso
+funciona desde cualquier navegador y no depende de la sesión local.
 
 ---
 
@@ -915,23 +915,20 @@ CREATE POLICY "vistos_upsert" ON eventos_vistos FOR INSERT WITH CHECK (auth.role
 
 ## 10. Levantar el Proyecto — Guía Completa
 
-### 10.1 Variables de Entorno Requeridas
+### 10.1 Variables de Entorno
 
-```powershell
-# Supabase
-$env:SUPABASE_URL="https://<project-ref>.supabase.co"
-$env:SUPABASE_ANON_KEY="<anon-public-key>"
-$env:SUPABASE_SERVICE_ROLE_KEY="<service-role-secret>"
+La aplicación lee todo desde `.env` (copia `.env.example`):
 
-# Auth/JWT
-$env:JWT_SECRET="<clave-aleatoria-64-caracteres-minimo>"
-$env:SESSION_COOKIE_NAME="univalle.sid"
-$env:SESSION_TTL_HOURS="24"
-
-# Servidor
-$env:PORT=8080
-$env:NODE_ENV="development"
-$env:NODE_TLS_REJECT_UNAUTHORIZED="0"  # Solo dev local
+```env
+NODE_ENV=production
+PORT=8080
+APP_URL=http://localhost:8080
+DATABASE_URL=postgresql://postgres.<proyecto>:<clave>@<host>:5432/postgres
+SESSION_SECRET=<secreto-largo-y-aleatorio>
+SESSION_HOURS=12
+COOKIE_SECURE=false        # true cuando se sirve por HTTPS
+DB_SSL_STRICT=false        # true si la red permite verificar el certificado
+STATIC_MAX_AGE=3600
 ```
 
 ### 10.2 Instalación y Ejecución
@@ -943,11 +940,12 @@ cd "C:\OneDrive\Desktop\ultima version htlm universidad 2"
 # 2. Dependencias
 npm install
 
-# 3. Ejecutar migraciones (opcional, seed incluido)
-node server/migrate.js
+# 3. Esquema (sin datos de ejemplo) y primera cuenta
+npm run db:migrate
+npm run user:create -- --tipo admin --codigo 202199999 `
+  --correo admin@univalle.edu.co --nombre Ana --apellidos Perez --sede Cali
 
 # 4. Levantar servidor (detached, logs en temp)
-$env:NODE_TLS_REJECT_UNAUTHORIZED="0"
 Start-Process -FilePath "node" -ArgumentList "server/index.js" `
   -WorkingDirectory "." -WindowStyle Hidden `
   -RedirectStandardOutput "$env:TEMP\server.log" `
@@ -958,9 +956,9 @@ Start-Process -FilePath "node" -ArgumentList "server/index.js" `
 
 # 6. Abrir en navegador
 # Público:     http://localhost:8080/index.html
-# Admin:       http://localhost:8080/principal.html (login first)
-# Estudiante:  http://localhost:8080/principal2.html (login first)
-# Espacios:    http://localhost:8080/espacio.html
+# Admin:       http://localhost:8080/pages/inicio/principal.html (login first)
+# Estudiante:  http://localhost:8080/pages/inicio/principal2.html (login first)
+# Espacios:    http://localhost:8080/pages/espacios/espacio.html
 ```
 
 ### 10.3 Logs y Debug
@@ -981,36 +979,36 @@ node "C:\Users\joaco\.claude\skills\browser-automation\browser.mjs" "http://loca
 ```
 ultima version htlm universidad 2/
 ├── 📄 index.html                      # Landing público
-├── 📄 principal.html                  # Dashboard admin (login required)
-├── 📄 principal2.html                 # Dashboard estudiante (login required)
-├── 📄 login.html                      # Login unificado
-├── 📄 espacio.html                    # Módulo espacios - entry point
-├── 📄 crear-espacio.html              # Crear espacio (admin)
-├── 📄 formulario.html                 # Actualizar espacio (admin)
-├── 📄 consulta-espacios.html          # Catálogo público espacios
-├── 📄 solicitud.html                  # Crear solicitud (estudiante)
-├── 📄 bandeja.html                    # Bandeja admin solicitudes
-├── 📄 bandeja2.html                   # Bandeja admin v2
-├── 📄 solicitudes.html                # Listado tabular solicitudes
-├── 📄 modificarSolicitud.html         # Editar solicitud (admin)
-├── 📄 EliminarSolicitud.html          # Eliminar solicitud (admin)
-├── 📄 eventos.html                    # Eventos listado + CRUD admin
-├── 📄 eventos_vistos.html             # Estadísticas vistas (admin)
-├── 📄 calendario.html                 # Vista mensual académica
-├── 📄 perfil.html                     # Perfil usuario
-├── 📄 change-password.html            # Cambio contraseña
-├── 📄 cerrar.html                     # Logout
-├── 📄 documentacion.html              # Docs técnicas
+├── 📄 pages/inicio/principal.html                  # Dashboard admin (login required)
+├── 📄 pages/inicio/principal2.html                 # Dashboard estudiante (login required)
+├── 📄 pages/auth/login.html                      # Login unificado
+├── 📄 pages/espacios/espacio.html                    # Módulo espacios - entry point
+├── 📄 pages/espacios/crear-espacio.html              # Crear espacio (admin)
+├── 📄 pages/espacios/formulario.html                 # Actualizar espacio (admin)
+├── 📄 pages/espacios/consulta-espacios.html          # Catálogo público espacios
+├── 📄 pages/solicitudes/solicitud.html                  # Crear solicitud (estudiante)
+├── 📄 pages/solicitudes/bandeja.html                    # Bandeja admin solicitudes
+├── 📄 pages/solicitudes/bandeja2.html                   # Bandeja admin v2
+├── 📄 pages/solicitudes/solicitudes.html                # Listado tabular solicitudes
+├── 📄 pages/solicitudes/modificarSolicitud.html         # Editar solicitud (admin)
+├── 📄 pages/solicitudes/EliminarSolicitud.html          # Eliminar solicitud (admin)
+├── 📄 pages/eventos/eventos.html                    # Eventos listado + CRUD admin
+├── 📄 pages/eventos/eventos_vistos.html             # Estadísticas vistas (admin)
+├── 📄 pages/eventos/calendario.html                 # Vista mensual académica
+├── 📄 pages/perfil/perfil.html                     # Perfil usuario
+├── 📄 pages/auth/change-password.html            # Cambio contraseña
+├── 📄 pages/auth/cerrar.html                     # Logout
+├── 📄 pages/informacion/documentacion.html              # Docs técnicas
 ├── 📄 api-docs.html                   # Swagger UI
-├── 📄 ayuda-api.html                  # Ayuda API
-├── 📄 soporte.html / soporte2.html    # Soporte
-├── 📄 informes.html / informes2.html  # Informes
-├── 📄 informacion.html / informacion2.html # Info universidad
-├── 📄 perfiles.html                   # Perfiles (legacy)
-├── 📄 repositorio.html                # Repositorio (legacy)
-├── 📄 info-cali.html                  # Info Cali (legacy)
-├── 📄 formulario2.html / formulario3.html # Legacy
-├── 📄 404.html                        # Not found
+├── 📄 pages/ayuda/ayuda-api.html                  # Ayuda API
+├── 📄 pages/ayuda/soporte.html / pages/ayuda/soporte2.html    # Soporte
+├── 📄 pages/informes/informes.html / pages/informes/informes2.html  # Informes
+├── 📄 pages/informacion/informacion.html / pages/informacion/informacion2.html # Info universidad
+├── 📄 pages/perfil/perfiles.html                   # Perfiles (legacy)
+├── 📄 pages/informacion/repositorio.html                # Repositorio (legacy)
+├── 📄 pages/informacion/info-cali.html                  # Info Cali (legacy)
+├── 📄 pages/espacios/formulario2.html / pages/espacios/formulario3.html # Legacy
+├── 📄 pages/404.html                        # Not found
 ├── 🎨 css/app.css                     # Design System uv-* (1009 líneas)
 ├── 🎨 css/pages/*.css                 # CSS legacy (30+ archivos, no usados en nav)
 ├── ⚙️ js/core/
@@ -1025,7 +1023,7 @@ ultima version htlm universidad 2/
 │   ├── inicio.js                      # index/principal*
 │   ├── crear-espacio.js               # Verificación + cache + anti-spam
 │   ├── consulta-espacios.js           # Pipeline filtros + contadores dinámicos
-│   ├── codigos.js                     # Actualizar espacio (formulario.html)
+│   ├── codigos.js                     # Actualizar espacio (pages/espacios/formulario.html)
 │   ├── solicitud.js                   # Crear solicitud
 │   ├── solicitud-admin.js             # Admin solicitudes
 │   ├── bandeja.js / bandeja2.js       # Bandeja admin

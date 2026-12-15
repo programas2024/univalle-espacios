@@ -1,8 +1,5 @@
 "use strict";
 
-// Permitir certificados autofirmados en desarrollo (Supabase)
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
-
 const path = require("path");
 const express = require("express");
 const session = require("express-session");
@@ -16,7 +13,7 @@ const openapi = require("./openapi");
 
 const app = express();
 app.disable("x-powered-by");
-app.set("trust proxy", 1);
+app.set("trust proxy", config.trustProxy ? 1 : false);
 
 /* --------------------------- Middlewares -------------------------- */
 
@@ -27,11 +24,45 @@ app.use((req, res, next) => {
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   res.setHeader("X-Frame-Options", "SAMEORIGIN");
   res.setHeader("Permissions-Policy", "geolocation=(), microphone=(self)");
+  if (config.cookieSecure) {
+    res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  }
   next();
 });
 
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
+
+/**
+ * Límite de intentos en memoria para los endpoints de acceso. Evita ataques
+ * de fuerza bruta sin agregar dependencias externas.
+ */
+const intentos = new Map();
+function rateLimit({ max = 20, windowMs = 10 * 60 * 1000 } = {}) {
+  return (req, res, next) => {
+    const ahora = Date.now();
+    const ip = req.ip || req.socket.remoteAddress || "desconocido";
+    const registro = intentos.get(ip);
+    if (!registro || ahora - registro.inicio > windowMs) {
+      intentos.set(ip, { inicio: ahora, total: 1 });
+      return next();
+    }
+    registro.total += 1;
+    if (registro.total > max) {
+      const espera = Math.ceil((windowMs - (ahora - registro.inicio)) / 1000);
+      res.setHeader("Retry-After", String(espera));
+      return res.status(429).json({
+        success: false,
+        message: "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
+      });
+    }
+    next();
+  };
+}
+
+app.use("/api/auth/login", rateLimit({ max: 10 }));
+app.use("/api/auth/password", rateLimit({ max: 10 }));
+app.use("/api/auth/verificar-nombre", rateLimit({ max: 15 }));
 
 app.use(
   session({
@@ -43,7 +74,7 @@ app.use(
     cookie: {
       httpOnly: true,
       sameSite: "lax",
-      secure: config.isProd,
+      secure: config.cookieSecure,
       maxAge: config.sessionHours * 60 * 60 * 1000,
     },
   })
@@ -205,10 +236,15 @@ app.use(
     maxAge: 0,
     setHeaders(res, filePath) {
       const rel = path.relative(config.root, filePath).replace(/\\/g, "/");
-      // No cache en desarrollo para TODOS los archivos
-      res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
-      res.setHeader("Pragma", "no-cache");
-      res.setHeader("Expires", "0");
+      const esAsset = /^(css|js|img)\//.test(rel);
+      if (esAsset && config.staticMaxAge > 0) {
+        res.setHeader("Cache-Control", `public, max-age=${config.staticMaxAge}`);
+      } else {
+        // HTML y datos siempre frescos; assets sin caché en desarrollo.
+        res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
+        res.setHeader("Pragma", "no-cache");
+        res.setHeader("Expires", "0");
+      }
     },
   })
 );
@@ -234,7 +270,9 @@ app.use((err, req, res, next) => {
     err.type === "entity.parse.failed"
       ? "El cuerpo de la petición no es un JSON válido."
       : err.message || "Error interno del servidor.";
-  res.status(status).json({ success: false, message });
+  // En producción nunca se exponen detalles internos (SQL, rutas, etc.).
+  const publicMessage = status >= 500 && config.isProd ? "Error interno del servidor." : message;
+  res.status(status).json({ success: false, message: publicMessage });
 });
 
 /* ----------------------------- Start ------------------------------ */
@@ -250,6 +288,12 @@ async function start() {
     console.log(`  → Swagger UI:  http://localhost:${config.port}/api-docs`);
     console.log(`  → OpenAPI:     http://localhost:${config.port}/api/openapi.json`);
     console.log("  → Base datos:  PostgreSQL (Supabase)");
+    console.log(`  → Entorno:     ${config.env}${config.isProd ? " (producción)" : " (desarrollo)"}`);
+    if (config.isProd && config.sessionSecret === process.env.SESSION_SECRET) {
+      console.log("  → Sesiones:    SESSION_SECRET propio configurado");
+    } else if (config.isProd) {
+      console.warn("  → Sesiones:    ⚠ define SESSION_SECRET para conservar sesiones entre reinicios");
+    }
     console.log("");
   });
 
