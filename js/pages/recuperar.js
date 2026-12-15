@@ -48,7 +48,7 @@
           if (data.status === "success") {
             showMessage("Código verificado. Continuando…", true);
             window.setTimeout(function () {
-              window.location.href = "forgot-password2.html?codigo=" + encodeURIComponent(codigo);
+              window.location.href = "/pages/auth/forgot-password2.html?codigo=" + encodeURIComponent(codigo);
             }, 1000);
           } else {
             showMessage(data.message || "El código ingresado no es válido.", false);
@@ -87,7 +87,7 @@
           if (data.success) {
             showMessage("Verificación exitosa. Continuando…", true);
             window.setTimeout(function () {
-              window.location.href = "change-password.html?codigo=" + encodeURIComponent(codigo);
+              window.location.href = "/pages/auth/change-password.html?codigo=" + encodeURIComponent(codigo);
             }, 1000);
           } else {
             showMessage(data.message || "El nombre no coincide.", false);
