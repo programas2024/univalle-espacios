@@ -1,18 +1,26 @@
+# Secretos y configuración local (nunca subir .env real)
 .env
-config.js
+.env.*
+!.env.example
 *.pem
 *.key
+
+# Dependencias
 node_modules/
-vendor/
+/vendor/
+
+# Logs y temporales
+*.log
+server.err
+server.log
 debug.log
 debug_log.txt
 log.txt
 log_actualizar.txt
-*.log
-server.err
-server.log
 .DS_Store
 Thumbs.db
 .supabase/
+
+# Herramientas locales
 .qodo/
 .github/modernize/.runtime/
